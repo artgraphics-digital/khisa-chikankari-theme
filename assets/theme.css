@@ -162,7 +162,7 @@ h4,
   font-weight: var(--weight-medium);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-xs);
   transition: all var(--duration-base) var(--ease-enter);
   text-align: center;
   line-height: 1;

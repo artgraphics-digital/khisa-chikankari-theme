@@ -1,0 +1,156 @@
+<div class="khisa-cart-drawer" id="khisa-cart-drawer" aria-hidden="true">
+  <div class="khisa-cart-drawer__backdrop" onclick="window.khisaDrawer && window.khisaDrawer.close()"></div>
+  <div class="khisa-cart-drawer__panel">
+    <!-- Drawer Header -->
+    <div class="khisa-cart-drawer__header">
+      <div class="khisa-cart-drawer__header-left">
+        <h3 class="khisa-cart-drawer__title">Your Selection</h3>
+        <span class="khisa-cart-drawer__count" id="khisa-drawer-count">({{ cart.item_count }} items)</span>
+      </div>
+      <button 
+        type="button" 
+        class="khisa-header__icon-btn" 
+        aria-label="Close cart drawer"
+        onclick="window.khisaDrawer && window.khisaDrawer.close()"
+      >
+        {% render 'icon-close' %}
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress Bar -->
+    {%- if settings.show_free_shipping_bar -%}
+      {%- liquid
+        assign threshold_num = settings.free_shipping_threshold | default: 5000 | plus: 0
+        if threshold_num <= 0
+          assign threshold_num = 5000
+        endif
+        assign threshold_in_cents = threshold_num | times: 100
+        assign current_total = cart.total_price
+        assign remaining = threshold_in_cents | minus: current_total
+        assign progress_pct = current_total | times: 100 | divided_by: threshold_in_cents
+        if progress_pct > 100
+          assign progress_pct = 100
+        endif
+      -%}
+      <div class="khisa-shipping-progress" id="khisa-shipping-progress">
+        <div class="khisa-shipping-progress__text" id="khisa-shipping-text">
+          {%- if remaining <= 0 -%}
+            {{ settings.free_shipping_text | default: "You have unlocked complimentary domestic dispatch." }}
+          {%- else -%}
+            Add {{ remaining | money }} more for complimentary atelier dispatch.
+          {%- endif -%}
+        </div>
+        <div class="khisa-shipping-progress__track">
+          <div class="khisa-shipping-progress__bar" style="width: {{ progress_pct }}%;"></div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <!-- Drawer Body -->
+    <div class="khisa-cart-drawer__body" id="khisa-drawer-items">
+      {%- if cart.item_count > 0 -%}
+        <div class="khisa-cart-items-list">
+          {%- for item in cart.items -%}
+            <div class="khisa-cart-item" data-line-key="{{ item.key }}">
+              <div class="khisa-cart-item__media">
+                <img 
+                  src="{{ item.image | image_url: width: 240 }}" 
+                  alt="{{ item.title | escape }}" 
+                  width="80" 
+                  height="100" 
+                  loading="lazy"
+                >
+              </div>
+              <div class="khisa-cart-item__details">
+                <div class="khisa-cart-item__head">
+                  <h4 class="khisa-cart-item__title">
+                    <a href="{{ item.url }}">{{ item.product.title }}</a>
+                  </h4>
+                  <button 
+                    type="button" 
+                    class="khisa-cart-item__remove" 
+                    aria-label="Remove {{ item.title }}"
+                    onclick="window.khisaDrawer && window.khisaDrawer.changeQuantity('{{ item.key }}', 0)"
+                  >
+                    {% render 'icon-close' %}
+                  </button>
+                </div>
+
+                {%- if item.variant.title != 'Default Title' -%}
+                  <span class="khisa-cart-item__variant">{{ item.variant.title }}</span>
+                {%- endif -%}
+
+                <div class="khisa-cart-item__bottom">
+                  <div class="khisa-qty-stepper">
+                    <button 
+                      type="button" 
+                      class="khisa-qty-stepper__btn" 
+                      aria-label="Decrease quantity"
+                      onclick="window.khisaDrawer && window.khisaDrawer.changeQuantity('{{ item.key }}', {{ item.quantity | minus: 1 }})"
+                    >-</button>
+                    <span class="khisa-qty-stepper__val">{{ item.quantity }}</span>
+                    <button 
+                      type="button" 
+                      class="khisa-qty-stepper__btn" 
+                      aria-label="Increase quantity"
+                      onclick="window.khisaDrawer && window.khisaDrawer.changeQuantity('{{ item.key }}', {{ item.quantity | plus: 1 }})"
+                    >+</button>
+                  </div>
+
+                  <span class="khisa-cart-item__price">{{ item.final_line_price | money }}</span>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="khisa-cart-drawer__empty">
+          <div class="khisa-cart-drawer__empty-icon">
+            {% render 'icon-needle' %}
+          </div>
+          <p class="khisa-cart-drawer__empty-text">Your wardrobe selection is currently empty.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="khisa-btn khisa-btn--secondary" onclick="window.khisaDrawer && window.khisaDrawer.close()">
+            Explore The Archive
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Drawer Footer (always in DOM so AJAX add-to-cart reveals it) -->
+    <div class="khisa-cart-drawer__footer" id="khisa-drawer-footer" {% if cart.item_count == 0 %}style="display: none;"{% endif %}>
+      {%- if settings.enable_cart_notes -%}
+        <div class="khisa-cart-note">
+          <label for="khisa-drawer-note" class="khisa-micro-label">Tailoring or Gift Note</label>
+          <textarea
+            id="khisa-drawer-note"
+            name="note"
+            class="khisa-input khisa-cart-note__input"
+            rows="2"
+            placeholder="Add bespoke tailoring instructions or a personal note..."
+            onchange="window.khisaDrawer && window.khisaDrawer.updateNote(this.value)"
+          >{{ cart.note }}</textarea>
+        </div>
+      {%- endif -%}
+      <div class="khisa-cart-drawer__subtotal-row">
+        <span class="khisa-cart-drawer__subtotal-label">Subtotal</span>
+        <span class="khisa-cart-drawer__subtotal-value" id="khisa-drawer-subtotal">{{ cart.total_price | money }}</span>
+      </div>
+      <p class="khisa-cart-drawer__notice">
+        Taxes &amp; duties calculated at checkout. Complimentary domestic shipping.
+      </p>
+      <a href="/checkout" class="khisa-btn khisa-btn--primary khisa-cart-drawer__checkout-btn">
+        Proceed to Checkout
+      </a>
+      <a href="{{ routes.cart_url }}" class="khisa-cart-drawer__view-cart-link">
+        View Detailed Wardrobe Bag
+      </a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": []
+}
+{% endschema %}

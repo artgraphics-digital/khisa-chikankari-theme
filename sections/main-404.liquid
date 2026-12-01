@@ -1,0 +1,56 @@
+<section class="khisa-404-page">
+  <div class="khisa-container khisa-container--narrow khisa-text-center">
+    <div class="khisa-404__inner">
+      <div class="khisa-404__crest">
+        {% render 'icon-needle' %}
+      </div>
+      <span class="khisa-micro-label">{{ section.settings.pretitle | default: "PAGE NOT LOCATED (404)" }}</span>
+      <h1 class="khisa-page__title">{{ section.settings.heading | default: "Quiet Solitude" }}</h1>
+      <p class="khisa-lead">
+        {{ section.settings.subtext | default: "The archive or silhouette you seek has been moved or retired to the studio archives." }}
+      </p>
+      <div class="khisa-404__actions">
+        <a href="{{ routes.root_url }}" class="khisa-btn khisa-btn--primary">{{ section.settings.home_label | default: "Return to the Atelier" }}</a>
+        <a href="{{ routes.all_products_collection_url }}" class="khisa-btn khisa-btn--secondary">{{ section.settings.catalog_label | default: "Explore Silhouettes" }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "PAGE NOT LOCATED (404)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Quiet Solitude"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "The archive or silhouette you seek has been moved or retired to the studio archives."
+    },
+    {
+      "type": "text",
+      "id": "home_label",
+      "label": "Home button label",
+      "default": "Return to the Atelier"
+    },
+    {
+      "type": "text",
+      "id": "catalog_label",
+      "label": "Catalog button label",
+      "default": "Explore Silhouettes"
+    }
+  ]
+}
+{% endschema %}

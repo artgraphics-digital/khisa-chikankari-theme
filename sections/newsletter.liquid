@@ -1,0 +1,92 @@
+<section class="khisa-newsletter-section {% if section.settings.bg_style != blank and section.settings.bg_style != 'default' %}khisa-section-bg--{{ section.settings.bg_style }}{% endif %}" id="khisa-newsletter-{{ section.id }}">
+  <div class="khisa-container khisa-container--narrow khisa-text-center">
+    <div class="khisa-newsletter-card">
+      <span class="khisa-micro-label">{{ section.settings.pretitle | default: "PRIVATE ATELIER DISPATCH" }}</span>
+      <h2 class="khisa-section-title">{{ section.settings.title | default: "Letters From Lucknow" }}</h2>
+      <p class="khisa-section-subtitle">
+        {{ section.settings.subtitle | default: "Join our private ledger for early access to limited silhouette runs, Awadhi stitch chronicles, and notes on slow tailoring." }}
+      </p>
+
+      {% form 'customer', class: 'khisa-newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter,atelier">
+        <div class="khisa-newsletter-input-group">
+          <input 
+            type="email" 
+            name="contact[email]" 
+            placeholder="{{ section.settings.input_placeholder | default: 'Enter your email address' }}" 
+            class="khisa-input" 
+            required 
+            aria-label="Email address for newsletter"
+          >
+          <button type="submit" class="khisa-btn khisa-btn--primary">
+            {{ section.settings.button_label | default: "Join Ledger" }}
+          </button>
+        </div>
+        {%- if form.posted_successfully? -%}
+          <p class="khisa-form-success">{{ section.settings.success_message | default: "You have been warmly added to our private ledger." }}</p>
+        {%- endif -%}
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "PRIVATE ATELIER DISPATCH"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Letters From Lucknow"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle / Description",
+      "default": "Join our private ledger for early access to limited silhouette runs, Awadhi stitch chronicles, and notes on slow tailoring."
+    },
+    {
+      "type": "text",
+      "id": "input_placeholder",
+      "label": "Email Input Placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Submit Button Label",
+      "default": "Join Ledger"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success Message",
+      "default": "You have been warmly added to our private ledger."
+    },
+    {
+      "type": "select",
+      "id": "bg_style",
+      "label": "Background surface",
+      "options": [
+        { "value": "default", "label": "Theme Default" },
+        { "value": "ivory", "label": "Mulmul Ivory" },
+        { "value": "white", "label": "Pure White" },
+        { "value": "tint", "label": "Soft Tint" }
+      ],
+      "default": "default"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Section"
+    }
+  ]
+}
+{% endschema %}

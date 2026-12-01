@@ -1,0 +1,119 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "fallback_craft_tag": "HEIRLOOM AWADHI NEEDLEWORK • PURE NATURAL TEXTILE"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "tax_note": "Inclusive of all duties & taxes. Complimentary domestic dispatch."
+          }
+        },
+        "divider": {
+          "type": "divider",
+          "settings": {}
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {
+            "show_size_guide": true,
+            "size_guide_label": "Size Guide"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "add_to_cart_label": "Add to Wardrobe",
+            "sold_out_label": "Artisanal Run Reserved",
+            "show_dynamic_checkout": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "tab_1": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Awadhi Needlework & Provenance",
+            "content": "<p>Hand-embroidered by female artisans in Lucknow, Uttar Pradesh. Incorporates authentic Bakhiya (shadow stitch) and Phanda (millet knots), requiring approximately 48 hours of concentrated needle dexterity.</p>",
+            "open_by_default": true
+          }
+        },
+        "tab_2": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Textile & Breathability",
+            "content": "<p>100% fine Indian mulmul cotton. Hypoallergenic, exceptionally lightweight, and naturally temperature-regulating. Woven from sustainably sourced long-staple fibers without synthetic polyester blends.</p>",
+            "open_by_default": false
+          }
+        },
+        "tab_3": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Tailoring Fit & Measurements",
+            "content": "<p>Architectural relaxed fit. Structured shoulders with easy fluid movement through the torso. If you prefer a closer, tailored bespoke silhouette, we recommend sizing down.</p>",
+            "open_by_default": false
+          }
+        },
+        "tab_4": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Preservation & Garment Care",
+            "content": "<p>Dry clean recommended for the first two cleans to preserve needlework tension. Alternatively, gentle hand wash in cold water using a mild ph-neutral liquid detergent. Line dry in shade; warm iron on reverse.</p>",
+            "open_by_default": false
+          }
+        },
+        "seal": {
+          "type": "craft_seal",
+          "settings": {
+            "seal_icon": "✦",
+            "seal_title": "Slow Fashion Transparency",
+            "seal_description": "Every piece is individually hand-tacked. Subtle nuances in thread tension and knot alignment are hallmarks of human artistry, not defects."
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "divider",
+        "variants",
+        "buy_buttons",
+        "description",
+        "tab_1",
+        "tab_2",
+        "tab_3",
+        "tab_4",
+        "seal"
+      ],
+      "settings": {
+        "size_guide_heading": "Atelier Tailoring Guide",
+        "size_guide_subtext": "All measurements are in inches. Silhouettes are tailored with a contemporary relaxed drape."
+      }
+    },
+    "craft_lexicon": {
+      "type": "craft-heritage",
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "featured-collection",
+      "settings": {
+        "pretitle": "COMPLEMENTARY SILHOUETTES",
+        "title": "Complete The Look",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "craft_lexicon",
+    "recommendations"
+  ]
+}

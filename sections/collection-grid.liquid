@@ -1,0 +1,246 @@
+<section class="khisa-categories" id="khisa-categories-{{ section.id }}">
+  <div class="khisa-container">
+    <div class="khisa-section-header">
+      <div class="khisa-section-header__left">
+        <span class="khisa-micro-label">{{ section.settings.pretitle | default: "CONTEMPORARY EDITIONS" }}</span>
+        <h2 class="khisa-section-title">{{ section.settings.title | default: "The Four Daily Silhouettes" }}</h2>
+      </div>
+      <div class="khisa-section-header__right">
+        {%- if section.settings.subtitle != blank -%}
+          <p class="khisa-section-subtitle">
+            {{ section.settings.subtitle }}
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="khisa-categories__grid khisa-grid--cols-{{ section.settings.columns_desktop | default: 4 }}">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign col_obj = block.settings.collection
+            assign card_url = block.settings.link | default: col_obj.url | default: "/collections/all"
+            assign card_title = block.settings.title | default: col_obj.title | default: "Silhouettes"
+            assign card_desc = block.settings.description | default: col_obj.description | default: "Hand-embroidered Awadhi tailoring."
+          -%}
+          <a href="{{ card_url }}" class="khisa-category-card" {{ block.shopify_attributes }}>
+            <div class="khisa-category-card__visual">
+              {%- if block.settings.image != blank -%}
+                <img 
+                  src="{{ block.settings.image | image_url: width: 600 }}" 
+                  alt="{{ card_title | escape }}"
+                  class="khisa-category-card__bg-img"
+                  loading="lazy"
+                  width="400"
+                  height="300"
+                >
+              {%- elsif col_obj.featured_image != blank -%}
+                <img 
+                  src="{{ col_obj.featured_image | image_url: width: 600 }}" 
+                  alt="{{ card_title | escape }}"
+                  class="khisa-category-card__bg-img"
+                  loading="lazy"
+                  width="400"
+                  height="300"
+                >
+              {%- endif -%}
+              <div class="khisa-category-card__badge">{{ block.settings.badge | default: "01 • TOPS" }}</div>
+              <div class="khisa-category-card__stitch">{{ block.settings.stitch_tag | default: "BAKHIYA COLLARS" }}</div>
+            </div>
+            <div class="khisa-category-card__content">
+              <h3 class="khisa-category-card__title">{{ card_title }}</h3>
+              <p class="khisa-category-card__desc">{{ card_desc }}</p>
+              <span class="khisa-link-arrow">{{ block.settings.link_label | default: "Explore Collection" }} {% render 'icon-arrow' %}</span>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Fallback Four Silhouettes Cards if blocks not configured -->
+        <a href="/collections/shirts" class="khisa-category-card">
+          <div class="khisa-category-card__visual">
+            <div class="khisa-category-card__badge">01 • TOPS</div>
+            <div class="khisa-category-card__stitch">BAKHIYA COLLARS</div>
+          </div>
+          <div class="khisa-category-card__content">
+            <h3 class="khisa-category-card__title">Structured Shirts</h3>
+            <p class="khisa-category-card__desc">Crisp button-down collars and plackets featuring subtle shadow needlework.</p>
+            <span class="khisa-link-arrow">Explore Shirts {% render 'icon-arrow' %}</span>
+          </div>
+        </a>
+
+        <a href="/collections/trousers" class="khisa-category-card">
+          <div class="khisa-category-card__visual">
+            <div class="khisa-category-card__badge">02 • BOTTOMS</div>
+            <div class="khisa-category-card__stitch">TEPCHI & PHANDA</div>
+          </div>
+          <div class="khisa-category-card__content">
+            <h3 class="khisa-category-card__title">Tailored Trousers</h3>
+            <p class="khisa-category-card__desc">Relaxed pleated cuts with discreet Awadhi embroidery along pockets and hems.</p>
+            <span class="khisa-link-arrow">Explore Trousers {% render 'icon-arrow' %}</span>
+          </div>
+        </a>
+
+        <a href="/collections/dresses" class="khisa-category-card">
+          <div class="khisa-category-card__visual">
+            <div class="khisa-category-card__badge">03 • ONE-PIECE</div>
+            <div class="khisa-category-card__stitch">MURRI MEDALLIONS</div>
+          </div>
+          <div class="khisa-category-card__content">
+            <h3 class="khisa-category-card__title">Contemporary Dresses</h3>
+            <p class="khisa-category-card__desc">Effortless day-to-evening midis cut in breathable linen and sheer mulmul.</p>
+            <span class="khisa-link-arrow">Explore Dresses {% render 'icon-arrow' %}</span>
+          </div>
+        </a>
+
+        <a href="/collections/everyday-staples" class="khisa-category-card">
+          <div class="khisa-category-card__visual">
+            <div class="khisa-category-card__badge">04 • ESSENTIALS</div>
+            <div class="khisa-category-card__stitch">MINIMAL NEEDLEWORK</div>
+          </div>
+          <div class="khisa-category-card__content">
+            <h3 class="khisa-category-card__title">Everyday Staples</h3>
+            <p class="khisa-category-card__desc">Unstructured tunics, light overshirts, and breathable layering foundations.</p>
+            <span class="khisa-link-arrow">Explore Staples {% render 'icon-arrow' %}</span>
+          </div>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Four Silhouettes Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "CONTEMPORARY EDITIONS"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "The Four Daily Silhouettes"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Engineered for ease, tailored for presence. Discover how we infuse timeless Lucknow craft into your daily essentials."
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "2", "label": "2 columns" },
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "silhouette_card",
+      "name": "Silhouette Card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Card Image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Top Badge",
+          "default": "01 • TOPS"
+        },
+        {
+          "type": "text",
+          "id": "stitch_tag",
+          "label": "Stitch Accent Note",
+          "default": "BAKHIYA COLLARS"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Structured Shirts"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Card Description",
+          "default": "Crisp button-down collars and plackets featuring subtle shadow needlework."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom URL (falls back to collection)"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Button / Link Label",
+          "default": "Explore Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Four Silhouettes Grid",
+      "blocks": [
+        {
+          "type": "silhouette_card",
+          "settings": {
+            "badge": "01 • TOPS",
+            "stitch_tag": "BAKHIYA COLLARS",
+            "title": "Structured Shirts",
+            "description": "Crisp button-down collars and plackets featuring subtle shadow needlework.",
+            "link_label": "Explore Shirts"
+          }
+        },
+        {
+          "type": "silhouette_card",
+          "settings": {
+            "badge": "02 • BOTTOMS",
+            "stitch_tag": "TEPCHI & PHANDA",
+            "title": "Tailored Trousers",
+            "description": "Relaxed pleated cuts with discreet Awadhi embroidery along pockets and hems.",
+            "link_label": "Explore Trousers"
+          }
+        },
+        {
+          "type": "silhouette_card",
+          "settings": {
+            "badge": "03 • ONE-PIECE",
+            "stitch_tag": "MURRI MEDALLIONS",
+            "title": "Contemporary Dresses",
+            "description": "Effortless day-to-evening midis cut in breathable linen and sheer mulmul.",
+            "link_label": "Explore Dresses"
+          }
+        },
+        {
+          "type": "silhouette_card",
+          "settings": {
+            "badge": "04 • ESSENTIALS",
+            "stitch_tag": "MINIMAL NEEDLEWORK",
+            "title": "Everyday Staples",
+            "description": "Unstructured tunics, light overshirts, and breathable layering foundations.",
+            "link_label": "Explore Staples"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

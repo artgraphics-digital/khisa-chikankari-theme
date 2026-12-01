@@ -1,0 +1,32 @@
+{% comment %}
+  Renders a product's price according to Khisa luxury standards
+  Accepts:
+  - product: {Object} Product Liquid object
+  - use_variant: {Boolean} Renders selected or first variant's price
+{% endcomment %}
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 680000
+  assign available = target.available | default: true
+-%}
+
+<div class="khisa-price {% if compare_at_price > price %}khisa-price--on-sale{% endif %}">
+  <span class="khisa-price__regular">
+    {%- if price != blank -%}
+      {{ price | money }}
+    {%- else -%}
+      ₹6,800
+    {%- endif -%}
+  </span>
+  {%- if compare_at_price > price -%}
+    <span class="khisa-price__compare">
+      {{ compare_at_price | money }}
+    </span>
+  {%- endif -%}
+</div>

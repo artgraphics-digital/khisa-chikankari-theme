@@ -1,0 +1,234 @@
+<section class="khisa-craft" id="khisa-craft-{{ section.id }}">
+  <div class="khisa-container">
+    <div class="khisa-section-header">
+      <div class="khisa-section-header__left">
+        <span class="khisa-micro-label">{{ section.settings.pretitle | default: "THE AWADHI STITCH LEXICON" }}</span>
+        <h2 class="khisa-section-title">{{ section.settings.title | default: "Anatomy of Heirloom Needlework" }}</h2>
+      </div>
+      <div class="khisa-section-header__right">
+        {%- if section.settings.subtitle != blank -%}
+          <p class="khisa-section-subtitle">
+            {{ section.settings.subtitle }}
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Interactive Stitch Grid -->
+    <div class="khisa-craft__grid khisa-grid--cols-{{ section.settings.columns_desktop | default: 4 }}">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="khisa-craft-card" {{ block.shopify_attributes }}>
+            <div class="khisa-craft-card__header">
+              <span class="khisa-craft-card__badge">{{ block.settings.badge | default: "STITCH" }}</span>
+              <span class="khisa-craft-card__hindi">{{ block.settings.hindi_name }}</span>
+            </div>
+            <h3 class="khisa-craft-card__title">{{ block.settings.title }}</h3>
+            <span class="khisa-craft-card__subtitle">{{ block.settings.subtitle }}</span>
+            <p class="khisa-craft-card__desc">
+              {{ block.settings.description }}
+            </p>
+            {%- if block.settings.placement != blank -%}
+              <div class="khisa-craft-card__footer">
+                <span class="khisa-caption">{{ block.settings.placement }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Fallback 4 Awadhi Stitches -->
+        <div class="khisa-craft-card">
+          <div class="khisa-craft-card__header">
+            <span class="khisa-craft-card__badge">STITCH 01</span>
+            <span class="khisa-craft-card__hindi">बखिया</span>
+          </div>
+          <h3 class="khisa-craft-card__title">Bakhiya</h3>
+          <span class="khisa-craft-card__subtitle">Shadow Work Needlework</span>
+          <p class="khisa-craft-card__desc">
+            Executed in herringbone stitch from the reverse side of sheer mulmul or fine linen. The crossed threads beneath produce an ethereal shadow silhouette on the garment's face.
+          </p>
+          <div class="khisa-craft-card__footer">
+            <span class="khisa-caption">Found on: Shirt Collars, Yoke Details</span>
+          </div>
+        </div>
+
+        <div class="khisa-craft-card">
+          <div class="khisa-craft-card__header">
+            <span class="khisa-craft-card__badge">STITCH 02</span>
+            <span class="khisa-craft-card__hindi">फंदा</span>
+          </div>
+          <h3 class="khisa-craft-card__title">Phanda</h3>
+          <span class="khisa-craft-card__subtitle">Millet-Grain Knots</span>
+          <p class="khisa-craft-card__desc">
+            Small, spherical French-knot style stitches resembling delicate seeds. These tactile three-dimensional knots create rich textural accents along plackets and cuffs.
+          </p>
+          <div class="khisa-craft-card__footer">
+            <span class="khisa-caption">Found on: Plackets, Pocket Borders</span>
+          </div>
+        </div>
+
+        <div class="khisa-craft-card">
+          <div class="khisa-craft-card__header">
+            <span class="khisa-craft-card__badge">STITCH 03</span>
+            <span class="khisa-craft-card__hindi">मुरी</span>
+          </div>
+          <h3 class="khisa-craft-card__title">Murri</h3>
+          <span class="khisa-craft-card__subtitle">Rice-Grain Satin Knot</span>
+          <p class="khisa-craft-card__desc">
+            An elongated satin-stitch knot tapered like a single grain of basmati rice. Demands extraordinary artisan dexterity and forms the center of floral medallions.
+          </p>
+          <div class="khisa-craft-card__footer">
+            <span class="khisa-caption">Found on: Chest Medallions, Lapels</span>
+          </div>
+        </div>
+
+        <div class="khisa-craft-card">
+          <div class="khisa-craft-card__header">
+            <span class="khisa-craft-card__badge">STITCH 04</span>
+            <span class="khisa-craft-card__hindi">कील कंगन</span>
+          </div>
+          <h3 class="khisa-craft-card__title">Keel Kangan</h3>
+          <span class="khisa-craft-card__subtitle">Petal & Bangle Work</span>
+          <p class="khisa-craft-card__desc">
+            Intricate circular boundary work framing delicate floral blossoms and geometric inserts, lending structured contrast to soft drape fabrics.
+          </p>
+          <div class="khisa-craft-card__footer">
+            <span class="khisa-caption">Found on: Trouser Hems, Dress Borders</span>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Awadhi Stitch Lexicon",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "THE AWADHI STITCH LEXICON"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Anatomy of Heirloom Needlework"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Chikankari is not a print. It is a family of more than thirty intricate, hand-tacked needlework techniques passed down through generations in Lucknow. Here are the signature stitches defining Khisa silhouettes."
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "2", "label": "2 columns" },
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stitch_item",
+      "name": "Stitch Technique Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Stitch Badge",
+          "default": "STITCH 01"
+        },
+        {
+          "type": "text",
+          "id": "hindi_name",
+          "label": "Hindi Devanagari Script",
+          "default": "बखिया"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Stitch Name",
+          "default": "Bakhiya"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Stitch Subtitle",
+          "default": "Shadow Work Needlework"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Stitch Description",
+          "default": "Executed in herringbone stitch from the reverse side of sheer mulmul or fine linen. The crossed threads beneath produce an ethereal shadow silhouette on the garment's face."
+        },
+        {
+          "type": "text",
+          "id": "placement",
+          "label": "Garment Placement Note",
+          "default": "Found on: Shirt Collars, Yoke Details"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awadhi Stitch Lexicon",
+      "blocks": [
+        {
+          "type": "stitch_item",
+          "settings": {
+            "badge": "STITCH 01",
+            "hindi_name": "बखिया",
+            "title": "Bakhiya",
+            "subtitle": "Shadow Work Needlework",
+            "description": "Executed in herringbone stitch from the reverse side of sheer mulmul or fine linen. The crossed threads beneath produce an ethereal shadow silhouette on the garment's face.",
+            "placement": "Found on: Shirt Collars, Yoke Details"
+          }
+        },
+        {
+          "type": "stitch_item",
+          "settings": {
+            "badge": "STITCH 02",
+            "hindi_name": "फंदा",
+            "title": "Phanda",
+            "subtitle": "Millet-Grain Knots",
+            "description": "Small, spherical French-knot style stitches resembling delicate seeds. These tactile three-dimensional knots create rich textural accents along plackets and cuffs.",
+            "placement": "Found on: Plackets, Pocket Borders"
+          }
+        },
+        {
+          "type": "stitch_item",
+          "settings": {
+            "badge": "STITCH 03",
+            "hindi_name": "मुरी",
+            "title": "Murri",
+            "subtitle": "Rice-Grain Satin Knot",
+            "description": "An elongated satin-stitch knot tapered like a single grain of basmati rice. Demands extraordinary artisan dexterity and forms the center of floral medallions.",
+            "placement": "Found on: Chest Medallions, Lapels"
+          }
+        },
+        {
+          "type": "stitch_item",
+          "settings": {
+            "badge": "STITCH 04",
+            "hindi_name": "कील कंगन",
+            "title": "Keel Kangan",
+            "subtitle": "Petal & Bangle Work",
+            "description": "Intricate circular boundary work framing delicate floral blossoms and geometric inserts, lending structured contrast to soft drape fabrics.",
+            "placement": "Found on: Trouser Hems, Dress Borders"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,154 @@
+<section class="khisa-about-page">
+  <div class="khisa-container khisa-container--narrow">
+    <div class="khisa-page__header khisa-text-center">
+      <span class="khisa-micro-label">{{ section.settings.pretitle | default: "THE KHISA CHRONICLE" }}</span>
+      <h1 class="khisa-page__title">{{ section.settings.title | default: "Heirloom Craft. Daily Rotation." }}</h1>
+      <p class="khisa-lead">
+        {{ section.settings.lead_text | default: "Born in Lucknow, the historic heart of chikankari, Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear." }}
+      </p>
+    </div>
+
+    <!-- Architectural Hoop Crest -->
+    <div class="khisa-about__crest">
+      {%- if section.settings.crest_image != blank -%}
+        <img 
+          src="{{ section.settings.crest_image | image_url: width: 400 }}" 
+          alt="{{ section.settings.title | escape }}"
+          class="khisa-about-crest-img"
+          loading="lazy"
+          width="200"
+          style="max-width: 200px; height: auto;"
+        >
+      {%- else -%}
+        {% render 'khisa-logo-full', class: 'khisa-about-crest-svg' %}
+      {%- endif -%}
+    </div>
+
+    <div class="khisa-editorial-body">
+      {%- if section.settings.content != blank -%}
+        {{ section.settings.content }}
+      {%- else -%}
+        <h2>Breaking the Traditional Boundary</h2>
+        <p>
+          For generations, Awadhi needlework has been reserved almost exclusively for traditional ethnic silhouettes and ceremonial occasions. It sat preserved in wedding trunks, brought out only for festivals, and treated as delicate occasion-wear.
+        </p>
+        <p>
+          Khisa breaks that boundary. By placing intricate, hand-embroidered motifs onto structured shirts, tailored trousers, dresses, and everyday staples, we bring slow, artisanal heritage into your daily rotation.
+        </p>
+
+        <blockquote>
+          "Every piece is crafted in collaboration with local Lucknowi artisans, celebrating quiet luxury, breathable comfort, and timeless design."
+        </blockquote>
+
+        <h2>The Needlework Lineage of Awadh</h2>
+        <p>
+          Chikankari flourished under the patronage of the Nawabs of Awadh, who prized its subtle white-on-white elegance and sheer, cloud-like mulmul. The embroidery relies on up to 32 distinct stitches. In our atelier, we celebrate the purity of:
+        </p>
+        <ul>
+          <li><strong>Bakhiya (Shadow Work)</strong> — Intricately worked from the garment's reverse, revealing a poetic silhouette through fine cotton and linen.</li>
+          <li><strong>Phanda (Millet Knots)</strong> — Tight, sculptural seed knots that give texture to plackets, pocket borders, and collars.</li>
+          <li><strong>Murri (Rice-Grain Stitch)</strong> — Precious satin-stitch knots tapered like grains of rice, demanding exceptional artisan patience.</li>
+        </ul>
+
+        <h2>Pure Natural Fibers</h2>
+        <p>
+          Quiet luxury begins with the touch of the fabric against bare skin. We refuse synthetic polyester blends. Every Khisa garment is tailored from pure, unadulterated mulmul cotton, breathable European-weight linen, and organic weaves that soften with age, wear, and Lucknow sun.
+        </p>
+
+        <h2>Our Artisan Ecosystem</h2>
+        <p>
+          We work shoulder-to-shoulder with skilled women embroiderers across Lucknow's artisan clusters. By honoring dignified compensation, eliminating exploitative middlemen, and fostering flexible working schedules, we help ensure this generational craft remains vibrant for centuries to come.
+        </p>
+      {%- endif -%}
+    </div>
+
+    <!-- Instagram Dispatch Banner -->
+    {%- if section.settings.show_instagram_card -%}
+      <div class="khisa-about__instagram-box">
+        <div class="khisa-about__instagram-content">
+          <span class="khisa-micro-label">{{ section.settings.ig_pretitle | default: "FOLLOW THE ATELIER JOURNEY" }}</span>
+          <h3>{{ section.settings.ig_handle | default: "@khisachikankari" }}</h3>
+          <p>{{ section.settings.ig_text | default: "Step inside our Lucknow studio, watch master artisans at work, and preview limited upcoming silhouettes." }}</p>
+          <a href="{{ section.settings.ig_url | default: 'https://www.instagram.com/khisachikankari' }}" target="_blank" rel="noopener" class="khisa-btn khisa-btn--secondary">
+            {{ section.settings.ig_btn_label | default: "Visit Instagram Atelier" }}
+          </a>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Heritage Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "THE KHISA CHRONICLE"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Page Heading",
+      "default": "Heirloom Craft. Daily Rotation."
+    },
+    {
+      "type": "textarea",
+      "id": "lead_text",
+      "label": "Lead Paragraph",
+      "default": "Born in Lucknow, the historic heart of chikankari, Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear."
+    },
+    {
+      "type": "image_picker",
+      "id": "crest_image",
+      "label": "Custom Atelier Crest Image"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Custom Page Content (overrides default editorial)"
+    },
+    {
+      "type": "header",
+      "content": "Instagram Card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_instagram_card",
+      "label": "Show Instagram card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "ig_pretitle",
+      "label": "Instagram Card Pre-title",
+      "default": "FOLLOW THE ATELIER JOURNEY"
+    },
+    {
+      "type": "text",
+      "id": "ig_handle",
+      "label": "Instagram Handle",
+      "default": "@khisachikankari"
+    },
+    {
+      "type": "textarea",
+      "id": "ig_text",
+      "label": "Instagram Description",
+      "default": "Step inside our Lucknow studio, watch master artisans at work, and preview limited upcoming silhouettes."
+    },
+    {
+      "type": "url",
+      "id": "ig_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "text",
+      "id": "ig_btn_label",
+      "label": "Button Label",
+      "default": "Visit Instagram Atelier"
+    }
+  ]
+}
+{% endschema %}

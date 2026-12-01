@@ -1,0 +1,59 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "menu": "Menu",
+    "search": "Search",
+    "cart": "Cart",
+    "loading": "Loading...",
+    "share": "Share",
+    "404": {
+      "title": "Quiet Solitude (404)",
+      "subtext": "The archive or silhouette you seek has been moved or retired to the studio archives.",
+      "link": "Return to the Atelier"
+    }
+  },
+  "header": {
+    "account": "Account",
+    "search_placeholder": "Search stitches, silhouettes, fabrics..."
+  },
+  "sections": {
+    "cart": {
+      "title": "Your Selection",
+      "empty": "Your wardrobe selection is currently empty.",
+      "continue_shopping": "Explore Current Silhouettes",
+      "subtotal": "Subtotal",
+      "checkout": "Proceed to Checkout",
+      "view_cart": "View Full Bag",
+      "taxes_included_shipping_at_checkout": "Duties & taxes calculated at checkout. Complimentary domestic shipping.",
+      "free_shipping_remaining": "Add {{ remaining }} more for complimentary atelier dispatch."
+    },
+    "featured_collection": {
+      "view_all": "View All Pieces"
+    },
+    "collection": {
+      "empty": "No garments currently match your criteria.",
+      "sort_by": "Sort by",
+      "filter_by": "Refine by",
+      "product_count": "{{ count }} artisanal silhouettes"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Wardrobe",
+      "sold_out": "Artisanal Run Reserved",
+      "unavailable": "Currently Unavailable",
+      "quantity": "Quantity",
+      "select_size": "Select Silhouette Size",
+      "size_guide": "Atelier Sizing Guide",
+      "craft_provenance": "Hand-embroidered in Lucknow, India",
+      "slow_fashion_note": "Due to individual needlework, subtle variances highlight true artisanal provenance."
+    }
+  },
+  "newsletter": {
+    "label": "Subscribe to The Atelier Dispatch",
+    "placeholder": "Enter your email address",
+    "button_label": "Join The Atelier",
+    "success": "You have been added to our private atelier ledger."
+  }
+}

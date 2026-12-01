@@ -1,0 +1,62 @@
+{%- if section.settings.show_announcement -%}
+  <div class="khisa-announcement" role="region" aria-label="Announcement" style="{% if section.settings.bg_color != blank %}background-color: {{ section.settings.bg_color }};{% endif %}{% if section.settings.text_color != blank %}color: {{ section.settings.text_color }};{% endif %}">
+    <div class="khisa-container khisa-announcement__inner">
+      <div class="khisa-announcement__content">
+        {%- if section.settings.show_dot -%}
+          <span class="khisa-announcement__dot"></span>
+        {%- endif -%}
+        <span class="khisa-announcement__text">{{ section.settings.text }}</span>
+        {%- if section.settings.link != blank and section.settings.link_text != blank -%}
+          <a href="{{ section.settings.link }}" class="khisa-announcement__link">{{ section.settings.link_text }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dot",
+      "label": "Show terracotta accent dot",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "HEIRLOOM AWADHI NEEDLEWORK • CONTEMPORARY TAILORED SILHOUETTES • COMPLIMENTARY DOMESTIC DISPATCH"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link URL"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link label",
+      "default": "Explore The Collection"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Custom background color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Custom text color"
+    }
+  ]
+}
+{% endschema %}

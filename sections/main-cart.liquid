@@ -1,0 +1,135 @@
+<section class="khisa-cart-page" id="khisa-cart-page">
+  <div class="khisa-container khisa-cart-page__container">
+    <div class="khisa-section-header">
+      <div class="khisa-section-header__left">
+        <span class="khisa-micro-label">{{ section.settings.pretitle | default: "WARDROBE SELECTION" }}</span>
+        <h1 class="khisa-section-title">{{ section.settings.title | default: "Your Bag" }}</h1>
+      </div>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" id="khisa-cart-form" class="khisa-cart-form">
+        <div class="khisa-cart-table">
+          <div class="khisa-cart-table__head">
+            <span class="khisa-micro-label">SILHOUETTE</span>
+            <span class="khisa-micro-label">QUANTITY</span>
+            <span class="khisa-micro-label">TOTAL</span>
+          </div>
+
+          <div class="khisa-cart-table__body">
+            {%- for item in cart.items -%}
+              <div class="khisa-cart-row">
+                <div class="khisa-cart-row__item">
+                  {%- if item.image != blank -%}
+                    <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" width="70" height="88" loading="lazy" class="khisa-cart-row__img">
+                  {%- endif -%}
+                  <div>
+                    <h3 class="khisa-cart-row__title"><a href="{{ item.url }}">{{ item.product.title }}</a></h3>
+                    {%- unless item.variant.title contains 'Default' -%}
+                      <p class="khisa-caption">{{ item.variant.title }}</p>
+                    {%- endunless -%}
+                    <span class="khisa-caption khisa-caption--terracotta">{{ item.price | money }}</span>
+                  </div>
+                </div>
+
+                <div class="khisa-cart-row__qty">
+                  <div class="khisa-qty-stepper">
+                    <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" class="khisa-qty-stepper__btn" aria-label="Decrease quantity">-</a>
+                    <span class="khisa-qty-stepper__val">{{ item.quantity }}</span>
+                    <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" class="khisa-qty-stepper__btn" aria-label="Increase quantity">+</a>
+                  </div>
+                </div>
+
+                <div class="khisa-cart-row__total">
+                  <span>{{ item.final_line_price | money }}</span>
+                  <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0" class="khisa-cart-row__remove">Remove</a>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <div class="khisa-cart-page__summary">
+          {%- if settings.enable_cart_notes and section.settings.show_cart_note -%}
+            <div class="khisa-cart-note khisa-cart-note--page">
+              <label for="khisa-cart-note" class="khisa-micro-label">Tailoring or Gift Note</label>
+              <textarea
+                id="khisa-cart-note"
+                name="note"
+                class="khisa-input khisa-cart-note__input"
+                rows="3"
+                placeholder="Add bespoke tailoring instructions or a personal note..."
+              >{{ cart.note }}</textarea>
+            </div>
+          {%- endif -%}
+
+          <div class="khisa-cart-page__subtotal-box">
+            <div class="khisa-cart-drawer__subtotal-row">
+              <span>Subtotal</span>
+              <strong class="khisa-pdp__price">{{ cart.total_price | money }}</strong>
+            </div>
+            <p class="khisa-caption">{{ section.settings.tax_notice | default: "Taxes and duties calculated at checkout. Complimentary domestic shipping applied." }}</p>
+            <button type="submit" name="checkout" class="khisa-btn khisa-btn--primary khisa-cart-page__checkout-btn">
+              {{ section.settings.checkout_label | default: "Proceed to Secure Checkout" }}
+            </button>
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="khisa-cart-page__empty">
+        <p class="khisa-caption">{{ section.settings.empty_text | default: "Your bag holds no silhouettes at this moment." }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="khisa-btn khisa-btn--primary">{{ section.settings.continue_label | default: "Explore Silhouettes" }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "WARDROBE SELECTION"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Your Bag"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_note",
+      "label": "Show tailoring / order note",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tax_notice",
+      "label": "Tax & shipping notice",
+      "default": "Taxes and duties calculated at checkout. Complimentary domestic shipping applied."
+    },
+    {
+      "type": "text",
+      "id": "checkout_label",
+      "label": "Checkout button label",
+      "default": "Proceed to Secure Checkout"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty cart message",
+      "default": "Your bag holds no silhouettes at this moment."
+    },
+    {
+      "type": "text",
+      "id": "continue_label",
+      "label": "Continue shopping button label",
+      "default": "Explore Silhouettes"
+    }
+  ]
+}
+{% endschema %}

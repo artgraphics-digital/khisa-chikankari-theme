@@ -1,0 +1,317 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Khisa Chikankari Theme",
+    "theme_version": "2.0.0",
+    "theme_author": "Khisa Atelier",
+    "theme_documentation_url": "https://instagram.com/khisachikankari",
+    "theme_support_url": "https://instagram.com/khisachikankari"
+  },
+  {
+    "name": "Logo & Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Custom Brand Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 50,
+        "max": 300,
+        "step": 5,
+        "unit": "px",
+        "label": "Custom logo width (desktop)",
+        "default": 130
+      },
+      {
+        "type": "range",
+        "id": "logo_width_mobile",
+        "min": 40,
+        "max": 200,
+        "step": 5,
+        "unit": "px",
+        "label": "Custom logo width (mobile)",
+        "default": 100
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Canvas & Surfaces"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Canvas ground (Mulmul Ivory)",
+        "default": "#F1EEE6"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Card Surface (White)",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_tint",
+        "label": "Media Backdrop Tint",
+        "default": "#F8F6F1"
+      },
+      {
+        "type": "header",
+        "content": "Ink & Accents"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Brand Ink (Deep Charcoal)",
+        "default": "#211D19"
+      },
+      {
+        "type": "color",
+        "id": "color_ink_muted",
+        "label": "Muted Ink (Secondary Text)",
+        "default": "#5C554E"
+      },
+      {
+        "type": "color",
+        "id": "color_terracotta",
+        "label": "Terracotta Rust (Accent)",
+        "default": "#DC5F2D"
+      },
+      {
+        "type": "color",
+        "id": "color_terracotta_ink",
+        "label": "Terracotta Ink (Accessible Text)",
+        "default": "#A8431B"
+      },
+      {
+        "type": "color",
+        "id": "color_lavender",
+        "label": "Dusty Lavender",
+        "default": "#ADA6BC"
+      }
+    ]
+  },
+  {
+    "name": "Typography & Layout",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Display headings use Frank Ruhl Libre. Body and UI elements use Mulish for optimal legibility."
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "min": 85,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "label": "Heading scale factor",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "min": 90,
+        "max": 115,
+        "step": 5,
+        "unit": "%",
+        "label": "Body text scale factor",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "label": "Maximum page width",
+        "default": 1280
+      },
+      {
+        "type": "select",
+        "id": "section_spacing",
+        "label": "Vertical section rhythm",
+        "options": [
+          {
+            "value": "compact",
+            "label": "Compact (60px / 36px)"
+          },
+          {
+            "value": "standard",
+            "label": "Standard Atelier (80px / 48px)"
+          },
+          {
+            "value": "generous",
+            "label": "Generous Editorial (104px / 64px)"
+          }
+        ],
+        "default": "standard"
+      },
+      {
+        "type": "select",
+        "id": "border_radius_style",
+        "label": "Architectural corner style",
+        "options": [
+          {
+            "value": "sharp",
+            "label": "Sharp Tailored (0px)"
+          },
+          {
+            "value": "architectural",
+            "label": "Architectural (2px–4px)"
+          },
+          {
+            "value": "soft",
+            "label": "Soft Editorial (6px–8px)"
+          }
+        ],
+        "default": "architectural"
+      }
+    ]
+  },
+  {
+    "name": "Product Cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Product image aspect ratio",
+        "options": [
+          {
+            "value": "4/5",
+            "label": "Portrait (4:5)"
+          },
+          {
+            "value": "3/4",
+            "label": "Tall Editorial (3:4)"
+          },
+          {
+            "value": "1/1",
+            "label": "Square (1:1)"
+          }
+        ],
+        "default": "4/5"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_secondary_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Show brand / craft provenance tag",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_quick_add",
+        "label": "Show quick add button on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_sizes",
+        "label": "Show available size pills",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "default_craft_tag",
+        "label": "Default craft tag when none specified",
+        "default": "HAND-TACKED BAKHIYA • PURE MULMUL"
+      }
+    ]
+  },
+  {
+    "name": "Cart Drawer & Shipping",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_cart_drawer",
+        "label": "Enable slide-out cart drawer",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cart_notes",
+        "label": "Enable order / tailoring notes in cart",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_free_shipping_bar",
+        "label": "Show complimentary shipping progress bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_threshold",
+        "label": "Free domestic shipping threshold (in store currency)",
+        "default": "5000"
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_text",
+        "label": "Complimentary shipping qualified text",
+        "default": "You have unlocked complimentary domestic dispatch."
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      {
+        "type": "text",
+        "id": "search_popular_tags",
+        "label": "Popular search tags (comma-separated)",
+        "default": "Mulmul, Bakhiya, Trouser, Linen"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram URL",
+        "default": "https://www.instagram.com/khisachikankari"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter_link",
+        "label": "X / Twitter URL"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "YouTube URL"
+      }
+    ]
+  }
+]

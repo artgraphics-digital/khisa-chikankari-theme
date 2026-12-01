@@ -1,0 +1,98 @@
+<section class="khisa-featured-collection" id="khisa-collection-{{ section.id }}">
+  <div class="khisa-container">
+    <div class="khisa-section-header">
+      <div class="khisa-section-header__left">
+        <span class="khisa-micro-label">{{ section.settings.pretitle | default: "CURRENT SILHOUETTES" }}</span>
+        <h2 class="khisa-section-title">{{ section.settings.title | default: "The Daily Rotation Archive" }}</h2>
+      </div>
+      <div class="khisa-section-header__right">
+        {%- if section.settings.show_view_all -%}
+          {%- assign view_all_url = section.settings.collection.url | default: routes.all_products_collection_url -%}
+          <a href="{{ view_all_url }}" class="khisa-btn khisa-btn--secondary khisa-btn--sm">
+            {{ section.settings.view_all_label | default: "View All Silhouettes" }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Collection Grid -->
+    <div class="khisa-product-grid khisa-grid--cols-{{ section.settings.columns_desktop | default: 4 }}">
+      {%- liquid
+        assign target_collection = collections[section.settings.collection]
+        assign product_limit = section.settings.products_to_show | default: 4
+      -%}
+
+      {%- if target_collection != blank and target_collection.products_count > 0 -%}
+        {%- for product in target_collection.products limit: product_limit -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Editorial Mockups for live store preview -->
+        {%- for i in (1..product_limit) -%}
+          {% render 'product-card', placeholder_index: i %}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "CURRENT SILHOUETTES"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "The Daily Rotation Archive"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Products to display",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View All' button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "'View All' button label",
+      "default": "View All Silhouettes"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

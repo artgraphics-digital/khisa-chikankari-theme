@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Khisa Chikankari — Design System Tokens (tokens.css)
+   Contemporary Luxury | Lucknowi Craftsmanship & Western Tailoring
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Color Palette — Surfaces & Brand Ink
+     ------------------------------------------------------------------------ */
+  --khisa-ivory: #F1EEE6;           /* Warm Ivory / Mulmul: primary page ground */
+  --khisa-ink: #211D19;             /* Deep Charcoal Ink: primary brand ink, CTAs, dark bands */
+  --khisa-terracotta: #DC5F2D;      /* Terracotta Rust: primary accent (logo flame-stitch dot) */
+  --khisa-terracotta-ink: #A8431B;  /* Accessible rust ink (>= 4.5:1 on ivory/white for small text) */
+  --khisa-lavender: #ADA6BC;        /* Dusty Lavender: secondary muted accent & dividers */
+  --khisa-white: #FFFFFF;           /* Pure White: elevated cards & modals */
+  --khisa-soft-tint: #F8F6F1;       /* Soft Tint: subtle secondary card/input inset */
+
+  /* Semantic Palette (harmonized with warm terracotta & ivory ground) */
+  --khisa-success: #2E6D4E;
+  --khisa-warning: #DC8A2D;
+  --khisa-danger: #B83227;
+
+  /* Ink & Border Opacity Scale (derived from #211D19 & #F1EEE6) */
+  --khisa-ink-muted: #5C554E;       /* >= 6.4:1 contrast on #F1EEE6 and #FFFFFF */
+  --khisa-ink-subtle: #6D665E;      /* >= 4.9:1 contrast on #F1EEE6 and #FFFFFF */
+  --khisa-ivory-muted: #D8D2C5;     /* >= 10:1 contrast on #211D19 dark bands */
+  --khisa-border: rgba(33, 29, 25, 0.16);
+  --khisa-border-strong: #211D19;
+  --khisa-border-lavender: #ADA6BC;
+  --khisa-border-inverse: rgba(241, 238, 230, 0.22);
+
+  /* Semantic Aliases */
+  --color-bg: var(--khisa-ivory);
+  --color-surface: var(--khisa-white);
+  --color-surface-tint: var(--khisa-soft-tint);
+  --color-surface-dark: var(--khisa-ink);
+  --color-text: var(--khisa-ink);
+  --color-text-muted: var(--khisa-ink-muted);
+  --color-text-inverse: var(--khisa-ivory);
+  --color-accent: var(--khisa-terracotta);
+  --color-accent-ink: var(--khisa-terracotta-ink);
+  --color-accent-muted: var(--khisa-lavender);
+
+  /* ------------------------------------------------------------------------
+     2. Typography — Font Families, Scale, Tracking & Line Heights
+     ------------------------------------------------------------------------ */
+  --font-display: 'Frank Ruhl Libre', Georgia, 'Times New Roman', serif;
+  --font-body: 'Mulish', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Fluid Editorial Display & Modular UI Scale */
+  --text-h1: clamp(2.25rem, 4vw, 3.5rem);      /* 36px -> 56px */
+  --text-h2: clamp(1.75rem, 3vw, 2.5rem);      /* 28px -> 40px */
+  --text-h3: clamp(1.25rem, 1.8vw, 1.625rem);  /* 20px -> 26px */
+  --text-h4: 1.125rem;                         /* 18px */
+  --text-body: 1rem;                           /* 16px */
+  --text-sm: 0.875rem;                         /* 14px */
+  --text-micro: 0.75rem;                       /* 12px tracked uppercase */
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Line Heights */
+  --leading-display: 1.12;
+  --leading-heading: 1.24;
+  --leading-body: 1.65;
+  --leading-ui: 1.35;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-micro: 0.08em;
+
+  /* ------------------------------------------------------------------------
+     3. Layout, Grid & Spacing Rhythm (4px / 8px baseline)
+     ------------------------------------------------------------------------ */
+  --container-max: 1320px;
+  --gutter-desktop: 32px;
+  --gutter-mobile: 20px;
+
+  --section-py-desktop: 80px;
+  --section-py-mobile: 48px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+
+  /* Header & Chrome Sizing */
+  --announcement-height: 34px;
+  --nav-wordmark-height: 36px;       /* Compact horizontal wordmark height (36px-44px target) */
+  --header-height: 68px;
+
+  /* ------------------------------------------------------------------------
+     4. Architectural Borders, Corner Radii & Elevation
+     ------------------------------------------------------------------------ */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;                  /* Tailored architectural corners (2px-4px) */
+  --radius-pill: 9999px;             /* Reserved strictly for tiny status dots/swatches */
+
+  --border-width: 1px;
+  --border-hairline: 1px solid var(--khisa-border);
+  --border-strong: 1px solid var(--khisa-ink);
+  --border-lavender: 1px solid var(--khisa-lavender);
+
+  --shadow-none: none;
+  --shadow-subtle: 0 2px 12px rgba(33, 29, 25, 0.05);
+  --shadow-focus: 0 0 0 2px var(--khisa-ivory), 0 0 0 4px var(--khisa-ink);
+
+  /* ------------------------------------------------------------------------
+     5. Restrained Motion & Interaction Transitions
+     ------------------------------------------------------------------------ */
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.64, 0, 0.78, 0);
+  --duration-fast: 180ms;
+  --duration-base: 260ms;
+  --duration-slow: 380ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

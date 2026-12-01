@@ -1,0 +1,319 @@
+<footer class="khisa-footer" role="contentinfo">
+  <!-- Provenance Hallmarks Bar -->
+  {%- if section.settings.show_hallmarks -%}
+    <div class="khisa-footer__hallmarks">
+      <div class="khisa-container">
+        <div class="khisa-footer__hallmarks-grid">
+          <div class="khisa-hallmark-item">
+            <span class="khisa-hallmark-item__dot"></span>
+            <span class="khisa-hallmark-item__title">{{ section.settings.hallmark_1_title | default: "Artisanal Lucknow Provenance" }}</span>
+            <span class="khisa-hallmark-item__desc">{{ section.settings.hallmark_1_desc | default: "Every motif hand-embroidered by master artisans in Awadh" }}</span>
+          </div>
+          <div class="khisa-hallmark-item">
+            <span class="khisa-hallmark-item__dot"></span>
+            <span class="khisa-hallmark-item__title">{{ section.settings.hallmark_2_title | default: "Slow Architectural Design" }}</span>
+            <span class="khisa-hallmark-item__desc">{{ section.settings.hallmark_2_desc | default: "Structured Western silhouettes tailored for modern rotation" }}</span>
+          </div>
+          <div class="khisa-hallmark-item">
+            <span class="khisa-hallmark-item__dot"></span>
+            <span class="khisa-hallmark-item__title">{{ section.settings.hallmark_3_title | default: "Pure Natural Textiles" }}</span>
+            <span class="khisa-hallmark-item__desc">{{ section.settings.hallmark_3_desc | default: "Breathable linens, heirloom mulmul, and zero synthetic shortcuts" }}</span>
+          </div>
+          <div class="khisa-hallmark-item">
+            <span class="khisa-hallmark-item__dot"></span>
+            <span class="khisa-hallmark-item__title">{{ section.settings.hallmark_4_title | default: "Ethical Craft Collaboration" }}</span>
+            <span class="khisa-hallmark-item__desc">{{ section.settings.hallmark_4_desc | default: "Fair living wages empowering multi-generational craftswomen" }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="khisa-container khisa-footer__main">
+    <div class="khisa-footer__grid">
+      <!-- Col 1: Brand Provenance & Inverse Crest -->
+      <div class="khisa-footer__col khisa-footer__col--brand">
+        <div class="khisa-footer__logo">
+          {%- if section.settings.footer_logo != blank -%}
+            <img 
+              src="{{ section.settings.footer_logo | image_url: width: 300 }}" 
+              alt="{{ shop.name | escape }}"
+              width="{{ section.settings.footer_logo_width | default: 140 }}"
+              style="max-width: {{ section.settings.footer_logo_width | default: 140 }}px; height: auto;"
+              loading="lazy"
+            >
+          {%- else -%}
+            {% render 'khisa-logo-full', is_inverse: true, class: 'khisa-footer-crest' %}
+          {%- endif -%}
+        </div>
+        <p class="khisa-footer__manifesto">
+          {{ section.settings.brand_manifesto | default: "Born in Lucknow, the historic heart of chikankari, Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. By placing intricate needlework onto structured shirts, tailored trousers, and daily staples, we bring slow artisanal heritage into your daily rotation." }}
+        </p>
+        {%- if section.settings.show_social_icons -%}
+          <div class="khisa-footer__social">
+            {% render 'social-icons' %}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Col 2: Navigation Menu 1 -->
+      <div class="khisa-footer__col">
+        <h4 class="khisa-footer__heading">{{ section.settings.menu_1_title | default: "The Silhouettes" }}</h4>
+        <ul class="khisa-footer__links">
+          {%- assign col2_menu = linklists[section.settings.menu_1].links -%}
+          {%- if col2_menu.size > 0 -%}
+            {%- for link in col2_menu -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="/collections/all">Complete Wardrobe</a></li>
+            <li><a href="/collections/shirts">Structured Shirts</a></li>
+            <li><a href="/collections/trousers">Tailored Trousers</a></li>
+            <li><a href="/collections/dresses">Contemporary Dresses</a></li>
+            <li><a href="/collections/everyday-staples">Everyday Staples</a></li>
+            <li><a href="/collections/curated-archive">Curated Archive</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <!-- Col 3: Navigation Menu 2 -->
+      <div class="khisa-footer__col">
+        <h4 class="khisa-footer__heading">{{ section.settings.menu_2_title | default: "Heirloom Craft" }}</h4>
+        <ul class="khisa-footer__links">
+          {%- assign col3_menu = linklists[section.settings.menu_2].links -%}
+          {%- if col3_menu.size > 0 -%}
+            {%- for link in col3_menu -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="/pages/about">The Khisa Story</a></li>
+            <li><a href="/pages/craft-stitches">Stitch Lexicon (Bakhiya & Phanda)</a></li>
+            <li><a href="/pages/artisans">Artisan Community</a></li>
+            <li><a href="/pages/sustainability">Slow Fashion Philosophy</a></li>
+            <li><a href="/pages/garment-care">Care & Preservation</a></li>
+            <li><a href="/pages/contact">Atelier Appointments</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <!-- Col 4: Atelier Newsletter Dispatch -->
+      {%- if section.settings.show_newsletter -%}
+        <div class="khisa-footer__col khisa-footer__col--newsletter">
+          <h4 class="khisa-footer__heading">{{ section.settings.newsletter_title | default: "The Atelier Dispatch" }}</h4>
+          <p class="khisa-footer__text">
+            {{ section.settings.newsletter_text | default: "Receive private invitations to limited silhouette releases, needlework provenance stories, and studio insights." }}
+          </p>
+          {% form 'customer', class: 'khisa-footer__form' %}
+            <input type="hidden" name="contact[tags]" value="newsletter,atelier">
+            <div class="khisa-footer__input-wrap">
+              <input 
+                type="email" 
+                name="contact[email]" 
+                placeholder="Your email address" 
+                class="khisa-input khisa-input--inverse"
+                required
+                aria-label="Email Address for Atelier Dispatch"
+              >
+              <button type="submit" class="khisa-btn khisa-btn--terracotta khisa-footer__submit-btn">
+                {{ section.settings.newsletter_btn_label | default: "Join" }}
+              </button>
+            </div>
+            {%- if form.posted_successfully? -%}
+              <p class="khisa-footer__form-success">You have been added to our private atelier ledger.</p>
+            {%- endif -%}
+          {% endform %}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Architectural Hairline Divider -->
+    <div class="khisa-footer__divider"></div>
+
+    <!-- Bottom Legals & Provenance Copyright -->
+    <div class="khisa-footer__bottom">
+      <div class="khisa-footer__legal">
+        <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.copyright_text | default: "All slow fashion rights reserved." }}</span>
+        {%- if section.settings.provenance_text != blank -%}
+          <span>{{ section.settings.provenance_text }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_payment_methods and shop.enabled_payment_types.size > 0 -%}
+        <div class="khisa-footer__payments">
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag: class: 'khisa-payment-icon' }}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer Provenance",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_hallmarks",
+      "label": "Show top hallmarks bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "hallmark_1_title",
+      "label": "Hallmark 1 Title",
+      "default": "Artisanal Lucknow Provenance"
+    },
+    {
+      "type": "text",
+      "id": "hallmark_1_desc",
+      "label": "Hallmark 1 Description",
+      "default": "Every motif hand-embroidered by master artisans in Awadh"
+    },
+    {
+      "type": "text",
+      "id": "hallmark_2_title",
+      "label": "Hallmark 2 Title",
+      "default": "Slow Architectural Design"
+    },
+    {
+      "type": "text",
+      "id": "hallmark_2_desc",
+      "label": "Hallmark 2 Description",
+      "default": "Structured Western silhouettes tailored for modern rotation"
+    },
+    {
+      "type": "text",
+      "id": "hallmark_3_title",
+      "label": "Hallmark 3 Title",
+      "default": "Pure Natural Textiles"
+    },
+    {
+      "type": "text",
+      "id": "hallmark_3_desc",
+      "label": "Hallmark 3 Description",
+      "default": "Breathable linens, heirloom mulmul, and zero synthetic shortcuts"
+    },
+    {
+      "type": "text",
+      "id": "hallmark_4_title",
+      "label": "Hallmark 4 Title",
+      "default": "Ethical Craft Collaboration"
+    },
+    {
+      "type": "text",
+      "id": "hallmark_4_desc",
+      "label": "Hallmark 4 Description",
+      "default": "Fair living wages empowering multi-generational craftswomen"
+    },
+    {
+      "type": "header",
+      "content": "Brand Column"
+    },
+    {
+      "type": "image_picker",
+      "id": "footer_logo",
+      "label": "Custom Footer Logo"
+    },
+    {
+      "type": "range",
+      "id": "footer_logo_width",
+      "min": 80,
+      "max": 250,
+      "step": 5,
+      "unit": "px",
+      "label": "Footer logo width",
+      "default": 140
+    },
+    {
+      "type": "textarea",
+      "id": "brand_manifesto",
+      "label": "Brand Manifesto",
+      "default": "Born in Lucknow, the historic heart of chikankari, Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. By placing intricate needlework onto structured shirts, tailored trousers, and daily staples, we bring slow artisanal heritage into your daily rotation."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_icons",
+      "label": "Show social media icons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Navigation Columns"
+    },
+    {
+      "type": "text",
+      "id": "menu_1_title",
+      "label": "Column 2 Heading",
+      "default": "The Silhouettes"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Column 2 Menu"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_title",
+      "label": "Column 3 Heading",
+      "default": "Heirloom Craft"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Column 3 Menu"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter Column"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter signup",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter Heading",
+      "default": "The Atelier Dispatch"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "Newsletter Text",
+      "default": "Receive private invitations to limited silhouette releases, needlework provenance stories, and studio insights."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_btn_label",
+      "label": "Submit button label",
+      "default": "Join"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Bar & Legal"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright suffix",
+      "default": "All slow fashion rights reserved."
+    },
+    {
+      "type": "text",
+      "id": "provenance_text",
+      "label": "Provenance line",
+      "default": "Crafted with Awadhi artisans in Lucknow, Uttar Pradesh."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_methods",
+      "label": "Show accepted payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

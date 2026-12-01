@@ -1,0 +1,176 @@
+{% comment %}
+  Khisa Chikankari — Luxury Product Card
+  Portrait aspect ratio (configurable via Theme Settings), soft-tint backdrop,
+  1px architectural border, authentic Awadhi stitch & fabric tag, Frank Ruhl Libre typography.
+  Accepts:
+  - product: {Object} Product Liquid object
+  - placeholder_index: {Number} Optional index for mockup state
+{% endcomment %}
+
+{%- liquid
+  assign is_real_product = false
+  if product and product.title != blank
+    assign is_real_product = true
+  endif
+
+  assign default_tag = settings.default_craft_tag | default: "HAND-TACKED BAKHIYA • PURE MULMUL"
+
+  if is_real_product
+    assign card_title = product.title
+    assign card_url = product.url
+    assign card_image = product.featured_media.preview_image | default: product.featured_image
+    assign card_secondary_image = product.media[1].preview_image
+    assign card_price = product.price
+    assign card_available = product.available
+    assign first_variant = product.selected_or_first_available_variant
+
+    assign craft_tag = product.metafields.khisa.craft_tag.value
+    if craft_tag == blank
+      assign craft_tag = product.type | default: default_tag
+    endif
+  else
+    assign mod_idx = placeholder_index | default: 1 | modulo: 4
+    case mod_idx
+      when 0
+        assign card_title = "The Hazratganj Pleated Shirt"
+        assign craft_tag = "HAND-TACKED BAKHIYA • ORGANIC LINEN"
+        assign mock_price = 720000
+      when 1
+        assign card_title = "The Gomti Relaxed Trouser"
+        assign craft_tag = "PHANDA & MURRI • CRIMPED LINEN"
+        assign mock_price = 840000
+      when 2
+        assign card_title = "The Awadh Structured Tunic"
+        assign craft_tag = "SHADOW WORK • BREATHABLE COTTON"
+        assign mock_price = 680000
+      else
+        assign card_title = "The Qaisar Trench Overcoat"
+        assign craft_tag = "KEEL KANGAN MOTIF • HERITAGE COTTON"
+        assign mock_price = 1150000
+    endcase
+    assign card_url = "#"
+    assign card_price = mock_price
+    assign card_available = true
+  endif
+-%}
+
+<div class="khisa-product-card" data-product-id="{{ product.id | default: placeholder_index }}">
+  <div class="khisa-product-card__media-wrap">
+    <a href="{{ card_url }}" class="khisa-product-card__link" aria-label="{{ card_title | escape }}">
+      <div class="khisa-product-card__media-inner">
+        {%- if is_real_product and card_image != blank -%}
+          <img
+            src="{{ card_image | image_url: width: 800 }}"
+            srcset="{{ card_image | image_url: width: 400 }} 400w, {{ card_image | image_url: width: 800 }} 800w"
+            sizes="(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw"
+            alt="{{ card_image.alt | default: card_title | escape }}"
+            loading="lazy"
+            class="khisa-product-card__img khisa-product-card__img--primary"
+            width="{{ card_image.width }}"
+            height="{{ card_image.height }}"
+          >
+          {%- if settings.card_show_secondary_image and card_secondary_image != blank -%}
+            <img
+              src="{{ card_secondary_image | image_url: width: 800 }}"
+              srcset="{{ card_secondary_image | image_url: width: 400 }} 400w, {{ card_secondary_image | image_url: width: 800 }} 800w"
+              sizes="(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw"
+              alt="{{ card_secondary_image.alt | default: card_title | escape }}"
+              loading="lazy"
+              class="khisa-product-card__img khisa-product-card__img--secondary"
+              width="{{ card_secondary_image.width }}"
+              height="{{ card_secondary_image.height }}"
+            >
+          {%- endif -%}
+        {%- else -%}
+          <!-- Editorial Placeholder Silhouette Graphic -->
+          <div class="khisa-product-card__placeholder">
+            <div class="khisa-product-card__artisan-pattern">
+              <div class="khisa-product-card__stitch-graphic">
+                {% render 'icon-needle' %}
+              </div>
+              <span class="khisa-product-card__placeholder-label">Heirloom Lucknow Tailoring</span>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </a>
+
+    <!-- Craft Tag Overlay -->
+    {%- if settings.card_show_vendor and craft_tag != blank -%}
+      <div class="khisa-product-card__tag-badge">
+        <span>{{ craft_tag }}</span>
+      </div>
+    {%- endif -%}
+
+    <!-- Quick Action Tray -->
+    {%- if settings.card_show_quick_add -%}
+      <div class="khisa-product-card__quick-actions">
+        {%- if is_real_product -%}
+          <button
+            type="button"
+            class="khisa-btn khisa-btn--secondary khisa-btn--sm khisa-product-card__quick-btn"
+            data-quick-add="{{ first_variant.id }}"
+            {% unless card_available %}disabled{% endunless %}
+          >
+            {% if card_available %}Quick Selection{% else %}Archived{% endif %}
+          </button>
+        {%- else -%}
+          <button
+            type="button"
+            class="khisa-btn khisa-btn--secondary khisa-btn--sm khisa-product-card__quick-btn"
+            onclick="window.khisaDrawer && window.khisaDrawer.openDemo('{{ card_title | escape }}', '{{ card_price | money | escape }}')"
+          >
+            View Silhouette
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="khisa-product-card__info">
+    {%- if settings.card_show_vendor -%}
+      <div class="khisa-product-card__craft-meta">
+        <span class="khisa-product-card__craft-origin">{{ product.vendor | default: "Lucknow Atelier" }}</span>
+      </div>
+    {%- endif -%}
+
+    <h3 class="khisa-product-card__title">
+      <a href="{{ card_url }}">{{ card_title }}</a>
+    </h3>
+
+    <div class="khisa-product-card__price-row">
+      {%- if is_real_product -%}
+        {% render 'price', product: product %}
+      {%- else -%}
+        <span class="khisa-price__regular">{{ card_price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    <!-- Architectural size selector pills -->
+    {%- if settings.card_show_sizes -%}
+      {%- if is_real_product -%}
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            {%- assign option_name_down = option.name | downcase -%}
+            {%- if option_name_down contains 'size' or forloop.first -%}
+              <div class="khisa-product-card__sizes">
+                {%- for value in option.values limit: 6 -%}
+                  <a href="{{ card_url }}?variant={{ first_variant.id }}" class="khisa-size-pill">{{ value }}</a>
+                {%- endfor -%}
+              </div>
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endunless -%}
+      {%- else -%}
+        <div class="khisa-product-card__sizes">
+          <span class="khisa-size-pill">XS</span>
+          <span class="khisa-size-pill">S</span>
+          <span class="khisa-size-pill">M</span>
+          <span class="khisa-size-pill">L</span>
+          <span class="khisa-size-pill">XL</span>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>

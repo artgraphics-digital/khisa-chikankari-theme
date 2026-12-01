@@ -1,0 +1,224 @@
+<section class="khisa-artisan {% if section.settings.image_position == 'left' %}khisa-artisan--reverse{% endif %}" id="khisa-artisan-{{ section.id }}">
+  <div class="khisa-container">
+    <div class="khisa-artisan__inner">
+      <div class="khisa-artisan__col khisa-artisan__col--story">
+        <span class="khisa-micro-label">{{ section.settings.pretitle | default: "PROVENANCE & ARTISAN COMMUNITY" }}</span>
+        <h2 class="khisa-artisan__title">
+          {{ section.settings.title | default: "Honoring the Hands Behind Every Thread in Lucknow." }}
+        </h2>
+        <div class="khisa-artisan__story-text">
+          {%- if section.settings.body_text != blank -%}
+            {{ section.settings.body_text }}
+          {%- else -%}
+            <p class="khisa-artisan__paragraph">
+              Chikankari is an art of patience. Unlike mechanical factory embroidery, every knot of <em>phanda</em> and every stroke of <em>bakhiya</em> is set by hand using a fine needle and single-ply thread. 
+            </p>
+            <p class="khisa-artisan__paragraph">
+              We collaborate directly with women artisans across Lucknow's historic craft clusters. In our decentralized atelier model, craftswomen retain autonomy over their daily schedules, earn fair and transparent wages, and maintain ownership of their ancestral legacy.
+            </p>
+          {%- endif -%}
+        </div>
+        
+        <div class="khisa-artisan__points">
+          <div class="khisa-artisan-point">
+            <span class="khisa-artisan-point__bullet">✦</span>
+            <div>
+              <h4 class="khisa-artisan-point__title">{{ section.settings.point_1_title | default: "Direct Artisan Collaboration" }}</h4>
+              <p class="khisa-artisan-point__desc">{{ section.settings.point_1_desc | default: "Eliminating middlemen to ensure living compensation goes directly to the craftswomen." }}</p>
+            </div>
+          </div>
+          <div class="khisa-artisan-point">
+            <span class="khisa-artisan-point__bullet">✦</span>
+            <div>
+              <h4 class="khisa-artisan-point__title">{{ section.settings.point_2_title | default: "Preserving Vanishing Techniques" }}</h4>
+              <p class="khisa-artisan-point__desc">{{ section.settings.point_2_desc | default: "Reviving complex heirloom stitches like Murri and Keel Kangan that mass manufacturing discarded." }}</p>
+            </div>
+          </div>
+        </div>
+
+        {%- if section.settings.cta_label != blank -%}
+          <div class="khisa-artisan__cta">
+            <a href="{{ section.settings.cta_link | default: '/pages/about' }}" class="khisa-btn khisa-btn--secondary">
+              {{ section.settings.cta_label }}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="khisa-artisan__col khisa-artisan__col--visual">
+        <div class="khisa-artisan__frame">
+          {%- if section.settings.spotlight_image != blank -%}
+            <img 
+              src="{{ section.settings.spotlight_image | image_url: width: 800 }}" 
+              alt="{{ section.settings.title | escape }}"
+              class="khisa-artisan__photo"
+              loading="lazy"
+              width="500"
+              height="600"
+            >
+          {%- else -%}
+            <!-- Architectural Protocol Badge Showcase -->
+            <div class="khisa-artisan__embroidery-card">
+              <div class="khisa-artisan__embroidery-header">
+                <span class="khisa-micro-label">{{ section.settings.protocol_heading | default: "THE ATELIER PROTOCOL" }}</span>
+                <span class="khisa-caption">{{ section.settings.protocol_location | default: "LUCKNOW, U.P." }}</span>
+              </div>
+              <div class="khisa-artisan__embroidery-body">
+                <div class="khisa-artisan__stat-row">
+                  <span class="khisa-artisan__stat-label">Needle Gauge:</span>
+                  <span class="khisa-artisan__stat-val">{{ section.settings.stat_needle | default: "No. 10 Fine Awadhi Steel" }}</span>
+                </div>
+                <div class="khisa-artisan__stat-row">
+                  <span class="khisa-artisan__stat-label">Base Textile:</span>
+                  <span class="khisa-artisan__stat-val">{{ section.settings.stat_textile | default: "100% Unbleached Cotton & Mulmul" }}</span>
+                </div>
+                <div class="khisa-artisan__stat-row">
+                  <span class="khisa-artisan__stat-label">Washing Method:</span>
+                  <span class="khisa-artisan__stat-val">{{ section.settings.stat_washing | default: "Sun-bleached river wash without chlorine" }}</span>
+                </div>
+                <div class="khisa-artisan__stat-row">
+                  <span class="khisa-artisan__stat-label">Certification:</span>
+                  <span class="khisa-artisan__stat-val">{{ section.settings.stat_certification | default: "Authentic Awadh Craft Provenance" }}</span>
+                </div>
+              </div>
+              <div class="khisa-artisan__embroidery-footer">
+                {% render 'icon-needle' %}
+                <span>{{ section.settings.protocol_footer | default: "Every stitch tells a story of Lucknowi grace." }}</span>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Artisan Spotlight",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "PROVENANCE & ARTISAN COMMUNITY"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Honoring the Hands Behind Every Thread in Lucknow."
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Story Body Text"
+    },
+    {
+      "type": "header",
+      "content": "Artisan Core Points"
+    },
+    {
+      "type": "text",
+      "id": "point_1_title",
+      "label": "Point 1 Title",
+      "default": "Direct Artisan Collaboration"
+    },
+    {
+      "type": "text",
+      "id": "point_1_desc",
+      "label": "Point 1 Description",
+      "default": "Eliminating middlemen to ensure living compensation goes directly to the craftswomen."
+    },
+    {
+      "type": "text",
+      "id": "point_2_title",
+      "label": "Point 2 Title",
+      "default": "Preserving Vanishing Techniques"
+    },
+    {
+      "type": "text",
+      "id": "point_2_desc",
+      "label": "Point 2 Description",
+      "default": "Reviving complex heirloom stitches like Murri and Keel Kangan that mass manufacturing discarded."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button Label",
+      "default": "Read The Full Atelier Chronicle"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Visual & Protocol Card"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Visual column position (desktop)",
+      "options": [
+        { "value": "right", "label": "Right" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "image_picker",
+      "id": "spotlight_image",
+      "label": "Artisan Photograph (replaces card if uploaded)"
+    },
+    {
+      "type": "text",
+      "id": "protocol_heading",
+      "label": "Protocol Card Heading",
+      "default": "THE ATELIER PROTOCOL"
+    },
+    {
+      "type": "text",
+      "id": "protocol_location",
+      "label": "Protocol Location",
+      "default": "LUCKNOW, U.P."
+    },
+    {
+      "type": "text",
+      "id": "stat_needle",
+      "label": "Needle Stat",
+      "default": "No. 10 Fine Awadhi Steel"
+    },
+    {
+      "type": "text",
+      "id": "stat_textile",
+      "label": "Textile Stat",
+      "default": "100% Unbleached Cotton & Mulmul"
+    },
+    {
+      "type": "text",
+      "id": "stat_washing",
+      "label": "Washing Method Stat",
+      "default": "Sun-bleached river wash without chlorine"
+    },
+    {
+      "type": "text",
+      "id": "stat_certification",
+      "label": "Certification Stat",
+      "default": "Authentic Awadh Craft Provenance"
+    },
+    {
+      "type": "text",
+      "id": "protocol_footer",
+      "label": "Card Footer Note",
+      "default": "Every stitch tells a story of Lucknowi grace."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Artisan Spotlight"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,283 @@
+<header class="khisa-header {% if section.settings.enable_sticky_header %}khisa-header--sticky{% endif %} {% if section.settings.header_bg == 'white' %}khisa-header--white{% endif %}" id="khisa-site-header">
+  <div class="khisa-container khisa-header__inner">
+    <!-- Mobile Menu Toggle Button -->
+    <button 
+      type="button" 
+      class="khisa-header__icon-btn khisa-header__mobile-toggle" 
+      aria-label="Open Navigation Menu"
+      aria-controls="khisa-mobile-nav"
+      aria-expanded="false"
+      onclick="window.khisaTheme && window.khisaTheme.toggleMobileNav()"
+    >
+      {% render 'icon-menu' %}
+    </button>
+
+    <!-- Desktop Navigation Left -->
+    <nav class="khisa-nav khisa-nav--desktop" aria-label="Main Navigation">
+      <ul class="khisa-nav__list">
+        {%- assign menu_links = linklists[section.settings.menu].links -%}
+        {%- if menu_links.size > 0 -%}
+          {%- for link in menu_links -%}
+            <li class="khisa-nav__item">
+              <a href="{{ link.url }}" class="khisa-nav__link {% if link.active %}khisa-nav__link--active{% endif %}">
+                {{ link.title }}
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <!-- Default luxury navigation links if menu not assigned -->
+          <li class="khisa-nav__item"><a href="/collections/all" class="khisa-nav__link">Silhouettes</a></li>
+          <li class="khisa-nav__item"><a href="/collections/shirts" class="khisa-nav__link">Structured Shirts</a></li>
+          <li class="khisa-nav__item"><a href="/collections/trousers" class="khisa-nav__link">Tailored Trousers</a></li>
+          <li class="khisa-nav__item"><a href="/collections/dresses" class="khisa-nav__link">Contemporary Dresses</a></li>
+          <li class="khisa-nav__item"><a href="/pages/about" class="khisa-nav__link">Craft & Provenance</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <!-- Center Wordmark Logo -->
+    <div class="khisa-header__logo-wrap">
+      <a href="{{ routes.root_url }}" class="khisa-header__logo-link" aria-label="{{ shop.name | escape }}">
+        {%- assign custom_logo = section.settings.logo | default: settings.logo -%}
+        {%- if custom_logo != blank -%}
+          {%- assign logo_w = section.settings.logo_width | default: settings.logo_width | default: 130 -%}
+          <img 
+            src="{{ custom_logo | image_url: width: 400 }}" 
+            alt="{{ shop.name | escape }}"
+            class="khisa-header__logo-img"
+            width="{{ logo_w }}"
+            style="max-width: {{ logo_w }}px; height: auto;"
+            loading="eager"
+          >
+        {%- else -%}
+          {% render 'khisa-logo-compact', class: 'khisa-header__wordmark' %}
+        {%- endif -%}
+      </a>
+    </div>
+
+    <!-- Right Utilities: Search, Account, Cart Drawer -->
+    <div class="khisa-header__utilities">
+      {%- if section.settings.show_search -%}
+        <button 
+          type="button" 
+          class="khisa-header__icon-btn" 
+          aria-label="Search silhouettes"
+          onclick="window.khisaTheme && window.khisaTheme.toggleSearchModal()"
+        >
+          {% render 'icon-search' %}
+        </button>
+      {%- endif -%}
+
+      {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="khisa-header__icon-btn khisa-header__account-btn" aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </a>
+      {%- endif -%}
+
+      {%- if settings.enable_cart_drawer -%}
+        <button 
+          type="button" 
+          class="khisa-header__icon-btn khisa-header__cart-btn" 
+          aria-label="View Shopping Bag"
+          aria-controls="khisa-cart-drawer"
+          onclick="window.khisaDrawer && window.khisaDrawer.open()"
+        >
+          {% render 'icon-cart' %}
+          <span class="khisa-header__cart-badge" id="khisa-cart-counter">
+            {{ cart.item_count | default: 0 }}
+          </span>
+        </button>
+      {%- else -%}
+        <a href="{{ routes.cart_url }}" class="khisa-header__icon-btn khisa-header__cart-btn" aria-label="View Shopping Bag">
+          {% render 'icon-cart' %}
+          <span class="khisa-header__cart-badge" id="khisa-cart-counter">
+            {{ cart.item_count | default: 0 }}
+          </span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer Overlay -->
+<div class="khisa-mobile-nav" id="khisa-mobile-nav" aria-hidden="true">
+  <div class="khisa-mobile-nav__backdrop" onclick="window.khisaTheme && window.khisaTheme.closeMobileNav()"></div>
+  <div class="khisa-mobile-nav__panel">
+    <div class="khisa-mobile-nav__header">
+      <div class="khisa-mobile-nav__logo">
+        {%- assign custom_logo = section.settings.logo | default: settings.logo -%}
+        {%- if custom_logo != blank -%}
+          {%- assign logo_wm = section.settings.logo_width_mobile | default: settings.logo_width_mobile | default: 100 -%}
+          <img 
+            src="{{ custom_logo | image_url: width: 300 }}" 
+            alt="{{ shop.name | escape }}"
+            class="khisa-mobile-logo"
+            width="{{ logo_wm }}"
+            style="max-width: {{ logo_wm }}px; height: auto;"
+            loading="lazy"
+          >
+        {%- else -%}
+          {% render 'khisa-logo-compact', class: 'khisa-mobile-logo' %}
+        {%- endif -%}
+      </div>
+      <button 
+        type="button" 
+        class="khisa-header__icon-btn" 
+        aria-label="Close navigation"
+        onclick="window.khisaTheme && window.khisaTheme.closeMobileNav()"
+      >
+        {% render 'icon-close' %}
+      </button>
+    </div>
+
+    <div class="khisa-mobile-nav__content">
+      <ul class="khisa-mobile-nav__list">
+        {%- assign menu_links = linklists[section.settings.menu].links -%}
+        {%- if menu_links.size > 0 -%}
+          {%- for link in menu_links -%}
+            <li class="khisa-mobile-nav__item">
+              <a href="{{ link.url }}" class="khisa-mobile-nav__link">
+                {{ link.title }}
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li class="khisa-mobile-nav__item"><a href="/collections/all" class="khisa-mobile-nav__link">All Silhouettes</a></li>
+          <li class="khisa-mobile-nav__item"><a href="/collections/shirts" class="khisa-mobile-nav__link">Structured Shirts</a></li>
+          <li class="khisa-mobile-nav__item"><a href="/collections/trousers" class="khisa-mobile-nav__link">Tailored Trousers</a></li>
+          <li class="khisa-mobile-nav__item"><a href="/collections/dresses" class="khisa-mobile-nav__link">Contemporary Dresses</a></li>
+          <li class="khisa-mobile-nav__item"><a href="/pages/about" class="khisa-mobile-nav__link">The Atelier Story</a></li>
+        {%- endif -%}
+      </ul>
+
+      <div class="khisa-mobile-nav__footer">
+        <p class="khisa-caption">Slow luxury crafted in Lucknow, Awadh.</p>
+        <div class="khisa-mobile-nav__social">
+          {% render 'social-icons' %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div class="khisa-search-modal" id="khisa-search-modal" aria-hidden="true">
+  <div class="khisa-search-modal__backdrop" onclick="window.khisaTheme && window.khisaTheme.closeSearchModal()"></div>
+  <div class="khisa-search-modal__panel">
+    <div class="khisa-container">
+      <div class="khisa-search-modal__header">
+        <span class="khisa-micro-label">SEARCH THE ATELIER ARCHIVE</span>
+        <button 
+          type="button" 
+          class="khisa-header__icon-btn" 
+          aria-label="Close search"
+          onclick="window.khisaTheme && window.khisaTheme.closeSearchModal()"
+        >
+          {% render 'icon-close' %}
+        </button>
+      </div>
+
+      <form action="{{ routes.search_url }}" method="get" class="khisa-search-form" role="search">
+        <div class="khisa-search-input-wrap">
+          <input 
+            type="search" 
+            name="q" 
+            placeholder="Search silhouettes, stitches, textiles..." 
+            class="khisa-input khisa-search-input"
+            aria-label="Search"
+            autocomplete="off"
+            id="khisa-search-input-field"
+          >
+          <button type="submit" class="khisa-search-submit-btn" aria-label="Submit search">
+            {% render 'icon-search' %}
+          </button>
+        </div>
+      </form>
+
+      {%- assign popular_tags = settings.search_popular_tags | default: 'Mulmul, Bakhiya, Trouser, Linen' | split: ',' -%}
+      {%- if popular_tags.size > 0 -%}
+        <div class="khisa-search-modal__suggestions">
+          <span class="khisa-micro-label">POPULAR ARCHIVES:</span>
+          <div class="khisa-search-modal__tags">
+            {%- for tag in popular_tags -%}
+              {%- assign clean_tag = tag | strip -%}
+              {%- if clean_tag != blank -%}
+                <a href="{{ routes.search_url }}?q={{ clean_tag | url_encode }}" class="khisa-pill-box">{{ clean_tag }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header & Navigation",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Custom Header Logo (Image)"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 60,
+      "max": 260,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop logo width",
+      "default": 130
+    },
+    {
+      "type": "range",
+      "id": "logo_width_mobile",
+      "min": 40,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile logo width",
+      "default": 100
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "select",
+      "id": "header_bg",
+      "label": "Header background surface",
+      "options": [
+        { "value": "ivory", "label": "Mulmul Ivory" },
+        { "value": "white", "label": "Pure White" }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_header",
+      "label": "Enable sticky header on scroll",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show customer account link",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

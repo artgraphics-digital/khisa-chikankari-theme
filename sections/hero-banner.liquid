@@ -1,0 +1,230 @@
+<section class="khisa-hero {% if section.settings.layout_reverse %}khisa-hero--reverse{% endif %}" id="khisa-hero-{{ section.id }}">
+  <div class="khisa-container khisa-hero__container">
+    <div class="khisa-hero__grid">
+      <!-- Left Editorial Column -->
+      <div class="khisa-hero__editorial">
+        <div class="khisa-hero__pretitle">
+          <span class="khisa-micro-label">{{ section.settings.pretitle | default: "LUCKNOW PROVENANCE • SLOW LUXURY" }}</span>
+          <span class="khisa-hero__craft-bullet"></span>
+          <span class="khisa-micro-label">{{ section.settings.stitch_note | default: "AWADHI NEEDLEWORK" }}</span>
+        </div>
+
+        <h1 class="khisa-hero__heading">
+          {{ section.settings.heading | default: "Slow Artisanal Heritage In Your Daily Rotation." }}
+        </h1>
+
+        <p class="khisa-hero__description">
+          {{ section.settings.subtext | default: "Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. For generations, Awadhi needlework was reserved for traditional silhouettes. We break that boundary—placing intricate, hand-tacked motifs onto structured shirts, tailored trousers, and everyday staples." }}
+        </p>
+
+        <div class="khisa-hero__actions">
+          <a href="{{ section.settings.primary_cta_link | default: '/collections/all' }}" class="khisa-btn khisa-btn--primary">
+            {{ section.settings.primary_cta_text | default: "Explore Current Silhouettes" }}
+          </a>
+          <a href="{{ section.settings.secondary_cta_link | default: '/pages/about' }}" class="khisa-btn khisa-btn--secondary">
+            {{ section.settings.secondary_cta_text | default: "The Atelier Story" }}
+          </a>
+        </div>
+
+        <!-- Craft Metric Hallmarks -->
+        {%- if section.settings.show_metrics -%}
+          <div class="khisa-hero__metrics">
+            <div class="khisa-metric">
+              <span class="khisa-metric__value">{{ section.settings.metric_1_value | default: "64 hrs" }}</span>
+              <span class="khisa-metric__label">{{ section.settings.metric_1_label | default: "Average hand embroidery per piece" }}</span>
+            </div>
+            <div class="khisa-metric__divider"></div>
+            <div class="khisa-metric">
+              <span class="khisa-metric__value">{{ section.settings.metric_2_value | default: "32+" }}</span>
+              <span class="khisa-metric__label">{{ section.settings.metric_2_label | default: "Traditional Awadhi stitches mastered" }}</span>
+            </div>
+            <div class="khisa-metric__divider"></div>
+            <div class="khisa-metric">
+              <span class="khisa-metric__value">{{ section.settings.metric_3_value | default: "100%" }}</span>
+              <span class="khisa-metric__label">{{ section.settings.metric_3_label | default: "Natural mulmul, linen & cotton" }}</span>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Right Editorial Visual Showcase -->
+      <div class="khisa-hero__visual">
+        <div class="khisa-hero__image-frame">
+          {%- if section.settings.hero_image != blank -%}
+            <img 
+              src="{{ section.settings.hero_image | image_url: width: 1200 }}" 
+              alt="{{ section.settings.hero_image.alt | default: 'Khisa Chikankari Tailored Collection' }}"
+              class="khisa-hero__image"
+              loading="eager"
+              width="{{ section.settings.hero_image.width }}"
+              height="{{ section.settings.hero_image.height }}"
+            >
+          {%- else -%}
+            <!-- Editorial Art Direction Mock Canvas -->
+            <div class="khisa-hero__art-canvas">
+              <div class="khisa-hero__art-emblem">
+                {% render 'khisa-logo-full' %}
+              </div>
+              <div class="khisa-hero__art-caption">
+                <span class="khisa-caption khisa-caption--italic">Plate 01: The Structured Hazratganj Shirt</span>
+                <span class="khisa-caption">Hand-embroidered Bakhiya & Phanda motifs on breathable linen canvas</span>
+              </div>
+              <div class="khisa-hero__art-stitch-callout">
+                <span class="khisa-dot khisa-dot--terracotta"></span>
+                <span class="khisa-micro-label">HERITAGE NEEDLEWORK IN DAILY SILHOUETTES</span>
+              </div>
+            </div>
+          {%- endif -%}
+
+          <!-- Floating Architectural Tag -->
+          {%- if section.settings.show_floating_seal -%}
+            <div class="khisa-hero__floating-seal">
+              <div class="khisa-floating-seal__inner">
+                <span class="khisa-micro-label">{{ section.settings.seal_label | default: "CRAFT RECORD" }}</span>
+                <p class="khisa-floating-seal__text">{{ section.settings.seal_text | default: "Awadh Atelier, No. 04" }}</p>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "LUCKNOW PROVENANCE • SLOW LUXURY"
+    },
+    {
+      "type": "text",
+      "id": "stitch_note",
+      "label": "Craft subtitle",
+      "default": "AWADHI NEEDLEWORK"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Slow Artisanal Heritage In Your Daily Rotation."
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Editorial description",
+      "default": "Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. For generations, Awadhi needlework was reserved for traditional silhouettes. We break that boundary—placing intricate, hand-tacked motifs onto structured shirts, tailored trousers, and everyday staples."
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_text",
+      "label": "Primary button text",
+      "default": "Explore Current Silhouettes"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_text",
+      "label": "Secondary button text",
+      "default": "The Atelier Story"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero editorial image"
+    },
+    {
+      "type": "checkbox",
+      "id": "layout_reverse",
+      "label": "Swap image and text columns on desktop",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Craft Metrics Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_metrics",
+      "label": "Show craft metrics bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "metric_1_value",
+      "label": "Metric 1 Value",
+      "default": "64 hrs"
+    },
+    {
+      "type": "text",
+      "id": "metric_1_label",
+      "label": "Metric 1 Label",
+      "default": "Average hand embroidery per piece"
+    },
+    {
+      "type": "text",
+      "id": "metric_2_value",
+      "label": "Metric 2 Value",
+      "default": "32+"
+    },
+    {
+      "type": "text",
+      "id": "metric_2_label",
+      "label": "Metric 2 Label",
+      "default": "Traditional Awadhi stitches mastered"
+    },
+    {
+      "type": "text",
+      "id": "metric_3_value",
+      "label": "Metric 3 Value",
+      "default": "100%"
+    },
+    {
+      "type": "text",
+      "id": "metric_3_label",
+      "label": "Metric 3 Label",
+      "default": "Natural mulmul, linen & cotton"
+    },
+    {
+      "type": "header",
+      "content": "Floating Craft Seal"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_floating_seal",
+      "label": "Show floating craft seal",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "seal_label",
+      "label": "Seal micro-label",
+      "default": "CRAFT RECORD"
+    },
+    {
+      "type": "text",
+      "id": "seal_text",
+      "label": "Seal title",
+      "default": "Awadh Atelier, No. 04"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

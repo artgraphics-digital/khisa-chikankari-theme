@@ -1,0 +1,446 @@
+<section class="khisa-pdp" id="khisa-pdp-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="khisa-container">
+    <div class="khisa-pdp__layout">
+      <!-- Media Gallery Column -->
+      <div class="khisa-pdp__media-col {% if section.settings.enable_sticky_media %}khisa-pdp__media-col--sticky{% endif %}">
+        <div class="khisa-pdp__gallery">
+          {%- if product.media.size > 0 -%}
+            <div class="khisa-pdp__main-image-wrap">
+              <img 
+                id="khisa-main-pdp-img"
+                src="{{ product.featured_media | image_url: width: 1200 }}" 
+                alt="{{ product.featured_media.alt | default: product.title | escape }}"
+                class="khisa-pdp__main-img"
+                width="{{ product.featured_media.width }}"
+                height="{{ product.featured_media.height }}"
+                loading="eager"
+              >
+            </div>
+            {%- if product.media.size > 1 -%}
+              <div class="khisa-pdp__thumbnails">
+                {%- for media in product.media -%}
+                  <button 
+                    type="button" 
+                    class="khisa-pdp__thumb-btn {% if forloop.first %}khisa-pdp__thumb-btn--active{% endif %}"
+                    data-img-src="{{ media | image_url: width: 1200 }}"
+                    onclick="window.khisaProduct && window.khisaProduct.switchImage(this)"
+                    aria-label="View product image {{ forloop.index }}"
+                  >
+                    <img 
+                      src="{{ media | image_url: width: 180 }}" 
+                      alt="{{ media.alt | default: product.title | escape }}"
+                      width="60"
+                      height="75"
+                      loading="lazy"
+                    >
+                  </button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- else -%}
+            <!-- Editorial Demo Showcase if viewing template without uploaded product -->
+            <div class="khisa-pdp__main-image-wrap khisa-pdp__main-image-wrap--mock">
+              <div class="khisa-pdp__mock-badge">
+                {% render 'icon-needle' %}
+                <span class="khisa-micro-label">LUCKNOW HEIRLOOM ATELIER</span>
+              </div>
+              <p class="khisa-caption khisa-caption--italic">Plate 01: Hand-tacked Bakhiya Needlework on Tailored Pure Mulmul</p>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Product Information & Purchase Column (OS 2.0 Blocks) -->
+      <div class="khisa-pdp__details-col">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+
+            {%- when 'title' -%}
+              <div class="khisa-pdp__header" {{ block.shopify_attributes }}>
+                <div class="khisa-pdp__craft-tag">
+                  {%- assign craft_val = product.metafields.khisa.craft_tag.value | default: product.type -%}
+                  {%- if craft_val == blank -%}
+                    {%- assign craft_val = block.settings.fallback_craft_tag | default: "HEIRLOOM AWADHI NEEDLEWORK • PURE NATURAL TEXTILE" -%}
+                  {%- endif -%}
+                  <span>{{ craft_val }}</span>
+                </div>
+
+                <h1 class="khisa-pdp__title">
+                  {{ product.title | default: "The Hazratganj Pleated Shirt in Mulmul" }}
+                </h1>
+              </div>
+
+            {%- when 'price' -%}
+              <div class="khisa-pdp__price-wrap" {{ block.shopify_attributes }}>
+                {% render 'price', product: product, use_variant: true %}
+                {%- if block.settings.tax_note != blank -%}
+                  <span class="khisa-pdp__vat-note">{{ block.settings.tax_note }}</span>
+                {%- endif -%}
+              </div>
+
+            {%- when 'divider' -%}
+              <div class="khisa-pdp__divider" {{ block.shopify_attributes }}></div>
+
+            {%- when 'variant_picker' -%}
+              <div class="khisa-pdp__variant-block" {{ block.shopify_attributes }}>
+                {%- unless product.has_only_default_variant -%}
+                  <div class="khisa-pdp__variants">
+                    {%- for option in product.options_with_values -%}
+                      <div class="khisa-pdp__option-group">
+                        <div class="khisa-pdp__option-header">
+                          <span class="khisa-micro-label">{{ option.name }}: <strong class="khisa-pdp__selected-val">{{ option.selected_value }}</strong></span>
+                          {%- if block.settings.show_size_guide -%}
+                            {%- if option.name contains 'Size' or option.name contains 'size' -%}
+                              <button type="button" class="khisa-pdp__size-guide-btn" onclick="window.khisaProduct && window.khisaProduct.openSizeModal()">
+                                {{ block.settings.size_guide_label | default: "Size Guide" }}
+                              </button>
+                            {%- endif -%}
+                          {%- endif -%}
+                        </div>
+
+                        <div class="khisa-pdp__option-pills">
+                          {%- for value in option.values -%}
+                            <label class="khisa-pill-label">
+                              <input 
+                                type="radio" 
+                                name="option-{{ option.position }}" 
+                                value="{{ value | escape }}"
+                                {% if option.selected_value == value %}checked{% endif %}
+                                class="khisa-pill-input"
+                                onchange="window.khisaProduct && window.khisaProduct.onVariantChange()"
+                              >
+                              <span class="khisa-pill-box">{{ value }}</span>
+                            </label>
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                {%- else -%}
+                  <!-- Demo sizing if product has only default variant -->
+                  {%- if block.settings.show_size_guide -%}
+                    <div class="khisa-pdp__option-header" style="margin-bottom: 0.5rem;">
+                      <button type="button" class="khisa-pdp__size-guide-btn" onclick="window.khisaProduct && window.khisaProduct.openSizeModal()">
+                        {{ block.settings.size_guide_label | default: "Tailoring & Size Guide" }}
+                      </button>
+                    </div>
+                  {%- endif -%}
+                {%- endunless -%}
+              </div>
+
+            {%- when 'buy_buttons' -%}
+              <div class="khisa-pdp__buy-buttons" {{ block.shopify_attributes }}>
+                {% form 'product', product, id: 'khisa-product-form', class: 'khisa-product-form' %}
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" id="khisa-selected-variant-id">
+
+                  <div class="khisa-pdp__action-row">
+                    {%- if block.settings.show_quantity_selector -%}
+                      <div class="khisa-qty-stepper khisa-qty-stepper--pdp">
+                        <button type="button" class="khisa-qty-stepper__btn" onclick="window.khisaProduct && window.khisaProduct.decrementQty()" aria-label="Decrease quantity">-</button>
+                        <input type="number" name="quantity" value="1" min="1" id="khisa-pdp-qty-input" class="khisa-qty-stepper__input" readonly>
+                        <button type="button" class="khisa-qty-stepper__btn" onclick="window.khisaProduct && window.khisaProduct.incrementQty()" aria-label="Increase quantity">+</button>
+                      </div>
+                    {%- else -%}
+                      <input type="hidden" name="quantity" value="1" id="khisa-pdp-qty-input">
+                    {%- endif -%}
+
+                    <button 
+                      type="submit" 
+                      name="add" 
+                      class="khisa-btn khisa-btn--primary khisa-pdp__add-btn"
+                      id="khisa-add-to-cart-btn"
+                      data-add-label="{{ block.settings.add_to_cart_label | default: 'Add to Wardrobe' | escape }}"
+                      data-sold-out-label="{{ block.settings.sold_out_label | default: 'Artisanal Run Reserved' | escape }}"
+                      data-unavailable-label="Currently Unavailable"
+                      {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+                    >
+                      <span class="khisa-pdp__add-btn-text">
+                        {%- if product.selected_or_first_available_variant.available -%}
+                          {{ block.settings.add_to_cart_label | default: "Add to Wardrobe" }}
+                        {%- else -%}
+                          {{ block.settings.sold_out_label | default: "Artisanal Run Reserved" }}
+                        {%- endif -%}
+                      </span>
+                    </button>
+                  </div>
+
+                  {%- if block.settings.show_dynamic_checkout -%}
+                    <div class="khisa-pdp__dynamic-checkout" style="margin-top: 0.75rem;">
+                      {{ form | payment_button }}
+                    </div>
+                  {%- endif -%}
+                {% endform %}
+              </div>
+
+            {%- when 'description' -%}
+              <div class="khisa-pdp__description" {{ block.shopify_attributes }}>
+                {%- if product.description != blank -%}
+                  {{ product.description }}
+                {%- else -%}
+                  <p>
+                    {{ block.settings.fallback_text | default: "Cut from unadulterated mulmul and finished with hand-tacked bakhiya shadow needlework framing the architectural collar and placket. Designed with a clean Western drape, this silhouette seamlessly transitions from morning studio hours to evening engagements." }}
+                  </p>
+                {%- endif -%}
+              </div>
+
+            {%- when 'collapsible_tab' -%}
+              <div class="khisa-pdp__tab-wrapper" {{ block.shopify_attributes }}>
+                <details class="khisa-accordion" {% if block.settings.open_by_default %}open{% endif %}>
+                  <summary class="khisa-accordion__summary">
+                    <span class="khisa-accordion__title">{{ block.settings.heading }}</span>
+                    {% render 'icon-chevron' %}
+                  </summary>
+                  <div class="khisa-accordion__content">
+                    {%- if block.settings.content != blank -%}
+                      {{ block.settings.content }}
+                    {%- elsif block.settings.page != blank -%}
+                      {{ block.settings.page.content }}
+                    {%- endif -%}
+                  </div>
+                </details>
+              </div>
+
+            {%- when 'craft_seal' -%}
+              <div class="khisa-pdp__seal" {{ block.shopify_attributes }}>
+                <div class="khisa-pdp__seal-icon">{{ block.settings.seal_icon | default: "✦" }}</div>
+                <div class="khisa-pdp__seal-text">
+                  <strong>{{ block.settings.seal_title | default: "Slow Fashion Transparency" }}</strong>
+                  <p>{{ block.settings.seal_description | default: "Every piece is individually hand-tacked. Subtle nuances in thread tension and knot alignment are hallmarks of human artistry, not defects." }}</p>
+                </div>
+              </div>
+
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if product.variants.size > 0 -%}
+    <script type="application/json" id="khisa-product-variants">
+      {{ product.variants | json }}
+    </script>
+  {%- endif -%}
+</section>
+
+<!-- Sizing Guide Modal -->
+<div class="khisa-modal" id="khisa-size-modal" aria-hidden="true">
+  <div class="khisa-modal__backdrop" onclick="window.khisaProduct && window.khisaProduct.closeSizeModal()"></div>
+  <div class="khisa-modal__panel">
+    <div class="khisa-modal__header">
+      <h3 class="khisa-modal__title">{{ section.settings.size_guide_heading | default: "Atelier Tailoring Guide" }}</h3>
+      <button type="button" class="khisa-header__icon-btn" onclick="window.khisaProduct && window.khisaProduct.closeSizeModal()" aria-label="Close size guide">
+        {% render 'icon-close' %}
+      </button>
+    </div>
+    <div class="khisa-modal__body">
+      <p class="khisa-caption">{{ section.settings.size_guide_subtext | default: "All measurements are in inches. Silhouettes are tailored with a contemporary relaxed drape." }}</p>
+      {%- if section.settings.size_guide_page != blank -%}
+        {{ section.settings.size_guide_page.content }}
+      {%- else -%}
+        <table class="khisa-table">
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Bust / Chest</th>
+              <th>Waist</th>
+              <th>Shoulder</th>
+              <th>Length</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>XS</td><td>34</td><td>28</td><td>14.5</td><td>26</td></tr>
+            <tr><td>S</td><td>36</td><td>30</td><td>15.0</td><td>26.5</td></tr>
+            <tr><td>M</td><td>38</td><td>32</td><td>15.5</td><td>27</td></tr>
+            <tr><td>L</td><td>40</td><td>34</td><td>16.0</td><td>27.5</td></tr>
+            <tr><td>XL</td><td>42</td><td>36</td><td>16.5</td><td>28</td></tr>
+          </tbody>
+        </table>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Main",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_media",
+      "label": "Enable sticky media gallery on desktop",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "size_guide_heading",
+      "label": "Size guide modal title",
+      "default": "Atelier Tailoring Guide"
+    },
+    {
+      "type": "text",
+      "id": "size_guide_subtext",
+      "label": "Size guide subtext",
+      "default": "All measurements are in inches. Silhouettes are tailored with a contemporary relaxed drape."
+    },
+    {
+      "type": "page",
+      "id": "size_guide_page",
+      "label": "Custom size guide page (optional override)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "title",
+      "name": "Title & Provenance Tag",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "fallback_craft_tag",
+          "label": "Fallback craft provenance tag",
+          "default": "HEIRLOOM AWADHI NEEDLEWORK • PURE NATURAL TEXTILE"
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price & Tax Note",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "tax_note",
+          "label": "Taxes & shipping note",
+          "default": "Inclusive of all duties & taxes. Complimentary domestic dispatch."
+        }
+      ]
+    },
+    {
+      "type": "divider",
+      "name": "Divider Line"
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant & Size Selector",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_size_guide",
+          "label": "Show size guide trigger",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "size_guide_label",
+          "label": "Size guide button label",
+          "default": "Size Guide"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy & Add to Bag Buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_quantity_selector",
+          "label": "Show quantity stepper",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "add_to_cart_label",
+          "label": "Add to bag button text",
+          "default": "Add to Wardrobe"
+        },
+        {
+          "type": "text",
+          "id": "sold_out_label",
+          "label": "Sold out button text",
+          "default": "Artisanal Run Reserved"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "Show dynamic checkout button (Buy Now)",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Product Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "fallback_text",
+          "label": "Fallback description if empty",
+          "default": "Cut from unadulterated mulmul and finished with hand-tacked bakhiya shadow needlework framing the architectural collar and placket. Designed with a clean Western drape, this silhouette seamlessly transitions from morning studio hours to evening engagements."
+        }
+      ]
+    },
+    {
+      "type": "collapsible_tab",
+      "name": "Collapsible Accordion Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Tab Heading",
+          "default": "Awadhi Needlework & Provenance"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Tab Content",
+          "default": "<p>Hand-embroidered by female artisans in Lucknow, Uttar Pradesh. Incorporates authentic Bakhiya (shadow stitch) and Phanda (millet knots), requiring approximately 48 hours of concentrated needle dexterity.</p>"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Or link content from page"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open tab by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "craft_seal",
+      "name": "Slow Fashion Trust Seal",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "seal_icon",
+          "label": "Seal Icon Symbol",
+          "default": "✦"
+        },
+        {
+          "type": "text",
+          "id": "seal_title",
+          "label": "Seal Heading",
+          "default": "Slow Fashion Transparency"
+        },
+        {
+          "type": "textarea",
+          "id": "seal_description",
+          "label": "Seal Description",
+          "default": "Every piece is individually hand-tacked. Subtle nuances in thread tension and knot alignment are hallmarks of human artistry, not defects."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

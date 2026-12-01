@@ -1,0 +1,36 @@
+<section class="khisa-page" id="khisa-page-{{ page.id }}">
+  <div class="khisa-container {% if section.settings.page_width == 'narrow' %}khisa-container--narrow{% endif %}">
+    {%- if section.settings.show_title -%}
+      <div class="khisa-page__header">
+        <h1 class="khisa-page__title">{{ page.title }}</h1>
+      </div>
+    {%- endif -%}
+    <div class="khisa-page__content khisa-editorial-body">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Standard Page",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "page_width",
+      "label": "Content container width",
+      "options": [
+        { "value": "narrow", "label": "Editorial Narrow (860px)" },
+        { "value": "standard", "label": "Full Container" }
+      ],
+      "default": "narrow"
+    }
+  ]
+}
+{% endschema %}

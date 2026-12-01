@@ -1,0 +1,2548 @@
+/* ==========================================================================
+   Khisa Chikankari — Master Theme Stylesheet (theme.css)
+   Quiet Luxury • Lucknowi Craftsmanship • Contemporary Western Tailoring
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Base & Reset
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body.khisa-body {
+  background-color: var(--khisa-ivory);
+  color: var(--khisa-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-regular);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.khisa-main {
+  flex: 1 0 auto;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--duration-fast) var(--ease-enter), color var(--duration-fast) var(--ease-enter);
+}
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   2. Container & Layout Grid
+   -------------------------------------------------------------------------- */
+.khisa-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter-mobile);
+  padding-right: var(--gutter-mobile);
+}
+
+@media (min-width: 768px) {
+  .khisa-container {
+    padding-left: var(--gutter-desktop);
+    padding-right: var(--gutter-desktop);
+  }
+}
+
+.khisa-container--narrow {
+  max-width: 860px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography Utilities
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, .khisa-font-display {
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+  color: var(--khisa-ink);
+}
+
+.khisa-micro-label {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--khisa-ink-muted);
+}
+
+.khisa-caption {
+  font-size: var(--text-sm);
+  color: var(--khisa-ink-muted);
+  line-height: var(--leading-ui);
+}
+
+.khisa-caption--bold {
+  font-weight: var(--weight-semibold);
+  color: var(--khisa-ink);
+}
+
+.khisa-caption--italic {
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+.khisa-caption--terracotta {
+  color: var(--khisa-terracotta-ink);
+  font-weight: var(--weight-semibold);
+}
+
+.khisa-subtle {
+  font-size: var(--text-micro);
+  color: var(--khisa-ink-subtle);
+}
+
+.khisa-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--khisa-ink-muted);
+  font-family: var(--font-display);
+}
+
+.khisa-text-center {
+  text-align: center;
+}
+
+.khisa-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+}
+
+.khisa-dot--terracotta {
+  background-color: var(--khisa-terracotta);
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons & Interactive Controls
+   -------------------------------------------------------------------------- */
+.khisa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 12px 28px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  transition: all var(--duration-base) var(--ease-enter);
+  text-align: center;
+  line-height: 1;
+}
+
+.khisa-btn--primary {
+  background-color: var(--khisa-ink);
+  color: var(--khisa-ivory);
+  border: 1px solid var(--khisa-ink);
+}
+
+.khisa-btn--primary:hover {
+  background-color: #36302A;
+  border-color: #36302A;
+  color: var(--khisa-ivory);
+}
+
+.khisa-btn--secondary {
+  background-color: transparent;
+  color: var(--khisa-ink);
+  border: 1px solid var(--khisa-ink);
+}
+
+.khisa-btn--secondary:hover {
+  background-color: var(--khisa-ink);
+  color: var(--khisa-ivory);
+}
+
+.khisa-btn--terracotta {
+  background-color: var(--khisa-terracotta);
+  color: #FFFFFF;
+  border: 1px solid var(--khisa-terracotta);
+}
+
+.khisa-btn--terracotta:hover {
+  background-color: var(--khisa-terracotta-ink);
+  border-color: var(--khisa-terracotta-ink);
+}
+
+.khisa-btn--sm {
+  padding: 8px 18px;
+  font-size: var(--text-micro);
+}
+
+.khisa-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--khisa-ink);
+  transition: gap var(--duration-fast) var(--ease-enter);
+}
+
+.khisa-link-arrow:hover {
+  gap: var(--space-3);
+  color: var(--khisa-terracotta-ink);
+}
+
+/* Forms & Inputs */
+.khisa-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--khisa-ink);
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-enter);
+}
+
+.khisa-input:focus {
+  border-color: var(--khisa-ink);
+}
+
+.khisa-input--inverse {
+  background-color: rgba(241, 238, 230, 0.08);
+  border-color: var(--khisa-border-inverse);
+  color: var(--khisa-ivory);
+}
+
+.khisa-input--inverse:focus {
+  border-color: var(--khisa-ivory);
+}
+
+.khisa-input--inverse::placeholder {
+  color: var(--khisa-ivory-muted);
+}
+
+.khisa-select {
+  padding: 8px 14px;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  background-color: var(--khisa-white);
+  color: var(--khisa-ink);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  outline: none;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   5. Announcement Bar (34px, #211D19 fill, #F1EEE6 text, 12px uppercase)
+   -------------------------------------------------------------------------- */
+.khisa-announcement {
+  background-color: var(--khisa-ink);
+  color: var(--khisa-ivory);
+  height: var(--announcement-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  font-weight: var(--weight-medium);
+  border-bottom: 1px solid rgba(241, 238, 230, 0.1);
+}
+
+.khisa-announcement__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.khisa-announcement__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.khisa-announcement__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--khisa-terracotta);
+}
+
+.khisa-announcement__link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   6. Header Navigation (68px, compact wordmark 36-44px)
+   -------------------------------------------------------------------------- */
+.khisa-header {
+  background-color: var(--khisa-ivory);
+  border-bottom: 1px solid var(--khisa-border);
+  height: var(--header-height);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color var(--duration-base) var(--ease-enter);
+}
+
+.khisa-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.khisa-header__mobile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 992px) {
+  .khisa-header__mobile-toggle {
+    display: none;
+  }
+}
+
+.khisa-nav--desktop {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .khisa-nav--desktop {
+    display: block;
+    flex: 1 1 0;
+  }
+}
+
+.khisa-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  list-style: none;
+}
+
+.khisa-nav__link {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  color: var(--khisa-ink);
+  position: relative;
+  padding: 4px 0;
+}
+
+.khisa-nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--khisa-ink);
+  transition: width var(--duration-fast) var(--ease-enter);
+}
+
+.khisa-nav__link:hover::after,
+.khisa-nav__link--active::after {
+  width: 100%;
+}
+
+.khisa-header__logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.khisa-header__logo-link {
+  display: inline-block;
+  line-height: 0;
+}
+
+.khisa-header__wordmark {
+  height: var(--nav-wordmark-height);
+  width: auto;
+}
+
+.khisa-header__utilities {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  flex: 0 0 auto;
+}
+
+@media (min-width: 992px) {
+  .khisa-header__utilities {
+    flex: 1 1 0;
+  }
+}
+
+.khisa-header__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 6px;
+  color: var(--khisa-ink);
+  transition: color var(--duration-fast) var(--ease-enter);
+}
+
+.khisa-header__icon-btn:hover {
+  color: var(--khisa-terracotta-ink);
+}
+
+.khisa-header__cart-badge {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  background-color: var(--khisa-terracotta);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   7. Mobile Navigation & Modals
+   -------------------------------------------------------------------------- */
+.khisa-mobile-nav,
+.khisa-cart-drawer,
+.khisa-search-modal,
+.khisa-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  visibility: hidden;
+  transition: visibility var(--duration-base) var(--ease-enter);
+}
+
+.khisa-mobile-nav.is-open,
+.khisa-cart-drawer.is-open,
+.khisa-search-modal.is-open,
+.khisa-modal.is-open {
+  visibility: visible;
+}
+
+.khisa-mobile-nav__backdrop,
+.khisa-cart-drawer__backdrop,
+.khisa-search-modal__backdrop,
+.khisa-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(33, 29, 25, 0.45);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-enter);
+}
+
+.khisa-mobile-nav.is-open .khisa-mobile-nav__backdrop,
+.khisa-cart-drawer.is-open .khisa-cart-drawer__backdrop,
+.khisa-search-modal.is-open .khisa-search-modal__backdrop,
+.khisa-modal.is-open .khisa-modal__backdrop {
+  opacity: 1;
+}
+
+.khisa-mobile-nav__panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 85%;
+  max-width: 380px;
+  background-color: var(--khisa-ivory);
+  border-right: 1px solid var(--khisa-border);
+  transform: translateX(-100%);
+  transition: transform var(--duration-base) var(--ease-enter);
+  display: flex;
+  flex-direction: column;
+}
+
+.khisa-mobile-nav.is-open .khisa-mobile-nav__panel {
+  transform: translateX(0);
+}
+
+.khisa-mobile-nav__header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+.khisa-mobile-logo {
+  height: 32px;
+  width: auto;
+}
+
+.khisa-mobile-nav__content {
+  flex: 1;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.khisa-mobile-nav__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.khisa-mobile-nav__link {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--khisa-ink);
+}
+
+.khisa-mobile-nav__footer {
+  border-top: 1px solid var(--khisa-border);
+  padding-top: var(--space-5);
+}
+
+/* Search Modal */
+.khisa-search-modal__box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--khisa-ivory);
+  border-bottom: 1px solid var(--khisa-border);
+  padding: 32px 20px;
+  transform: translateY(-100%);
+  transition: transform var(--duration-base) var(--ease-enter);
+}
+
+.khisa-search-modal.is-open .khisa-search-modal__box {
+  transform: translateY(0);
+}
+
+.khisa-search-modal__header {
+  max-width: var(--container-max);
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.khisa-search-form {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.khisa-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.khisa-search-input {
+  font-size: 1.125rem;
+  padding: 16px 48px 16px 20px;
+  background-color: var(--khisa-white);
+}
+
+.khisa-search-submit-btn {
+  position: absolute;
+  right: 14px;
+  color: var(--khisa-ink);
+}
+
+.khisa-search-popular {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+.khisa-tag-pill {
+  font-size: var(--text-micro);
+  background-color: var(--khisa-soft-tint);
+  border: 1px solid var(--khisa-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  color: var(--khisa-ink);
+}
+
+.khisa-tag-pill:hover {
+  border-color: var(--khisa-ink);
+}
+
+/* Generic Modal */
+.khisa-modal__panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  width: 90%;
+  max-width: 600px;
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-sm);
+  padding: 32px;
+  transition: transform var(--duration-base) var(--ease-enter);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.khisa-modal.is-open .khisa-modal__panel {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.khisa-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+.khisa-modal__title {
+  font-size: 1.5rem;
+}
+
+.khisa-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.khisa-table th, .khisa-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+.khisa-table th {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-micro);
+  background-color: var(--khisa-soft-tint);
+}
+
+/* --------------------------------------------------------------------------
+   8. Hero Banner Section
+   -------------------------------------------------------------------------- */
+.khisa-hero {
+  padding-top: var(--section-py-mobile);
+  padding-bottom: var(--section-py-mobile);
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+@media (min-width: 992px) {
+  .khisa-hero {
+    padding-top: var(--section-py-desktop);
+    padding-bottom: var(--section-py-desktop);
+  }
+}
+
+.khisa-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .khisa-hero__grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-8);
+  }
+}
+
+.khisa-hero__pretitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.khisa-hero__craft-bullet {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--khisa-terracotta);
+}
+
+.khisa-hero__heading {
+  font-size: var(--text-h1);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: var(--space-4);
+  color: var(--khisa-ink);
+}
+
+.khisa-hero__description {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--khisa-ink-muted);
+  margin-bottom: var(--space-6);
+  max-width: 580px;
+}
+
+.khisa-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-7);
+}
+
+.khisa-hero__metrics {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--khisa-border);
+}
+
+.khisa-metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.khisa-metric__value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: var(--weight-semibold);
+  color: var(--khisa-ink);
+}
+
+.khisa-metric__label {
+  font-size: var(--text-micro);
+  color: var(--khisa-ink-subtle);
+  line-height: 1.3;
+}
+
+.khisa-metric__divider {
+  width: 1px;
+  height: 36px;
+  background-color: var(--khisa-border);
+}
+
+/* Hero Visual Canvas */
+.khisa-hero__image-frame {
+  position: relative;
+  background-color: var(--khisa-soft-tint);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-sm);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.khisa-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.khisa-hero__art-canvas {
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.khisa-hero__art-emblem {
+  width: 90px;
+  height: auto;
+  opacity: 0.85;
+}
+
+.khisa-hero__art-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 320px;
+}
+
+.khisa-hero__art-stitch-callout {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 12px;
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+}
+
+.khisa-hero__floating-seal {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  padding: 8px 14px;
+}
+
+.khisa-floating-seal__text {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+/* --------------------------------------------------------------------------
+   9. Brand Ethos & Manifesto Section
+   -------------------------------------------------------------------------- */
+.khisa-ethos {
+  padding-top: var(--section-py-mobile);
+  padding-bottom: var(--section-py-mobile);
+  border-bottom: 1px solid var(--khisa-border);
+  background-color: var(--khisa-white);
+}
+
+@media (min-width: 992px) {
+  .khisa-ethos {
+    padding-top: var(--section-py-desktop);
+    padding-bottom: var(--section-py-desktop);
+  }
+}
+
+.khisa-ethos__header {
+  max-width: 760px;
+  margin-bottom: var(--space-7);
+}
+
+.khisa-ethos__title {
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  margin-top: var(--space-2);
+}
+
+.khisa-ethos__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-7);
+}
+
+@media (min-width: 768px) {
+  .khisa-ethos__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.khisa-ethos__card {
+  padding: 32px 24px;
+  background-color: var(--khisa-soft-tint);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+}
+
+.khisa-ethos__card-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--khisa-terracotta);
+  margin-bottom: var(--space-3);
+}
+
+.khisa-ethos__card-title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-3);
+  line-height: 1.3;
+}
+
+.khisa-ethos__card-text {
+  font-size: 0.9375rem;
+  color: var(--khisa-ink-muted);
+  line-height: 1.65;
+}
+
+.khisa-ethos__quote-box {
+  background-color: var(--khisa-ivory);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.khisa-ethos__quote-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.khisa-ethos__quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  line-height: 1.45;
+  color: var(--khisa-ink);
+  font-style: italic;
+  margin-bottom: var(--space-4);
+}
+
+.khisa-ethos__author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   10. Product Card (Strict 4:5 Aspect Ratio, Soft Tint Ground, Hairline Border)
+   -------------------------------------------------------------------------- */
+.khisa-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .khisa-section-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.khisa-section-title {
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  margin-top: var(--space-1);
+}
+
+.khisa-section-subtitle {
+  max-width: 520px;
+  font-size: 0.9375rem;
+  color: var(--khisa-ink-muted);
+  line-height: 1.6;
+}
+
+.khisa-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 992px) {
+  .khisa-product-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+.khisa-product-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--ease-enter);
+}
+
+.khisa-product-card:hover {
+  border-color: var(--khisa-ink);
+}
+
+.khisa-product-card__media-wrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: var(--khisa-soft-tint);
+  overflow: hidden;
+}
+
+.khisa-product-card__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.khisa-product-card__media-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.khisa-product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter);
+}
+
+.khisa-product-card__img--secondary {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.khisa-product-card:hover .khisa-product-card__img--secondary {
+  opacity: 1;
+}
+
+.khisa-product-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--khisa-soft-tint);
+  padding: 20px;
+}
+
+.khisa-product-card__artisan-pattern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.khisa-product-card__stitch-graphic {
+  color: var(--khisa-terracotta);
+}
+
+.khisa-product-card__placeholder-label {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--khisa-ink-subtle);
+}
+
+.khisa-product-card__tag-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--khisa-border);
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: var(--weight-semibold);
+  color: var(--khisa-ink);
+  pointer-events: none;
+}
+
+.khisa-product-card__quick-actions {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all var(--duration-base) var(--ease-enter);
+}
+
+.khisa-product-card:hover .khisa-product-card__quick-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.khisa-product-card__quick-btn {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.96);
+}
+
+.khisa-product-card__info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.khisa-product-card__craft-meta {
+  font-size: 11px;
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--khisa-ink-subtle);
+}
+
+.khisa-product-card__title {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: var(--weight-medium);
+}
+
+.khisa-product-card__title a {
+  color: var(--khisa-ink);
+}
+
+.khisa-product-card__price-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.khisa-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.khisa-price__regular {
+  color: var(--khisa-ink);
+}
+
+.khisa-price__compare {
+  font-size: var(--text-micro);
+  text-decoration: line-line-through;
+  color: var(--khisa-ink-subtle);
+}
+
+/* Tailored architectural size selector pills */
+.khisa-product-card__sizes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.khisa-size-pill {
+  font-size: 10px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  color: var(--khisa-ink-subtle);
+  background-color: var(--khisa-soft-tint);
+}
+
+/* --------------------------------------------------------------------------
+   11. Craft Heritage Section (Awadhi Stitch Lexicon)
+   -------------------------------------------------------------------------- */
+.khisa-craft {
+  padding-top: var(--section-py-mobile);
+  padding-bottom: var(--section-py-mobile);
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+@media (min-width: 992px) {
+  .khisa-craft {
+    padding-top: var(--section-py-desktop);
+    padding-bottom: var(--section-py-desktop);
+  }
+}
+
+.khisa-craft__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 600px) {
+  .khisa-craft__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .khisa-craft__grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.khisa-craft-card {
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--duration-fast) var(--ease-enter), border-color var(--duration-fast) var(--ease-enter);
+}
+
+.khisa-craft-card:hover {
+  border-color: var(--khisa-ink);
+  transform: translateY(-3px);
+}
+
+.khisa-craft-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.khisa-craft-card__badge {
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  color: var(--khisa-terracotta);
+}
+
+.khisa-craft-card__hindi {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--khisa-ink-muted);
+}
+
+.khisa-craft-card__title {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.khisa-craft-card__subtitle {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  color: var(--khisa-terracotta-ink);
+  margin-bottom: var(--space-3);
+}
+
+.khisa-craft-card__desc {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--khisa-ink-muted);
+  flex: 1;
+  margin-bottom: var(--space-4);
+}
+
+.khisa-craft-card__footer {
+  border-top: 1px solid var(--khisa-border);
+  padding-top: var(--space-3);
+}
+
+/* --------------------------------------------------------------------------
+   12. Categories Grid (Four Silhouettes)
+   -------------------------------------------------------------------------- */
+.khisa-categories {
+  padding-top: var(--section-py-mobile);
+  padding-bottom: var(--section-py-mobile);
+  border-bottom: 1px solid var(--khisa-border);
+  background-color: var(--khisa-soft-tint);
+}
+
+@media (min-width: 992px) {
+  .khisa-categories {
+    padding-top: var(--section-py-desktop);
+    padding-bottom: var(--section-py-desktop);
+  }
+}
+
+.khisa-categories__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 600px) {
+  .khisa-categories__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .khisa-categories__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.khisa-category-card {
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.khisa-category-card__visual {
+  height: 180px;
+  background-color: var(--khisa-ivory);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--khisa-border);
+  position: relative;
+}
+
+.khisa-category-card__badge {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  color: var(--khisa-ink-muted);
+}
+
+.khisa-category-card__stitch {
+  align-self: flex-end;
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--khisa-terracotta-ink);
+  background: var(--khisa-white);
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--khisa-border);
+}
+
+.khisa-category-card__content {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.khisa-category-card__title {
+  font-size: 1.25rem;
+}
+
+.khisa-category-card__desc {
+  font-size: 0.875rem;
+  color: var(--khisa-ink-muted);
+  line-height: 1.55;
+  flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   13. Artisan Spotlight Section
+   -------------------------------------------------------------------------- */
+.khisa-artisan {
+  padding-top: var(--section-py-mobile);
+  padding-bottom: var(--section-py-mobile);
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+@media (min-width: 992px) {
+  .khisa-artisan {
+    padding-top: var(--section-py-desktop);
+    padding-bottom: var(--section-py-desktop);
+  }
+}
+
+.khisa-artisan__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .khisa-artisan__inner {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.khisa-artisan__title {
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.khisa-artisan__paragraph {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--khisa-ink-muted);
+  margin-bottom: var(--space-4);
+}
+
+.khisa-artisan__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.khisa-artisan-point {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.khisa-artisan-point__bullet {
+  color: var(--khisa-terracotta);
+  font-size: 1.125rem;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.khisa-artisan-point__title {
+  font-size: 1.0625rem;
+  margin-bottom: 2px;
+}
+
+.khisa-artisan-point__desc {
+  font-size: 0.875rem;
+  color: var(--khisa-ink-muted);
+}
+
+.khisa-artisan__frame {
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  padding: 32px 28px;
+}
+
+.khisa-artisan__embroidery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--khisa-border);
+  margin-bottom: var(--space-4);
+}
+
+.khisa-artisan__embroidery-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.khisa-artisan__stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--khisa-border);
+}
+
+.khisa-artisan__stat-label {
+  color: var(--khisa-ink-subtle);
+}
+
+.khisa-artisan__stat-val {
+  font-weight: var(--weight-medium);
+  color: var(--khisa-ink);
+}
+
+.khisa-artisan__embroidery-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--khisa-ink-muted);
+  font-size: 0.8125rem;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--khisa-border);
+}
+
+/* --------------------------------------------------------------------------
+   14. Product Details Page (PDP)
+   -------------------------------------------------------------------------- */
+.khisa-pdp {
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-9);
+}
+
+.khisa-pdp__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+}
+
+@media (min-width: 992px) {
+  .khisa-pdp__layout {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-8);
+  }
+}
+
+.khisa-pdp__main-image-wrap {
+  aspect-ratio: 4 / 5;
+  background-color: var(--khisa-soft-tint);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.khisa-pdp__main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.khisa-pdp__main-image-wrap--mock {
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.khisa-pdp__mock-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--khisa-terracotta);
+}
+
+.khisa-pdp__thumbnails {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  overflow-x: auto;
+}
+
+.khisa-pdp__thumb-btn {
+  aspect-ratio: 4 / 5;
+  width: 68px;
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background-color: var(--khisa-soft-tint);
+  opacity: 0.6;
+  transition: opacity var(--duration-fast) var(--ease-enter), border-color var(--duration-fast) var(--ease-enter);
+}
+
+.khisa-pdp__thumb-btn--active,
+.khisa-pdp__thumb-btn:hover {
+  opacity: 1;
+  border-color: var(--khisa-ink);
+}
+
+.khisa-pdp__details-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.khisa-pdp__craft-tag {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--khisa-terracotta-ink);
+  margin-bottom: var(--space-2);
+}
+
+.khisa-pdp__title {
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  margin-bottom: var(--space-3);
+}
+
+.khisa-pdp__price-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.khisa-pdp__price-wrap .khisa-price__regular {
+  font-size: 1.35rem;
+}
+
+.khisa-pdp__vat-note {
+  font-size: var(--text-micro);
+  color: var(--khisa-ink-subtle);
+}
+
+.khisa-pdp__divider {
+  height: 1px;
+  background-color: var(--khisa-border);
+  margin: var(--space-5) 0;
+}
+
+.khisa-pdp__variants {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.khisa-pdp__option-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.khisa-pdp__size-guide-btn {
+  font-size: var(--text-micro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--khisa-ink-muted);
+}
+
+.khisa-pdp__size-guide-btn:hover {
+  color: var(--khisa-ink);
+}
+
+.khisa-pdp__option-pills {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.khisa-pill-label {
+  cursor: pointer;
+}
+
+.khisa-pill-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.khisa-pill-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  background-color: var(--khisa-white);
+  transition: all var(--duration-fast) var(--ease-enter);
+}
+
+.khisa-pill-input:checked + .khisa-pill-box {
+  border-color: var(--khisa-ink);
+  background-color: var(--khisa-ink);
+  color: var(--khisa-ivory);
+}
+
+.khisa-pdp__action-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.khisa-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  background-color: var(--khisa-white);
+  height: 48px;
+}
+
+.khisa-qty-stepper__btn {
+  width: 36px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+}
+
+.khisa-qty-stepper__val,
+.khisa-qty-stepper__input {
+  width: 36px;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  border: none;
+  background: none;
+}
+
+.khisa-pdp__add-btn {
+  flex: 1;
+  height: 48px;
+}
+
+.khisa-pdp__description {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--khisa-ink-muted);
+  margin-bottom: var(--space-6);
+}
+
+/* Accordions */
+.khisa-accordions {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--khisa-border);
+  margin-bottom: var(--space-6);
+}
+
+.khisa-accordion {
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+.khisa-accordion__summary {
+  list-style: none;
+  padding: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+.khisa-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.khisa-accordion__title {
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  color: var(--khisa-ink);
+}
+
+.khisa-accordion__content {
+  padding-bottom: 16px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--khisa-ink-muted);
+}
+
+.khisa-pdp__seal {
+  display: flex;
+  gap: var(--space-3);
+  padding: 16px;
+  background-color: var(--khisa-soft-tint);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.khisa-pdp__seal-icon {
+  color: var(--khisa-terracotta);
+  font-size: 1.125rem;
+}
+
+/* --------------------------------------------------------------------------
+   15. Cart Drawer Styles
+   -------------------------------------------------------------------------- */
+.khisa-cart-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 90%;
+  max-width: 440px;
+  background-color: var(--khisa-ivory);
+  border-left: 1px solid var(--khisa-border);
+  transform: translateX(100%);
+  transition: transform var(--duration-base) var(--ease-enter);
+  display: flex;
+  flex-direction: column;
+}
+
+.khisa-cart-drawer.is-open .khisa-cart-drawer__panel {
+  transform: translateX(0);
+}
+
+.khisa-cart-drawer__header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--khisa-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.khisa-cart-drawer__title {
+  font-size: 1.25rem;
+  font-weight: var(--weight-medium);
+}
+
+.khisa-cart-drawer__count {
+  font-size: var(--text-sm);
+  color: var(--khisa-ink-muted);
+}
+
+.khisa-shipping-progress {
+  padding: 12px 24px;
+  background-color: var(--khisa-white);
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+.khisa-shipping-progress__text {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+  color: var(--khisa-ink);
+}
+
+.khisa-shipping-progress__track {
+  height: 4px;
+  background-color: var(--khisa-soft-tint);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.khisa-shipping-progress__bar {
+  height: 100%;
+  background-color: var(--khisa-terracotta);
+  transition: width var(--duration-base) var(--ease-enter);
+}
+
+.khisa-cart-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.khisa-cart-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.khisa-cart-item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+.khisa-cart-item__media {
+  aspect-ratio: 4 / 5;
+  background-color: var(--khisa-soft-tint);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.khisa-cart-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.khisa-cart-item__details {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.khisa-cart-item__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.khisa-cart-item__title {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.khisa-cart-item__remove {
+  color: var(--khisa-ink-subtle);
+  padding: 2px;
+}
+
+.khisa-cart-item__variant {
+  font-size: var(--text-micro);
+  color: var(--khisa-ink-muted);
+}
+
+.khisa-cart-item__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.khisa-cart-item__price {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.khisa-cart-drawer__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  gap: var(--space-4);
+}
+
+.khisa-cart-drawer__empty-icon {
+  color: var(--khisa-terracotta);
+}
+
+.khisa-cart-drawer__footer {
+  padding: 20px 24px;
+  background-color: var(--khisa-white);
+  border-top: 1px solid var(--khisa-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.khisa-cart-drawer__subtotal-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.khisa-cart-drawer__subtotal-label {
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-micro);
+}
+
+.khisa-cart-drawer__subtotal-value {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--weight-semibold);
+}
+
+.khisa-cart-drawer__notice {
+  font-size: var(--text-micro);
+  color: var(--khisa-ink-subtle);
+}
+
+.khisa-cart-drawer__checkout-btn {
+  width: 100%;
+}
+
+.khisa-cart-drawer__view-cart-link {
+  text-align: center;
+  font-size: var(--text-micro);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--khisa-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   16. Provenance Footer Section (Solid #211D19 Ground, Inverse Mark)
+   -------------------------------------------------------------------------- */
+.khisa-footer {
+  background-color: var(--khisa-ink);
+  color: var(--khisa-ivory);
+  border-top: 1px solid rgba(241, 238, 230, 0.1);
+}
+
+.khisa-footer__hallmarks {
+  border-bottom: 1px solid var(--khisa-border-inverse);
+  padding: 24px 0;
+}
+
+.khisa-footer__hallmarks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 600px) {
+  .khisa-footer__hallmarks-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .khisa-footer__hallmarks-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.khisa-hallmark-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.khisa-hallmark-item__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--khisa-terracotta);
+  margin-bottom: 2px;
+}
+
+.khisa-hallmark-item__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+  color: var(--khisa-ivory);
+}
+
+.khisa-hallmark-item__desc {
+  font-size: var(--text-micro);
+  color: var(--khisa-ivory-muted);
+  line-height: 1.5;
+}
+
+.khisa-footer__main {
+  padding-top: var(--section-py-mobile);
+  padding-bottom: 32px;
+}
+
+@media (min-width: 992px) {
+  .khisa-footer__main {
+    padding-top: var(--section-py-desktop);
+  }
+}
+
+.khisa-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-7);
+}
+
+@media (min-width: 768px) {
+  .khisa-footer__grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: var(--space-6);
+  }
+}
+
+.khisa-footer-crest {
+  width: 56px;
+  height: auto;
+  margin-bottom: var(--space-4);
+}
+
+.khisa-footer__manifesto {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--khisa-ivory-muted);
+  max-width: 320px;
+  margin-bottom: var(--space-4);
+}
+
+.khisa-social-icons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.khisa-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--khisa-ivory);
+  padding: 6px;
+  border: 1px solid var(--khisa-border-inverse);
+  border-radius: var(--radius-xs);
+  transition: all var(--duration-fast) var(--ease-enter);
+}
+
+.khisa-social-link:hover {
+  background-color: var(--khisa-terracotta);
+  border-color: var(--khisa-terracotta);
+  color: #FFFFFF;
+}
+
+.khisa-footer__heading {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--khisa-ivory);
+  margin-bottom: var(--space-4);
+}
+
+.khisa-footer__links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.khisa-footer__links a {
+  font-size: 0.875rem;
+  color: var(--khisa-ivory-muted);
+}
+
+.khisa-footer__links a:hover {
+  color: var(--khisa-ivory);
+  padding-left: 3px;
+}
+
+.khisa-footer__text {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--khisa-ivory-muted);
+  margin-bottom: var(--space-4);
+}
+
+.khisa-footer__input-wrap {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.khisa-footer__submit-btn {
+  flex-shrink: 0;
+  padding: 10px 20px;
+}
+
+.khisa-footer__form-success {
+  font-size: var(--text-micro);
+  color: #7AD59B;
+  margin-top: 8px;
+}
+
+.khisa-footer__divider {
+  height: 1px;
+  background-color: var(--khisa-border-inverse);
+  margin-bottom: var(--space-5);
+}
+
+.khisa-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--text-micro);
+  color: var(--khisa-ivory-muted);
+}
+
+@media (min-width: 768px) {
+  .khisa-footer__bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.khisa-footer__sublinks {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.khisa-footer__sublinks a:hover {
+  color: var(--khisa-ivory);
+}
+
+/* --------------------------------------------------------------------------
+   17. Editorial Story / About Page
+   -------------------------------------------------------------------------- */
+.khisa-about-page {
+  padding-top: var(--section-py-mobile);
+  padding-bottom: var(--section-py-mobile);
+}
+
+@media (min-width: 992px) {
+  .khisa-about-page {
+    padding-top: var(--section-py-desktop);
+    padding-bottom: var(--section-py-desktop);
+  }
+}
+
+.khisa-about__crest {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-6) 0;
+}
+
+.khisa-about-crest-svg {
+  width: 90px;
+  height: auto;
+}
+
+.khisa-editorial-body h2 {
+  font-size: 1.5rem;
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+}
+
+.khisa-editorial-body p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--khisa-ink-muted);
+  margin-bottom: var(--space-4);
+}
+
+.khisa-editorial-body blockquote {
+  border-left: 2px solid var(--khisa-terracotta);
+  padding-left: var(--space-5);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.5;
+  font-style: italic;
+  margin: var(--space-6) 0;
+  color: var(--khisa-ink);
+}
+
+.khisa-editorial-body ul {
+  padding-left: var(--space-5);
+  margin-bottom: var(--space-5);
+  color: var(--khisa-ink-muted);
+  line-height: 1.7;
+}
+
+.khisa-about__instagram-box {
+  margin-top: var(--space-8);
+  padding: 40px;
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  text-align: center;
+}
+
+.khisa-about__instagram-content {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* --------------------------------------------------------------------------
+   18. Collection Toolbar & Pagination
+   -------------------------------------------------------------------------- */
+.khisa-collection-header {
+  margin-bottom: var(--space-6);
+}
+
+.khisa-collection-title {
+  font-size: var(--text-h1);
+  margin-top: var(--space-2);
+}
+
+.khisa-collection-desc {
+  max-width: 640px;
+  font-size: 1rem;
+  color: var(--khisa-ink-muted);
+  margin-top: var(--space-3);
+  line-height: 1.6;
+}
+
+.khisa-collection-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--khisa-border);
+  border-bottom: 1px solid var(--khisa-border);
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+}
+
+.khisa-pagination {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+/* --------------------------------------------------------------------------
+   19. Standalone Cart & 404
+   -------------------------------------------------------------------------- */
+.khisa-cart-page {
+  padding: var(--space-8) 0;
+}
+
+.khisa-cart-table {
+  width: 100%;
+  border-top: 1px solid var(--khisa-border);
+  border-bottom: 1px solid var(--khisa-border);
+  margin-bottom: var(--space-6);
+}
+
+.khisa-cart-table__head {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+.khisa-cart-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  padding: 20px 0;
+  align-items: center;
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+.khisa-cart-row__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.khisa-cart-row__img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background-color: var(--khisa-soft-tint);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+}
+
+.khisa-cart-row__remove {
+  font-size: var(--text-micro);
+  text-decoration: underline;
+  margin-left: var(--space-2);
+  color: var(--khisa-ink-subtle);
+}
+
+.khisa-cart-page__summary {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.khisa-cart-page__subtotal-box {
+  width: 100%;
+  max-width: 380px;
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  padding: 24px;
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.khisa-404-page {
+  padding: var(--space-9) 0;
+}
+
+.khisa-404__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.khisa-404__crest {
+  color: var(--khisa-terracotta);
+  margin-bottom: var(--space-2);
+}
+
+.khisa-404__actions {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+
+/* --------------------------------------------------------------------------
+   18. Online Store 2.0 Customization & Theme Settings Overrides
+   -------------------------------------------------------------------------- */
+body.khisa-body {
+  font-size: calc(var(--text-body) * var(--body-scale, 1));
+}
+
+.khisa-hero__heading {
+  font-size: calc(var(--text-h1) * var(--heading-scale, 1));
+}
+
+.khisa-section-title,
+.khisa-artisan__title,
+.khisa-ethos__title,
+.khisa-collection-title {
+  font-size: calc(var(--text-h2) * var(--heading-scale, 1));
+}
+
+.khisa-header--white {
+  background-color: var(--khisa-white);
+}
+
+.khisa-product-card__media-inner {
+  aspect-ratio: var(--card-aspect-ratio, 4 / 5);
+}
+
+.khisa-section-bg--ivory {
+  background-color: var(--khisa-ivory);
+}
+
+.khisa-section-bg--white {
+  background-color: var(--khisa-white);
+}
+
+.khisa-section-bg--tint {
+  background-color: var(--khisa-soft-tint);
+}
+
+@media (min-width: 990px) {
+  .khisa-grid--cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .khisa-grid--cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .khisa-grid--cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .khisa-hero--reverse .khisa-hero__editorial {
+    order: 2;
+  }
+
+  .khisa-hero--reverse .khisa-hero__visual {
+    order: 1;
+  }
+
+  .khisa-artisan--reverse .khisa-artisan__col--story {
+    order: 2;
+  }
+
+  .khisa-artisan--reverse .khisa-artisan__col--visual {
+    order: 1;
+  }
+
+  .khisa-pdp__media-col--sticky {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    align-self: start;
+  }
+}
+
+/* Collection Storefront Filtering */
+.khisa-collection-toolbar__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.khisa-collection-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.khisa-filter-dropdown {
+  position: relative;
+}
+
+.khisa-filter-dropdown__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 12px;
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  background-color: var(--khisa-white);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.khisa-filter-dropdown__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.khisa-filter-dropdown__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 25;
+  min-width: 220px;
+  padding: var(--space-4);
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border-strong);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-subtle);
+}
+
+.khisa-filter-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.khisa-filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.khisa-filter-checkbox.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.khisa-filter-price {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.khisa-filter-price__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Cart Tailoring / Gift Notes */
+.khisa-cart-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.khisa-cart-note__input {
+  resize: vertical;
+  min-height: 60px;
+  font-size: var(--text-sm);
+}
+
+.khisa-cart-page__summary {
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.khisa-cart-note--page {
+  flex: 1 1 320px;
+  max-width: 480px;
+}
+
+.khisa-cart-page__subtotal-box {
+  margin-left: auto;
+}

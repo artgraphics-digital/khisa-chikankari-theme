@@ -1,0 +1,195 @@
+<section class="khisa-collection-page" id="khisa-collection-page-{{ section.id }}">
+  <div class="khisa-container">
+    <!-- Collection Header -->
+    <div class="khisa-collection-header">
+      <span class="khisa-micro-label">{{ section.settings.pretitle | default: "THE KHISA WARDROBE" }}</span>
+      <h1 class="khisa-collection-title">{{ collection.title | default: "All Silhouettes" }}</h1>
+      {%- if section.settings.show_description -%}
+        {%- if collection.description != blank -%}
+          <div class="khisa-collection-desc">
+            {{ collection.description }}
+          </div>
+        {%- elsif section.settings.default_description != blank -%}
+          <p class="khisa-collection-desc">
+            {{ section.settings.default_description }}
+          </p>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+
+    <!-- Filter & Sort Bar -->
+    <div class="khisa-collection-toolbar">
+      <div class="khisa-collection-toolbar__left">
+        {%- if section.settings.show_product_count -%}
+          <div class="khisa-collection-toolbar__count">
+            <span>{{ collection.products_count | default: 0 }} Artisanal Silhouettes</span>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
+          <form class="khisa-collection-filters" id="khisa-collection-filters">
+            {%- for filter in collection.filters -%}
+              <details class="khisa-filter-dropdown">
+                <summary class="khisa-filter-dropdown__trigger">
+                  <span>{{ filter.label }}</span>
+                  {%- if filter.active_values.size > 0 -%}
+                    <span class="khisa-filter-count">({{ filter.active_values.size }})</span>
+                  {%- endif -%}
+                  {% render 'icon-chevron' %}
+                </summary>
+                <div class="khisa-filter-dropdown__panel">
+                  {%- case filter.type -%}
+                    {%- when 'boolean', 'list' -%}
+                      <ul class="khisa-filter-list">
+                        {%- for value in filter.values -%}
+                          <li class="khisa-filter-list__item">
+                            <label class="khisa-filter-checkbox {% if value.count == 0 and value.active == false %}is-disabled{% endif %}">
+                              <input
+                                type="checkbox"
+                                name="{{ value.param_name }}"
+                                value="{{ value.value }}"
+                                {% if value.active %}checked{% endif %}
+                                {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                                onchange="this.form.submit()"
+                              >
+                              <span>{{ value.label }} ({{ value.count }})</span>
+                            </label>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- when 'price_range' -%}
+                      <div class="khisa-filter-price">
+                        <div class="khisa-filter-price__row">
+                          <label class="khisa-micro-label">From</label>
+                          <input
+                            class="khisa-input"
+                            name="{{ filter.min_value.param_name }}"
+                            type="number"
+                            min="0"
+                            max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                            {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                            placeholder="0"
+                          >
+                        </div>
+                        <div class="khisa-filter-price__row">
+                          <label class="khisa-micro-label">To</label>
+                          <input
+                            class="khisa-input"
+                            name="{{ filter.max_value.param_name }}"
+                            type="number"
+                            min="0"
+                            max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                            {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                            placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                          >
+                        </div>
+                        <button type="submit" class="khisa-btn khisa-btn--secondary khisa-btn--sm">Apply</button>
+                      </div>
+                  {%- endcase -%}
+                </div>
+              </details>
+            {%- endfor -%}
+          </form>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.enable_sorting -%}
+        <div class="khisa-collection-toolbar__controls">
+          <label for="khisa-sort-by" class="khisa-micro-label">SORT BY:</label>
+          <select id="khisa-sort-by" class="khisa-select" onchange="var u = new URL(window.location.href); u.searchParams.set('sort_by', this.value); window.location.href = u.toString();">
+            <option value="manual" {% if collection.sort_by == 'manual' %}selected{% endif %}>Curated Order</option>
+            <option value="best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Best Selling</option>
+            <option value="price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+            <option value="price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+            <option value="created-descending" {% if collection.sort_by == 'created-descending' %}selected{% endif %}>Newest Silhouettes</option>
+          </select>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Product Grid -->
+    {%- assign per_page = section.settings.products_per_page | default: 12 -%}
+    {%- paginate collection.products by per_page -%}
+      <div class="khisa-product-grid khisa-grid--cols-{{ section.settings.columns_desktop | default: 4 }}">
+        {%- if collection.products.size > 0 -%}
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..6) -%}
+            {% render 'product-card', placeholder_index: i %}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <div class="khisa-pagination">
+          {{ paginate | default_pagination }}
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Collection Pre-title",
+      "default": "THE KHISA WARDROBE"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "default_description",
+      "label": "Fallback description if empty",
+      "default": "Bridging heirloom Lucknowi needlework with contemporary Western tailoring. Every silhouette crafted in collaboration with local artisans."
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "label": "Products per page",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "label": "Show product count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable storefront filtering",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting dropdown",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

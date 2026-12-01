@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-about",
+      "settings": {}
+    },
+    "craft_lexicon": {
+      "type": "craft-heritage",
+      "settings": {}
+    },
+    "artisan_spotlight": {
+      "type": "artisan-spotlight",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "craft_lexicon",
+    "artisan_spotlight"
+  ]
+}

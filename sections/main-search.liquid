@@ -1,0 +1,82 @@
+<section class="khisa-search-page">
+  <div class="khisa-container">
+    <div class="khisa-collection-header">
+      <span class="khisa-micro-label">{{ section.settings.pretitle | default: "SEARCH ARCHIVE" }}</span>
+      <h1 class="khisa-collection-title">
+        {%- if search.performed -%}
+          Search results for “{{ search.terms }}”
+        {%- else -%}
+          {{ section.settings.title | default: "Search the Atelier" }}
+        {%- endif -%}
+      </h1>
+    </div>
+
+    <div class="khisa-search-page__bar">
+      <form action="{{ routes.search_url }}" method="get" class="khisa-search-form">
+        <div class="khisa-search-input-wrap">
+          <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ section.settings.search_placeholder | default: 'Search stitches, silhouettes, fabrics...' }}" class="khisa-input khisa-search-input">
+          <button type="submit" class="khisa-search-submit-btn" aria-label="Search">{% render 'icon-arrow' %}</button>
+        </div>
+      </form>
+    </div>
+
+    {%- if search.performed -%}
+      <div class="khisa-product-grid khisa-grid--cols-{{ section.settings.columns_desktop | default: 4 }}">
+        {%- if search.results_count > 0 -%}
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item %}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          <div class="khisa-empty-state">
+            <p class="khisa-caption">{{ section.settings.empty_text | default: "No silhouettes or archives matched your search query." }}</p>
+            <a href="{{ routes.all_products_collection_url }}" class="khisa-btn khisa-btn--secondary">Browse All Silhouettes</a>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "SEARCH ARCHIVE"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Default Heading",
+      "default": "Search the Atelier"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search input placeholder",
+      "default": "Search stitches, silhouettes, fabrics..."
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "No results message",
+      "default": "No silhouettes or archives matched your search query."
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "4"
+    }
+  ]
+}
+{% endschema %}

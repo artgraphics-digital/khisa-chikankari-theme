@@ -1,0 +1,209 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "pretitle": "LUCKNOW PROVENANCE • SLOW LUXURY",
+        "stitch_note": "AWADHI NEEDLEWORK",
+        "heading": "Slow Artisanal Heritage In Your Daily Rotation.",
+        "subtext": "Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. By placing intricate, hand-embroidered motifs onto structured shirts, tailored trousers, and everyday staples, we bring slow, artisanal heritage into your daily rotation.",
+        "primary_cta_text": "Explore Current Silhouettes",
+        "primary_cta_link": "/collections/all",
+        "secondary_cta_text": "The Atelier Story",
+        "secondary_cta_link": "/pages/about"
+      }
+    },
+    "ethos": {
+      "type": "brand-ethos",
+      "blocks": {
+        "pillar_1": {
+          "type": "ethos_pillar",
+          "settings": {
+            "card_number": "01",
+            "title": "Breaking The Traditional Boundary",
+            "text": "For generations, Awadhi needlework has been reserved almost exclusively for traditional ethnic silhouettes and formal occasions. Khisa reimagines this lineage—translating centuries-old craft into crisp button-down collars, pleat-front trousers, and tailored day dresses."
+          }
+        },
+        "pillar_2": {
+          "type": "ethos_pillar",
+          "settings": {
+            "card_number": "02",
+            "title": "Quiet Luxury & Breathable Comfort",
+            "text": "True luxury does not shout. We work exclusively with pure unadulterated fibers—heirloom mulmul, airy organic linens, and breathable long-staple cottons that soften with each wash and wear, harmonizing with warm climates and demanding modern days."
+          }
+        },
+        "pillar_3": {
+          "type": "ethos_pillar",
+          "settings": {
+            "card_number": "03",
+            "title": "Artisan Collaboration in Lucknow",
+            "text": "Every individual motif is hand-embroidered in collaboration with master women artisans in Lucknow. By paying dignified living wages and honoring the unhurried rhythm of slow fashion, every garment safeguards living heritage."
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3"
+      ],
+      "settings": {
+        "pretitle": "OUR PHILOSOPHY & MANIFESTO",
+        "heading": "Bridging Heirloom Awadhi Needlework with Modern Tailoring.",
+        "show_quote": true
+      }
+    },
+    "categories": {
+      "type": "collection-grid",
+      "blocks": {
+        "cat_1": {
+          "type": "silhouette_card",
+          "settings": {
+            "badge": "01 • TOPS",
+            "stitch_tag": "BAKHIYA COLLARS",
+            "title": "Structured Shirts",
+            "description": "Crisp button-down collars and plackets featuring subtle shadow needlework.",
+            "link_label": "Explore Shirts"
+          }
+        },
+        "cat_2": {
+          "type": "silhouette_card",
+          "settings": {
+            "badge": "02 • BOTTOMS",
+            "stitch_tag": "TEPCHI & PHANDA",
+            "title": "Tailored Trousers",
+            "description": "Relaxed pleated cuts with discreet Awadhi embroidery along pockets and hems.",
+            "link_label": "Explore Trousers"
+          }
+        },
+        "cat_3": {
+          "type": "silhouette_card",
+          "settings": {
+            "badge": "03 • ONE-PIECE",
+            "stitch_tag": "MURRI MEDALLIONS",
+            "title": "Contemporary Dresses",
+            "description": "Effortless day-to-evening midis cut in breathable linen and sheer mulmul.",
+            "link_label": "Explore Dresses"
+          }
+        },
+        "cat_4": {
+          "type": "silhouette_card",
+          "settings": {
+            "badge": "04 • ESSENTIALS",
+            "stitch_tag": "MINIMAL NEEDLEWORK",
+            "title": "Everyday Staples",
+            "description": "Unstructured tunics, light overshirts, and breathable layering foundations.",
+            "link_label": "Explore Staples"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4"
+      ],
+      "settings": {
+        "pretitle": "CONTEMPORARY EDITIONS",
+        "title": "The Four Daily Silhouettes",
+        "subtitle": "Engineered for ease, tailored for presence. Discover how we infuse timeless Lucknow craft into your daily essentials."
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "pretitle": "CURRENT SILHOUETTES",
+        "title": "The Daily Rotation Archive",
+        "products_to_show": 4
+      }
+    },
+    "craft_lexicon": {
+      "type": "craft-heritage",
+      "blocks": {
+        "stitch_1": {
+          "type": "stitch_item",
+          "settings": {
+            "badge": "STITCH 01",
+            "hindi_name": "बखिया",
+            "title": "Bakhiya",
+            "subtitle": "Shadow Work Needlework",
+            "description": "Executed in herringbone stitch from the reverse side of sheer mulmul or fine linen. The crossed threads beneath produce an ethereal shadow silhouette on the garment's face.",
+            "placement": "Found on: Shirt Collars, Yoke Details"
+          }
+        },
+        "stitch_2": {
+          "type": "stitch_item",
+          "settings": {
+            "badge": "STITCH 02",
+            "hindi_name": "फंदा",
+            "title": "Phanda",
+            "subtitle": "Millet-Grain Knots",
+            "description": "Small, spherical French-knot style stitches resembling delicate seeds. These tactile three-dimensional knots create rich textural accents along plackets and cuffs.",
+            "placement": "Found on: Plackets, Pocket Borders"
+          }
+        },
+        "stitch_3": {
+          "type": "stitch_item",
+          "settings": {
+            "badge": "STITCH 03",
+            "hindi_name": "मुरी",
+            "title": "Murri",
+            "subtitle": "Rice-Grain Satin Knot",
+            "description": "An elongated satin-stitch knot tapered like a single grain of basmati rice. Demands extraordinary artisan dexterity and forms the center of floral medallions.",
+            "placement": "Found on: Chest Medallions, Lapels"
+          }
+        },
+        "stitch_4": {
+          "type": "stitch_item",
+          "settings": {
+            "badge": "STITCH 04",
+            "hindi_name": "कील कंगन",
+            "title": "Keel Kangan",
+            "subtitle": "Petal & Bangle Work",
+            "description": "Intricate circular boundary work framing delicate floral blossoms and geometric inserts, lending structured contrast to soft drape fabrics.",
+            "placement": "Found on: Trouser Hems, Dress Borders"
+          }
+        }
+      },
+      "block_order": [
+        "stitch_1",
+        "stitch_2",
+        "stitch_3",
+        "stitch_4"
+      ],
+      "settings": {
+        "pretitle": "THE AWADHI STITCH LEXICON",
+        "title": "Anatomy of Heirloom Needlework",
+        "subtitle": "Chikankari is not a print. It is a family of more than thirty intricate, hand-tacked needlework techniques passed down through generations in Lucknow. Here are the signature stitches defining Khisa silhouettes."
+      }
+    },
+    "artisan_spotlight": {
+      "type": "artisan-spotlight",
+      "settings": {
+        "pretitle": "PROVENANCE & ARTISAN COMMUNITY",
+        "title": "Honoring the Hands Behind Every Thread in Lucknow.",
+        "point_1_title": "Direct Artisan Collaboration",
+        "point_1_desc": "Eliminating middlemen to ensure living compensation goes directly to the craftswomen.",
+        "point_2_title": "Preserving Vanishing Techniques",
+        "point_2_desc": "Reviving complex heirloom stitches like Murri and Keel Kangan that mass manufacturing discarded."
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "pretitle": "PRIVATE ATELIER DISPATCH",
+        "title": "Letters From Lucknow",
+        "subtitle": "Join our private ledger for early access to limited silhouette runs, Awadhi stitch chronicles, and notes on slow tailoring.",
+        "button_label": "Join Ledger"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ethos",
+    "categories",
+    "featured_collection",
+    "craft_lexicon",
+    "artisan_spotlight",
+    "newsletter"
+  ]
+}

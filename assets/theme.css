@@ -6,7 +6,9 @@
 /* --------------------------------------------------------------------------
    1. Base & Reset
    -------------------------------------------------------------------------- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -35,7 +37,8 @@ body.khisa-body {
   flex: 1 0 auto;
 }
 
-img, svg {
+img,
+svg {
   display: block;
   max-width: 100%;
 }
@@ -80,7 +83,11 @@ button {
 /* --------------------------------------------------------------------------
    3. Typography Utilities
    -------------------------------------------------------------------------- */
-h1, h2, h3, h4, .khisa-font-display {
+h1,
+h2,
+h3,
+h4,
+.khisa-font-display {
   font-family: var(--font-display);
   font-weight: var(--weight-medium);
   color: var(--khisa-ink);
@@ -155,7 +162,7 @@ h1, h2, h3, h4, .khisa-font-display {
   font-weight: var(--weight-medium);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-pill);
   transition: all var(--duration-base) var(--ease-enter);
   text-align: center;
   line-height: 1;
@@ -648,7 +655,8 @@ h1, h2, h3, h4, .khisa-font-display {
   font-size: var(--text-sm);
 }
 
-.khisa-table th, .khisa-table td {
+.khisa-table th,
+.khisa-table td {
   padding: 10px 12px;
   text-align: left;
   border-bottom: 1px solid var(--khisa-border);
@@ -1642,7 +1650,7 @@ h1, h2, h3, h4, .khisa-font-display {
   transition: all var(--duration-fast) var(--ease-enter);
 }
 
-.khisa-pill-input:checked + .khisa-pill-box {
+.khisa-pill-input:checked+.khisa-pill-box {
   border-color: var(--khisa-ink);
   background-color: var(--khisa-ink);
   color: var(--khisa-ivory);

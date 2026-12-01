@@ -7,7 +7,11 @@
     <link rel="canonical" href="{{ canonical_url }}">
     
     {%- if settings.favicon != blank -%}
-      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      <link rel="icon" type="image/png" sizes="48x48" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">
+      <link rel="icon" type="image/png" sizes="192x192" href="{{ settings.favicon | image_url: width: 192, height: 192 }}">
+      <link rel="apple-touch-icon" sizes="180x180" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'khisa-logo.svg' | asset_url }}">
     {%- endif -%}
 
     <title>
@@ -133,10 +137,6 @@
   </head>
 
   <body class="khisa-body template-{{ template.name | handle }}">
-    <a class="khisa-skip-to-content" href="#MainContent">
-      {{ 'general.skip_to_content' | t | default: 'Skip to content' }}
-    </a>
-
     {% section 'announcement-bar' %}
     {% section 'header' %}
 

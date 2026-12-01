@@ -43,50 +43,6 @@
     ]
   },
   {
-    "name": "Announcement Bar",
-    "settings": [
-      {
-        "type": "checkbox",
-        "id": "show_announcement",
-        "label": "Show announcement bar",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "announcement_show_dot",
-        "label": "Show terracotta accent dot",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "announcement_text",
-        "label": "Announcement text",
-        "default": "HEIRLOOM AWADHI NEEDLEWORK • CONTEMPORARY TAILORED SILHOUETTES • COMPLIMENTARY DOMESTIC DISPATCH"
-      },
-      {
-        "type": "url",
-        "id": "announcement_link",
-        "label": "Link URL"
-      },
-      {
-        "type": "text",
-        "id": "announcement_link_text",
-        "label": "Link label",
-        "default": "Explore The Collection"
-      },
-      {
-        "type": "color",
-        "id": "announcement_bg_color",
-        "label": "Custom background color"
-      },
-      {
-        "type": "color",
-        "id": "announcement_text_color",
-        "label": "Custom text color"
-      }
-    ]
-  },
-  {
     "name": "Theme Style Presets",
     "settings": [
       {

@@ -1,4 +1,4 @@
-<footer class="khisa-footer" role="contentinfo">
+<footer class="khisa-footer" role="contentinfo" id="{{ section.id }}" data-section-id="{{ section.id }}" data-section-type="footer">
   <!-- Provenance Hallmarks Bar -->
   {%- if section.settings.show_hallmarks -%}
     <div class="khisa-footer__hallmarks">
@@ -313,6 +313,11 @@
       "id": "show_payment_methods",
       "label": "Show accepted payment icons",
       "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer Provenance"
     }
   ]
 }

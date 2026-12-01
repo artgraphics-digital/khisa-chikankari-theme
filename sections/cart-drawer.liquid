@@ -1,4 +1,4 @@
-<div class="khisa-cart-drawer" id="khisa-cart-drawer" aria-hidden="true">
+<div class="khisa-cart-drawer" id="khisa-cart-drawer" data-section-id="{{ section.id }}" data-section-type="cart-drawer" aria-hidden="true">
   <div class="khisa-cart-drawer__backdrop" onclick="window.khisaDrawer && window.khisaDrawer.close()"></div>
   <div class="khisa-cart-drawer__panel">
     <!-- Drawer Header -->
@@ -151,6 +151,11 @@
 {% schema %}
 {
   "name": "Cart Drawer",
-  "settings": []
+  "settings": [],
+  "presets": [
+    {
+      "name": "Cart Drawer"
+    }
+  ]
 }
 {% endschema %}

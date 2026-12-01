@@ -1,4 +1,4 @@
-<header class="khisa-header {% if section.settings.enable_sticky_header %}khisa-header--sticky{% endif %} {% if section.settings.header_bg == 'white' %}khisa-header--white{% endif %}" id="khisa-site-header">
+<header class="khisa-header {% if section.settings.enable_sticky_header %}khisa-header--sticky{% endif %} {% if section.settings.header_bg == 'white' %}khisa-header--white{% endif %}" id="{{ section.id }}" data-section-id="{{ section.id }}" data-section-type="header">
   <div class="khisa-container khisa-header__inner">
     <!-- Mobile Menu Toggle Button -->
     <button 
@@ -277,6 +277,11 @@
       "id": "show_account",
       "label": "Show customer account link",
       "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header & Navigation"
     }
   ]
 }

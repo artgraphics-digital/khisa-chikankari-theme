@@ -470,7 +470,25 @@
   });
 
   // Shopify Theme Editor support: re-initialize when sections reload
-  document.addEventListener('shopify:section:load', function () {
+  document.addEventListener('shopify:section:load', function (event) {
+    const sectionId = event.detail.sectionId;
+    const sectionType = event.detail.sectionType;
+
+    // Re-initialize theme controllers for static sections
+    if (sectionType === 'header' || sectionType === 'announcement-bar') {
+      khisaTheme.init(); // Re-bind mobile nav, search modal
+    }
+
+    // Re-initialize cart drawer if it reloads
+    if (sectionType === 'cart-drawer') {
+      khisaDrawer.open();
+      // Re-fetch cart to update UI
+      fetch('/cart.js')
+        .then(res => res.json())
+        .then(cart => khisaDrawer.updateDrawerUI(cart));
+    }
+
+    // Always re-init product and quick-add for any section change
     khisaProduct.init();
     bindQuickAddButtons();
   });

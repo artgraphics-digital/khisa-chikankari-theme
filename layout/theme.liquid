@@ -71,6 +71,15 @@
             --radius-sm: 3px;
             --radius-md: 4px;
         {%- endcase -%}
+        --btn-radius: {{ settings.button_border_radius | default: 2 }}px;
+        --btn-border-width: {{ settings.button_border_thickness | default: 1 }}px;
+        --btn-py: {{ settings.button_padding_y | default: 12 }}px;
+        --btn-px: {{ settings.button_padding_x | default: 28 }}px;
+        --btn-text-transform: {{ settings.button_text_transform | default: 'uppercase' }};
+        --btn-letter-spacing: {{ settings.button_letter_spacing | default: 4 | times: 0.01 }}em;
+        {% if settings.button_primary_bg != blank %}--btn-primary-bg: {{ settings.button_primary_bg }};{% endif %}
+        {% if settings.button_primary_text != blank %}--btn-primary-text: {{ settings.button_primary_text }};{% endif %}
+        {% if settings.button_secondary_text != blank %}--btn-secondary-text: {{ settings.button_secondary_text }};{% endif %}
       }
     </style>
 

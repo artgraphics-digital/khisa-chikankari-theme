@@ -157,44 +157,44 @@ h4,
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 12px 28px;
+  padding: var(--btn-py, 12px) var(--btn-px, 28px);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border-radius: var(--radius-xs);
+  letter-spacing: var(--btn-letter-spacing, 0.04em);
+  text-transform: var(--btn-text-transform, uppercase);
+  border-radius: var(--btn-radius, var(--radius-xs));
   transition: all var(--duration-base) var(--ease-enter);
   text-align: center;
   line-height: 1;
 }
 
 .khisa-btn--primary {
-  background-color: var(--khisa-ink);
-  color: var(--khisa-ivory);
-  border: 1px solid var(--khisa-ink);
+  background-color: var(--btn-primary-bg, var(--khisa-ink));
+  color: var(--btn-primary-text, var(--khisa-ivory));
+  border: var(--btn-border-width, 1px) solid var(--btn-primary-bg, var(--khisa-ink));
 }
 
 .khisa-btn--primary:hover {
   background-color: #36302A;
   border-color: #36302A;
-  color: var(--khisa-ivory);
+  color: var(--btn-primary-text, var(--khisa-ivory));
 }
 
 .khisa-btn--secondary {
   background-color: transparent;
-  color: var(--khisa-ink);
-  border: 1px solid var(--khisa-ink);
+  color: var(--btn-secondary-text, var(--khisa-ink));
+  border: var(--btn-border-width, 1px) solid var(--btn-secondary-text, var(--khisa-ink));
 }
 
 .khisa-btn--secondary:hover {
-  background-color: var(--khisa-ink);
+  background-color: var(--btn-secondary-text, var(--khisa-ink));
   color: var(--khisa-ivory);
 }
 
 .khisa-btn--terracotta {
   background-color: var(--khisa-terracotta);
   color: #FFFFFF;
-  border: 1px solid var(--khisa-terracotta);
+  border: var(--btn-border-width, 1px) solid var(--khisa-terracotta);
 }
 
 .khisa-btn--terracotta:hover {

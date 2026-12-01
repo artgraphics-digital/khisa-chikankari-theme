@@ -313,5 +313,89 @@
         "label": "YouTube URL"
       }
     ]
+  },
+  {
+    "name": "Buttons",
+    "settings": [
+      {
+        "type": "range",
+        "id": "button_border_radius",
+        "label": "Corner radius",
+        "min": 0,
+        "max": 50,
+        "step": 2,
+        "unit": "px",
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "button_border_thickness",
+        "label": "Border thickness",
+        "min": 0,
+        "max": 4,
+        "step": 1,
+        "unit": "px",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "button_padding_y",
+        "label": "Vertical padding",
+        "min": 6,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "button_padding_x",
+        "label": "Horizontal padding",
+        "min": 12,
+        "max": 48,
+        "step": 2,
+        "unit": "px",
+        "default": 28
+      },
+      {
+        "type": "select",
+        "id": "button_text_transform",
+        "label": "Text case",
+        "options": [
+          { "value": "uppercase", "label": "Uppercase" },
+          { "value": "none", "label": "Normal" },
+          { "value": "capitalize", "label": "Capitalize" }
+        ],
+        "default": "uppercase"
+      },
+      {
+        "type": "range",
+        "id": "button_letter_spacing",
+        "label": "Letter spacing",
+        "min": 0,
+        "max": 15,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "header",
+        "content": "Color overrides (optional)"
+      },
+      {
+        "type": "color",
+        "id": "button_primary_bg",
+        "label": "Primary button background"
+      },
+      {
+        "type": "color",
+        "id": "button_primary_text",
+        "label": "Primary button text"
+      },
+      {
+        "type": "color",
+        "id": "button_secondary_text",
+        "label": "Secondary button text & border"
+      }
+    ]
   }
 ]

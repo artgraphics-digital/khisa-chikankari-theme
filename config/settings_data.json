@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
     "logo_width": 130,
@@ -10,7 +19,7 @@
     "color_terracotta": "#DC5F2D",
     "color_terracotta_ink": "#A8431B",
     "color_lavender": "#ADA6BC",
-    "heading_scale": 100,
+    "heading_scale": 95,
     "body_scale": 100,
     "page_width": 1280,
     "section_spacing": "standard",
@@ -31,6 +40,64 @@
     "social_pinterest_link": "",
     "social_facebook_link": "",
     "social_twitter_link": "",
-    "social_youtube_link": ""
+    "social_youtube_link": "",
+    "button_border_radius": 8,
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "show_announcement": true,
+          "show_dot": true,
+          "text": "HEIRLOOM AWADHI NEEDLEWORK • CONTEMPORARY TAILORED SILHOUETTES • COMPLIMENTARY DOMESTIC DISPATCH",
+          "link": "",
+          "link_text": "Explore The Collection",
+          "bg_color": "",
+          "text_color": ""
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "menu": "main-menu",
+          "header_bg": "ivory",
+          "enable_sticky_header": true,
+          "show_search": true,
+          "show_account": true
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "show_hallmarks": true,
+          "hallmark_1_title": "Artisanal Lucknow Provenance",
+          "hallmark_1_desc": "Every motif hand-embroidered by master artisans in Awadh",
+          "hallmark_2_title": "Slow Architectural Design",
+          "hallmark_2_desc": "Structured Western silhouettes tailored for modern rotation",
+          "hallmark_3_title": "Pure Natural Textiles",
+          "hallmark_3_desc": "Breathable linens, heirloom mulmul, and zero synthetic shortcuts",
+          "hallmark_4_title": "Ethical Craft Collaboration",
+          "hallmark_4_desc": "Fair living wages empowering multi-generational craftswomen",
+          "footer_logo_width": 140,
+          "brand_manifesto": "Born in Lucknow, the historic heart of chikankari, Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. By placing intricate needlework onto structured shirts, tailored trousers, and daily staples, we bring slow artisanal heritage into your daily rotation.",
+          "show_social_icons": true,
+          "menu_1_title": "The Silhouettes",
+          "menu_1": "",
+          "menu_2_title": "Heirloom Craft",
+          "menu_2": "",
+          "show_newsletter": true,
+          "newsletter_title": "The Atelier Dispatch",
+          "newsletter_text": "Receive private invitations to limited silhouette releases, needlework provenance stories, and studio insights.",
+          "newsletter_btn_label": "Join",
+          "copyright_text": "All slow fashion rights reserved.",
+          "provenance_text": "Crafted with Awadhi artisans in Lucknow, Uttar Pradesh.",
+          "show_payment_methods": true
+        }
+      },
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {}
+      }
+    },
+    "content_for_index": []
   }
 }

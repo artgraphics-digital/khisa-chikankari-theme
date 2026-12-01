@@ -91,6 +91,41 @@
   </div>
 </section>
 
+<script>
+  (function () {
+    var root = document.getElementById('khisa-hero-{{ section.id }}');
+    if (!root) return;
+    var heading = root.querySelector('.khisa-hero__heading');
+    var description = root.querySelector('.khisa-hero__description');
+    if (!heading || !description) return;
+
+    function syncDescriptionWidth() {
+      var range = document.createRange();
+      range.selectNodeContents(heading);
+      var rects = range.getClientRects();
+      var maxWidth = 0;
+      for (var i = 0; i < rects.length; i++) {
+        if (rects[i].width > maxWidth) {
+          maxWidth = rects[i].width;
+        }
+      }
+      if (maxWidth > 0) {
+        description.style.maxWidth = Math.ceil(maxWidth) + 'px';
+      }
+    }
+
+    syncDescriptionWidth();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncDescriptionWidth);
+    }
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(syncDescriptionWidth).observe(heading);
+    } else {
+      window.addEventListener('resize', syncDescriptionWidth);
+    }
+  })();
+</script>
+
 {% schema %}
 {
   "name": "Hero Banner",

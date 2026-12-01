@@ -77,6 +77,7 @@
         {% if settings.page_width != blank %}--container-max: {{ settings.page_width }}px;{% endif %}
         --heading-scale: {{ settings.heading_scale | default: 100 | times: 0.01 }};
         --body-scale: {{ settings.body_scale | default: 100 | times: 0.01 }};
+        --html-font-size: calc(16px * var(--body-scale, 1));
         --card-aspect-ratio: {{ settings.card_image_ratio | default: '4/5' }};
         {%- case settings.section_spacing -%}
           {%- when 'compact' -%}

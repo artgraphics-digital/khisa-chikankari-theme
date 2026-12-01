@@ -727,7 +727,7 @@ h4,
   line-height: 1.7;
   color: var(--khisa-ink-muted);
   margin-bottom: var(--space-6);
-  max-width: 580px;
+  max-width: 460px;
 }
 
 .khisa-hero__actions {
@@ -2370,8 +2370,12 @@ h4,
 /* --------------------------------------------------------------------------
    18. Online Store 2.0 Customization & Theme Settings Overrides
    -------------------------------------------------------------------------- */
+html {
+  font-size: var(--html-font-size, 16px);
+}
+
 body.khisa-body {
-  font-size: calc(var(--text-body) * var(--body-scale, 1));
+  font-size: var(--text-body);
 }
 
 .khisa-hero__heading {

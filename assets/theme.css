@@ -759,7 +759,7 @@ h4,
 }
 
 .khisa-metric__label {
-  font-size: var(--text-micro);
+  font-size: var(--text-sm);
   color: var(--khisa-ink-subtle);
   line-height: 1.3;
 }

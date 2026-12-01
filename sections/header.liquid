@@ -38,9 +38,9 @@
     <!-- Center Wordmark Logo -->
     <div class="khisa-header__logo-wrap">
       <a href="{{ routes.root_url }}" class="khisa-header__logo-link" aria-label="{{ shop.name | escape }}">
-        {%- assign custom_logo = section.settings.logo | default: settings.logo -%}
+        {%- assign custom_logo = settings.logo -%}
         {%- if custom_logo != blank -%}
-          {%- assign logo_w = section.settings.logo_width | default: settings.logo_width | default: 130 -%}
+          {%- assign logo_w = settings.logo_width | default: 130 -%}
           <img 
             src="{{ custom_logo | image_url: width: 400 }}" 
             alt="{{ shop.name | escape }}"
@@ -108,9 +108,9 @@
   <div class="khisa-mobile-nav__panel">
     <div class="khisa-mobile-nav__header">
       <div class="khisa-mobile-nav__logo">
-        {%- assign custom_logo = section.settings.logo | default: settings.logo -%}
+        {%- assign custom_logo = settings.logo -%}
         {%- if custom_logo != blank -%}
-          {%- assign logo_wm = section.settings.logo_width_mobile | default: settings.logo_width_mobile | default: 100 -%}
+          {%- assign logo_wm = settings.logo_width_mobile | default: 100 -%}
           <img 
             src="{{ custom_logo | image_url: width: 300 }}" 
             alt="{{ shop.name | escape }}"
@@ -219,31 +219,6 @@
 {
   "name": "Header & Navigation",
   "settings": [
-    {
-      "type": "image_picker",
-      "id": "logo",
-      "label": "Custom Header Logo (Image)"
-    },
-    {
-      "type": "range",
-      "id": "logo_width",
-      "min": 60,
-      "max": 260,
-      "step": 5,
-      "unit": "px",
-      "label": "Desktop logo width",
-      "default": 130
-    },
-    {
-      "type": "range",
-      "id": "logo_width_mobile",
-      "min": 40,
-      "max": 180,
-      "step": 5,
-      "unit": "px",
-      "label": "Mobile logo width",
-      "default": 100
-    },
     {
       "type": "link_list",
       "id": "menu",

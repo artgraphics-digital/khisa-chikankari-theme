@@ -33,6 +33,34 @@
     {{ 'theme.css' | asset_url | stylesheet_tag }}
 
     <style>
+      /* Theme Style Preset Color Schemes */
+      {%- case settings.theme_style_preset -%}
+        {%- when 'editorial-ivory' -%}
+          :root {
+            --khisa-ivory: #F5F0E8; --color-bg: #F5F0E8;
+            --khisa-ink: #1A1612; --color-text: #1A1612;
+            --khisa-ink-muted: #4A443E; --color-text-muted: #4A443E;
+            --khisa-terracotta: #C44A1A; --color-accent: #C44A1A;
+            --khisa-terracotta-ink: #9B3A15; --color-accent-ink: #9B3A15;
+            --khisa-lavender: #9B93A8; --color-accent-muted: #9B93A8;
+            --khisa-white: #FFFFFF; --color-surface: #FFFFFF;
+            --khisa-soft-tint: #FAF7F2; --color-surface-tint: #FAF7F2;
+          }
+        {%- when 'dark-studio' -%}
+          :root {
+            --khisa-ivory: #1C1814; --color-bg: #1C1814;
+            --khisa-ink: #F5F0E8; --color-text: #F5F0E8;
+            --khisa-ink-muted: #B8B0A8; --color-text-muted: #B8B0A8;
+            --khisa-terracotta: #DC5F2D; --color-accent: #DC5F2D;
+            --khisa-terracotta-ink: #E88D6A; --color-accent-ink: #E88D6A;
+            --khisa-lavender: #ADA6BC; --color-accent-muted: #ADA6BC;
+            --khisa-white: #2A2520; --color-surface: #2A2520;
+            --khisa-soft-tint: #231F1C; --color-surface-tint: #231F1C;
+          }
+        {%- else -%}
+          {%- comment %} atelier-light (default) - uses settings_colors below {%- endcomment -%}
+      {%- endcase -%}
+
       :root {
         {% if settings.color_bg != blank %}--khisa-ivory: {{ settings.color_bg }}; --color-bg: {{ settings.color_bg }};{% endif %}
         {% if settings.color_ink != blank %}--khisa-ink: {{ settings.color_ink }}; --color-text: {{ settings.color_ink }};{% endif %}
@@ -98,7 +126,8 @@
         moneyFormat: {{ shop.money_format | json }},
         enableCartDrawer: {{ settings.enable_cart_drawer | default: true | json }},
         freeShippingThreshold: {{ settings.free_shipping_threshold | default: 5000 | times: 100 }},
-        freeShippingText: {{ settings.free_shipping_text | default: "You have unlocked complimentary domestic dispatch." | json }}
+        freeShippingText: {{ settings.free_shipping_text | default: "You have unlocked complimentary domestic dispatch." | json }},
+        themeStylePreset: {{ settings.theme_style_preset | default: 'atelier-light' | json }}
       };
     </script>
   </head>

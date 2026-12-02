@@ -286,40 +286,6 @@
         "subtitle": "Hand-tacked Awadhi needlework passed down through generations in Lucknow—defining every Khisa silhouette."
       }
     },
-    "craft_metrics": {
-      "type": "craft-metrics",
-      "blocks": {
-        "metric_1": {
-          "type": "metric",
-          "settings": {
-            "value": "64 hrs",
-            "label": "Average hand embroidery per piece"
-          }
-        },
-        "metric_2": {
-          "type": "metric",
-          "settings": {
-            "value": "32+",
-            "label": "Traditional Awadhi stitches mastered"
-          }
-        },
-        "metric_3": {
-          "type": "metric",
-          "settings": {
-            "value": "100%",
-            "label": "Natural mulmul, linen & cotton"
-          }
-        }
-      },
-      "block_order": [
-        "metric_1",
-        "metric_2",
-        "metric_3"
-      ],
-      "settings": {
-        "pretitle": "ATELIER BENCHMARKS"
-      }
-    },
     "artisan_spotlight": {
       "type": "artisan-spotlight",
       "settings": {
@@ -331,13 +297,119 @@
         "point_2_desc": "Reviving complex heirloom stitches like Murri and Keel Kangan that mass manufacturing discarded."
       }
     },
-    "newsletter": {
-      "type": "newsletter",
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The bakhiya shadow work along the collar is so understated that colleagues notice the craft only up close. It has replaced every standard white linen shirt in my weekly rotation.",
+            "author": "Ananya Mehra",
+            "location": "New Delhi",
+            "garment": "The Hazratganj Pleated Shirt"
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Rarely does hand embroidery sit so naturally on tailored trousers. The organic linen breathes effortlessly through humid afternoons while holding a crisp architectural drape.",
+            "author": "Rohan Kulkarni",
+            "location": "Mumbai",
+            "garment": "The Gomti Relaxed Trouser"
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Every phanda knot feels deliberate and unhurried. Knowing the exact stitch lineage and the Lucknow atelier behind the garment makes wearing it deeply rewarding.",
+            "author": "Meera Krishnan",
+            "location": "Bengaluru",
+            "garment": "The Awadh & Qaisar Heritage Set"
+          }
+        },
+        "testimonial_4": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The mulmul softens with every wash without losing the structure of the placket. Quiet luxury in the truest sense.",
+            "author": "Devika Sen",
+            "location": "Kolkata",
+            "garment": "The Hazratganj & Gomti Linen Ensemble"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3",
+        "testimonial_4"
+      ],
       "settings": {
-        "pretitle": "PRIVATE ATELIER DISPATCH",
-        "title": "Letters From Lucknow",
-        "subtitle": "Join our private ledger for early access to limited silhouette runs, Awadhi stitch chronicles, and notes on slow tailoring.",
-        "button_label": "Join Ledger"
+        "pretitle": "PATRON CHRONICLES",
+        "title": "Worn in Daily Rotation",
+        "subtitle": "Notes from patrons living in heirloom Lucknow needlework and contemporary tailoring."
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is every Khisa motif hand-embroidered?",
+            "answer": "<p>Yes. Every garment is hand-tacked by master women artisans in Lucknow using traditional Awadhi stitches such as Bakhiya, Phanda, Murri, and Keel Kangan. No machine embroidery or prints are used.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I care for hand-tacked mulmul and organic linen?",
+            "answer": "<p>We recommend dry cleaning for the first two cleans to preserve needlework tension. Thereafter, gentle hand wash in cold water with a mild pH-neutral detergent, line dry in shade, and warm iron on the reverse.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I purchase garments from a Shop Your Look set individually?",
+            "answer": "<p>Yes. Clicking any look card opens the ensemble detail page where you can view each garment's specifications and choose to add individual pieces or the complete set at set pricing.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you accept bulk or bespoke atelier orders?",
+            "answer": "<p>We accommodate curated bulk orders, wedding trousseaus, and studio commissions with advance lead times. Reach out via our Contact Us banner below or WhatsApp to discuss timelines and quantities.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your dispatch and delivery timeline?",
+            "answer": "<p>Ready-to-ship silhouettes dispatch from our Lucknow atelier within 2–3 business days with complimentary domestic shipping across India. Made-to-order runs require 14–21 days for hand embroidery and finishing.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "pretitle": "PATRON ASSISTANCE",
+        "title": "Frequently Asked Questions",
+        "subtitle": "Guidance on Awadhi needlework provenance, garment care, sizing, and atelier dispatch.",
+        "open_first": true
+      }
+    },
+    "contact_banner": {
+      "type": "contact-banner",
+      "settings": {
+        "pretitle": "ATELIER INQUIRIES & BULK ORDERS",
+        "heading": "Have a query or planning a bulk order?",
+        "subtext": "Reach out to our Lucknow studio for sizing guidance, custom commissions, or curated bulk inquiries.",
+        "button_label": "Contact Us",
+        "button_link": "/pages/contact"
       }
     }
   },
@@ -348,8 +420,9 @@
     "ethos",
     "shop_your_look",
     "craft_lexicon",
-    "craft_metrics",
     "artisan_spotlight",
-    "newsletter"
+    "testimonials",
+    "faq",
+    "contact_banner"
   ]
 }

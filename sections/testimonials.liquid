@@ -1,0 +1,215 @@
+<section
+  class="khisa-testimonials"
+  id="khisa-testimonials-{{ section.id }}"
+  data-khisa-carousel
+  data-autoplay="false"
+>
+  <div class="khisa-container">
+    <div class="khisa-section-header khisa-testimonials__header">
+      <div class="khisa-section-header__left">
+        <span class="khisa-micro-label">{{ section.settings.pretitle | default: "PATRON CHRONICLES" }}</span>
+        <h2 class="khisa-section-title">{{ section.settings.title | default: "Worn in Daily Rotation" }}</h2>
+      </div>
+      <div class="khisa-section-header__right khisa-testimonials__header-right">
+        {%- if section.settings.subtitle != blank -%}
+          <p class="khisa-section-subtitle khisa-testimonials__subtitle">
+            {{ section.settings.subtitle }}
+          </p>
+        {%- endif -%}
+        <div class="khisa-carousel-controls" aria-label="Testimonials carousel controls">
+          <button
+            type="button"
+            class="khisa-carousel-btn"
+            data-carousel-prev
+            aria-label="Previous testimonial"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="khisa-carousel-btn"
+            data-carousel-next
+            aria-label="Next testimonial"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="khisa-testimonials__viewport">
+      <div class="khisa-testimonials__track" data-carousel-track tabindex="0" role="region" aria-label="{{ section.settings.title | default: 'Worn in Daily Rotation' | escape }}">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <article class="khisa-testimonial-card" data-carousel-card {{ block.shopify_attributes }}>
+              <div class="khisa-testimonial-card__top">
+                <span class="khisa-testimonial-card__mark" aria-hidden="true">“</span>
+                {%- if block.settings.garment != blank -%}
+                  <span class="khisa-testimonial-card__garment">{{ block.settings.garment }}</span>
+                {%- endif -%}
+              </div>
+              <blockquote class="khisa-testimonial-card__quote">
+                {{ block.settings.quote }}
+              </blockquote>
+              <div class="khisa-testimonial-card__footer">
+                <span class="khisa-testimonial-card__author">{{ block.settings.author }}</span>
+                {%- if block.settings.location != blank -%}
+                  <span class="khisa-testimonial-card__location">{{ block.settings.location }}</span>
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- else -%}
+          <article class="khisa-testimonial-card" data-carousel-card>
+            <div class="khisa-testimonial-card__top">
+              <span class="khisa-testimonial-card__mark" aria-hidden="true">“</span>
+              <span class="khisa-testimonial-card__garment">The Hazratganj Pleated Shirt</span>
+            </div>
+            <blockquote class="khisa-testimonial-card__quote">
+              The bakhiya shadow work along the collar is so understated that colleagues notice the craft only up close. It has replaced every standard white linen shirt in my weekly rotation.
+            </blockquote>
+            <div class="khisa-testimonial-card__footer">
+              <span class="khisa-testimonial-card__author">Ananya Mehra</span>
+              <span class="khisa-testimonial-card__location">New Delhi</span>
+            </div>
+          </article>
+
+          <article class="khisa-testimonial-card" data-carousel-card>
+            <div class="khisa-testimonial-card__top">
+              <span class="khisa-testimonial-card__mark" aria-hidden="true">“</span>
+              <span class="khisa-testimonial-card__garment">The Gomti Relaxed Trouser</span>
+            </div>
+            <blockquote class="khisa-testimonial-card__quote">
+              Rarely does hand embroidery sit so naturally on tailored trousers. The organic linen breathes effortlessly through humid afternoons while holding a crisp architectural drape.
+            </blockquote>
+            <div class="khisa-testimonial-card__footer">
+              <span class="khisa-testimonial-card__author">Rohan Kulkarni</span>
+              <span class="khisa-testimonial-card__location">Mumbai</span>
+            </div>
+          </article>
+
+          <article class="khisa-testimonial-card" data-carousel-card>
+            <div class="khisa-testimonial-card__top">
+              <span class="khisa-testimonial-card__mark" aria-hidden="true">“</span>
+              <span class="khisa-testimonial-card__garment">The Awadh &amp; Qaisar Heritage Set</span>
+            </div>
+            <blockquote class="khisa-testimonial-card__quote">
+              Every phanda knot feels deliberate and unhurried. Knowing the exact stitch lineage and the Lucknow atelier behind the garment makes wearing it deeply rewarding.
+            </blockquote>
+            <div class="khisa-testimonial-card__footer">
+              <span class="khisa-testimonial-card__author">Meera Krishnan</span>
+              <span class="khisa-testimonial-card__location">Bengaluru</span>
+            </div>
+          </article>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "PATRON CHRONICLES"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Worn in Daily Rotation"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Notes from patrons living in heirloom Lucknow needlework and contemporary tailoring."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial Card",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "The bakhiya shadow work along the collar is so understated that colleagues notice the craft only up close. It has replaced every standard white linen shirt in my weekly rotation."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Patron Name",
+          "default": "Ananya Mehra"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "City / Location",
+          "default": "New Delhi"
+        },
+        {
+          "type": "text",
+          "id": "garment",
+          "label": "Garment Worn",
+          "default": "The Hazratganj Pleated Shirt"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The bakhiya shadow work along the collar is so understated that colleagues notice the craft only up close. It has replaced every standard white linen shirt in my weekly rotation.",
+            "author": "Ananya Mehra",
+            "location": "New Delhi",
+            "garment": "The Hazratganj Pleated Shirt"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Rarely does hand embroidery sit so naturally on tailored trousers. The organic linen breathes effortlessly through humid afternoons while holding a crisp architectural drape.",
+            "author": "Rohan Kulkarni",
+            "location": "Mumbai",
+            "garment": "The Gomti Relaxed Trouser"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Every phanda knot feels deliberate and unhurried. Knowing the exact stitch lineage and the Lucknow atelier behind the garment makes wearing it deeply rewarding.",
+            "author": "Meera Krishnan",
+            "location": "Bengaluru",
+            "garment": "The Awadh & Qaisar Heritage Set"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The mulmul softens with every wash without losing the structure of the placket. Quiet luxury in the truest sense.",
+            "author": "Devika Sen",
+            "location": "Kolkata",
+            "garment": "The Hazratganj & Gomti Linen Ensemble"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,175 @@
+<section class="khisa-faq" id="khisa-faq-{{ section.id }}">
+  <div class="khisa-container">
+    <div class="khisa-faq__layout">
+      <div class="khisa-faq__intro">
+        <span class="khisa-micro-label">{{ section.settings.pretitle | default: "PATRON ASSISTANCE" }}</span>
+        <h2 class="khisa-section-title">{{ section.settings.title | default: "Frequently Asked Questions" }}</h2>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="khisa-section-subtitle khisa-faq__subtitle">
+            {{ section.settings.subtitle }}
+          </p>
+        {%- endif -%}
+      </div>
+
+      <div class="khisa-faq__list">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <details class="khisa-accordion khisa-faq__item" {% if forloop.first and section.settings.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary class="khisa-accordion__summary">
+                <span class="khisa-accordion__title">{{ block.settings.question }}</span>
+                {% render 'icon-chevron' %}
+              </summary>
+              <div class="khisa-accordion__content">
+                {{ block.settings.answer }}
+              </div>
+            </details>
+          {%- endfor -%}
+        {%- else -%}
+          <details class="khisa-accordion khisa-faq__item" open>
+            <summary class="khisa-accordion__summary">
+              <span class="khisa-accordion__title">Is every Khisa motif hand-embroidered?</span>
+              {% render 'icon-chevron' %}
+            </summary>
+            <div class="khisa-accordion__content">
+              <p>Yes. Every garment is hand-tacked by master women artisans in Lucknow using traditional Awadhi stitches such as Bakhiya, Phanda, Murri, and Keel Kangan. No machine embroidery or prints are used.</p>
+            </div>
+          </details>
+
+          <details class="khisa-accordion khisa-faq__item">
+            <summary class="khisa-accordion__summary">
+              <span class="khisa-accordion__title">How should I care for hand-tacked mulmul and organic linen?</span>
+              {% render 'icon-chevron' %}
+            </summary>
+            <div class="khisa-accordion__content">
+              <p>We recommend dry cleaning for the first two cleans to preserve needlework tension. Thereafter, gentle hand wash in cold water with a mild pH-neutral detergent, line dry in shade, and steam or warm iron on the reverse.</p>
+            </div>
+          </details>
+
+          <details class="khisa-accordion khisa-faq__item">
+            <summary class="khisa-accordion__summary">
+              <span class="khisa-accordion__title">Can I purchase garments from a Shop Your Look set individually?</span>
+              {% render 'icon-chevron' %}
+            </summary>
+            <div class="khisa-accordion__content">
+              <p>Yes. Clicking any look card opens the ensemble detail page where you can view each garment's specifications and choose to add individual pieces or the complete set at set pricing.</p>
+            </div>
+          </details>
+
+          <details class="khisa-accordion khisa-faq__item">
+            <summary class="khisa-accordion__summary">
+              <span class="khisa-accordion__title">Do you accept bulk or bespoke atelier orders?</span>
+              {% render 'icon-chevron' %}
+            </summary>
+            <div class="khisa-accordion__content">
+              <p>We accommodate curated bulk orders, wedding trousseaus, and corporate gifting commissions with advance lead times. Reach out through our Contact Us banner below or via WhatsApp to discuss timelines and quantities.</p>
+            </div>
+          </details>
+
+          <details class="khisa-accordion khisa-faq__item">
+            <summary class="khisa-accordion__summary">
+              <span class="khisa-accordion__title">What is your dispatch and delivery timeline?</span>
+              {% render 'icon-chevron' %}
+            </summary>
+            <div class="khisa-accordion__content">
+              <p>Ready-to-ship silhouettes dispatch from our Lucknow atelier within 2–3 business days with complimentary domestic shipping across India. Made-to-order runs require 14–21 days for hand embroidery and finishing.</p>
+            </div>
+          </details>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "PATRON ASSISTANCE"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Guidance on Awadhi needlework provenance, garment care, sizing, and atelier dispatch."
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open first question by default",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "Question & Answer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Is every Khisa motif hand-embroidered?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Yes. Every garment is hand-tacked by master women artisans in Lucknow using traditional Awadhi stitches such as Bakhiya, Phanda, Murri, and Keel Kangan.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQs",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is every Khisa motif hand-embroidered?",
+            "answer": "<p>Yes. Every garment is hand-tacked by master women artisans in Lucknow using traditional Awadhi stitches such as Bakhiya, Phanda, Murri, and Keel Kangan. No machine embroidery or prints are used.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I care for hand-tacked mulmul and organic linen?",
+            "answer": "<p>We recommend dry cleaning for the first two cleans to preserve needlework tension. Thereafter, gentle hand wash in cold water with a mild pH-neutral detergent, line dry in shade, and warm iron on the reverse.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I purchase garments from a Shop Your Look set individually?",
+            "answer": "<p>Yes. Clicking any look card opens the ensemble detail page where you can view each garment's specifications and choose to add individual pieces or the complete set at set pricing.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you accept bulk or bespoke atelier orders?",
+            "answer": "<p>We accommodate curated bulk orders, wedding trousseaus, and studio commissions with advance lead times. Reach out via our Contact Us banner or WhatsApp to discuss timelines and quantities.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your dispatch and delivery timeline?",
+            "answer": "<p>Ready-to-ship silhouettes dispatch from our Lucknow atelier within 2–3 business days with complimentary domestic shipping across India. Made-to-order runs require 14–21 days for hand embroidery and finishing.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

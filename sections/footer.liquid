@@ -47,7 +47,7 @@
           {%- endif -%}
         </div>
         <p class="khisa-footer__manifesto">
-          {{ section.settings.brand_manifesto | default: "Born in Lucknow, the historic heart of chikankari, Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. By placing intricate needlework onto structured shirts, tailored trousers, and daily staples, we bring slow artisanal heritage into your daily rotation." }}
+          {{ section.settings.brand_manifesto | default: "Hand-tacked Awadhi chikankari on contemporary tailored silhouettes, crafted in Lucknow." }}
         </p>
         {%- if section.settings.show_social_icons -%}
           <div class="khisa-footer__social">
@@ -95,35 +95,6 @@
           {%- endif -%}
         </ul>
       </div>
-
-      <!-- Col 4: Atelier Newsletter Dispatch -->
-      {%- if section.settings.show_newsletter -%}
-        <div class="khisa-footer__col khisa-footer__col--newsletter">
-          <h4 class="khisa-footer__heading">{{ section.settings.newsletter_title | default: "The Atelier Dispatch" }}</h4>
-          <p class="khisa-footer__text">
-            {{ section.settings.newsletter_text | default: "Receive private invitations to limited silhouette releases, needlework provenance stories, and studio insights." }}
-          </p>
-          {% form 'customer', class: 'khisa-footer__form' %}
-            <input type="hidden" name="contact[tags]" value="newsletter,atelier">
-            <div class="khisa-footer__input-wrap">
-              <input 
-                type="email" 
-                name="contact[email]" 
-                placeholder="Your email address" 
-                class="khisa-input khisa-input--inverse"
-                required
-                aria-label="Email Address for Atelier Dispatch"
-              >
-              <button type="submit" class="khisa-btn khisa-btn--terracotta khisa-footer__submit-btn">
-                {{ section.settings.newsletter_btn_label | default: "Join" }}
-              </button>
-            </div>
-            {%- if form.posted_successfully? -%}
-              <p class="khisa-footer__form-success">You have been added to our private atelier ledger.</p>
-            {%- endif -%}
-          {% endform %}
-        </div>
-      {%- endif -%}
     </div>
 
     <!-- Architectural Hairline Divider -->
@@ -230,7 +201,7 @@
       "type": "textarea",
       "id": "brand_manifesto",
       "label": "Brand Manifesto",
-      "default": "Born in Lucknow, the historic heart of chikankari, Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. By placing intricate needlework onto structured shirts, tailored trousers, and daily staples, we bring slow artisanal heritage into your daily rotation."
+      "default": "Hand-tacked Awadhi chikankari on contemporary tailored silhouettes, crafted in Lucknow."
     },
     {
       "type": "checkbox",

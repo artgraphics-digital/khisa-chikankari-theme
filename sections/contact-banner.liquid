@@ -1,0 +1,68 @@
+<section class="khisa-contact-banner" id="khisa-contact-banner-{{ section.id }}">
+  <div class="khisa-container">
+    <div class="khisa-contact-banner__box">
+      <div class="khisa-contact-banner__copy">
+        {%- if section.settings.pretitle != blank -%}
+          <span class="khisa-micro-label">{{ section.settings.pretitle }}</span>
+        {%- endif -%}
+        <h3 class="khisa-contact-banner__heading">
+          {{ section.settings.heading | default: "Have a query or planning a bulk order?" }}
+        </h3>
+        {%- if section.settings.subtext != blank -%}
+          <p class="khisa-contact-banner__subtext">{{ section.settings.subtext }}</p>
+        {%- endif -%}
+      </div>
+      <div class="khisa-contact-banner__action">
+        <a
+          href="{{ section.settings.button_link | default: '/pages/contact' }}"
+          class="khisa-btn khisa-btn--primary"
+        >
+          {{ section.settings.button_label | default: "Contact Us" }}
+          {% render 'icon-arrow' %}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact & Bulk Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "ATELIER INQUIRIES & BULK ORDERS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Have a query or planning a bulk order?"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Supporting text",
+      "default": "Reach out to our Lucknow studio for sizing guidance, custom commissions, or curated bulk inquiries."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact & Bulk Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1029,8 +1029,28 @@ h4,
 }
 
 .khisa-ethos__header {
-  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
   margin-bottom: var(--space-7);
+}
+
+@media (min-width: 768px) {
+  .khisa-ethos__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+}
+
+.khisa-ethos__header-text {
+  max-width: 720px;
+}
+
+.khisa-ethos__cta {
+  flex-shrink: 0;
 }
 
 .khisa-ethos__title {
@@ -1042,28 +1062,63 @@ h4,
 .khisa-ethos__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-6);
+  gap: var(--space-5);
   margin-bottom: var(--space-7);
 }
 
 @media (min-width: 768px) {
   .khisa-ethos__grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 2.5vw, 32px);
   }
 }
 
 .khisa-ethos__card {
-  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px;
   background-color: var(--khisa-soft-tint);
   border: 1px solid var(--khisa-border);
   border-radius: var(--radius-xs);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (min-width: 992px) {
+  .khisa-ethos__card {
+    padding: 36px 28px;
+  }
+}
+
+.khisa-ethos__card:hover {
+  transform: translateY(-2px);
+  border-color: var(--khisa-terracotta);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.khisa-ethos__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
 }
 
 .khisa-ethos__card-num {
   font-family: var(--font-display);
   font-size: 1.5rem;
   color: var(--khisa-terracotta);
-  margin-bottom: var(--space-3);
+  line-height: 1;
+}
+
+.khisa-ethos__card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  color: var(--khisa-terracotta);
 }
 
 .khisa-ethos__card-title {
@@ -1079,14 +1134,40 @@ h4,
 }
 
 .khisa-ethos__quote-box {
+  position: relative;
+  overflow: hidden;
   background-color: var(--khisa-ivory);
   border: 1px solid var(--khisa-border);
   border-radius: var(--radius-xs);
-  padding: 40px 32px;
+  padding: 40px 24px;
   text-align: center;
 }
 
+@media (min-width: 768px) {
+  .khisa-ethos__quote-box {
+    padding: 56px 40px;
+  }
+}
+
+.khisa-ethos__quote-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.khisa-ethos__quote-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 20, 18, 0.58);
+  z-index: 1;
+}
+
 .khisa-ethos__quote-inner {
+  position: relative;
+  z-index: 2;
   max-width: 820px;
   margin: 0 auto;
 }
@@ -1102,9 +1183,16 @@ h4,
 
 .khisa-ethos__author {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+}
+
+.khisa-ethos__quote-box--has-bg .khisa-ethos__quote,
+.khisa-ethos__quote-box--has-bg .khisa-ethos__author,
+.khisa-ethos__quote-box--has-bg .khisa-caption {
+  color: var(--khisa-white);
 }
 
 /* --------------------------------------------------------------------------

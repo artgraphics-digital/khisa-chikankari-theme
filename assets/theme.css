@@ -1429,6 +1429,7 @@ h4,
   padding-top: var(--section-py-mobile);
   padding-bottom: var(--section-py-mobile);
   border-bottom: 1px solid var(--khisa-border);
+  background-color: var(--khisa-white);
 }
 
 @media (min-width: 992px) {
@@ -1478,7 +1479,7 @@ h4,
   position: relative;
   flex: 0 0 82%;
   scroll-snap-align: start;
-  background-color: var(--khisa-white);
+  background-color: var(--khisa-soft-tint);
   border: 1px solid var(--khisa-border);
   border-radius: var(--radius-xs);
   overflow: hidden;
@@ -1844,6 +1845,7 @@ h4,
   padding-top: var(--section-py-mobile);
   padding-bottom: var(--section-py-mobile);
   border-bottom: 1px solid var(--khisa-border);
+  background-color: var(--khisa-ivory);
 }
 
 @media (min-width: 992px) {
@@ -3054,6 +3056,7 @@ body.khisa-body {
   padding-top: var(--section-py-mobile);
   padding-bottom: var(--section-py-mobile);
   border-bottom: 1px solid var(--khisa-border);
+  background-color: var(--khisa-ivory);
 }
 
 @media (min-width: 992px) {
@@ -3567,6 +3570,7 @@ body.khisa-body {
   padding-top: var(--section-py-mobile);
   padding-bottom: var(--section-py-mobile);
   border-bottom: 1px solid var(--khisa-border);
+  background-color: var(--khisa-white);
 }
 
 @media (min-width: 992px) {
@@ -3669,65 +3673,70 @@ body.khisa-body {
 }
 
 /* --------------------------------------------------------------------------
-   Floating WhatsApp Concierge Button
+   Floating Call & WhatsApp Concierge Buttons
    -------------------------------------------------------------------------- */
-.khisa-whatsapp-float {
+.khisa-floating-actions {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: 24px;
+  bottom: 24px;
   z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.khisa-float-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background-color: var(--khisa-ink);
-  color: var(--khisa-ivory);
-  border: 1px solid rgba(241, 238, 230, 0.22);
-  border-radius: var(--radius-xs);
-  padding: 11px 16px;
-  font-size: 12px;
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  box-shadow: 0 8px 24px rgba(33, 29, 25, 0.18);
-  transition: background-color var(--duration-fast) var(--ease-enter),
-              border-color var(--duration-fast) var(--ease-enter),
-              transform var(--duration-fast) var(--ease-enter);
-}
-
-.khisa-whatsapp-float:hover {
-  background-color: var(--khisa-terracotta);
-  border-color: var(--khisa-terracotta);
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
   color: #FFFFFF;
-  transform: translateY(-2px);
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease-enter),
+              box-shadow var(--duration-fast) var(--ease-enter),
+              filter var(--duration-fast) var(--ease-enter);
 }
 
-.khisa-whatsapp-float:focus-visible {
+.khisa-float-btn--call {
+  background-color: #00A87E;
+  box-shadow: 0 4px 22px rgba(0, 168, 126, 0.42);
+}
+
+.khisa-float-btn--call:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 28px rgba(0, 168, 126, 0.55);
+  filter: brightness(1.05);
+}
+
+.khisa-float-btn--whatsapp {
+  background-color: #25D366;
+  box-shadow: 0 4px 22px rgba(37, 211, 102, 0.42);
+}
+
+.khisa-float-btn--whatsapp:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);
+  filter: brightness(1.05);
+}
+
+.khisa-float-btn:focus-visible {
   outline: none;
   box-shadow: var(--shadow-focus);
 }
 
-.khisa-whatsapp-float__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #25D366;
-  transition: color var(--duration-fast) var(--ease-enter);
-}
-
-.khisa-whatsapp-float:hover .khisa-whatsapp-float__icon {
-  color: #FFFFFF;
-}
-
 @media (max-width: 599px) {
-  .khisa-whatsapp-float {
+  .khisa-floating-actions {
     right: 16px;
-    bottom: 16px;
-    padding: 12px;
+    bottom: 18px;
+    gap: 12px;
   }
 
-  .khisa-whatsapp-float__label {
-    display: none;
+  .khisa-float-btn {
+    width: 48px;
+    height: 48px;
   }
 }
 

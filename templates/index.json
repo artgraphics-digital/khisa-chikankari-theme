@@ -297,58 +297,6 @@
         "point_2_desc": "Reviving complex heirloom stitches like Murri and Keel Kangan that mass manufacturing discarded."
       }
     },
-    "testimonials": {
-      "type": "testimonials",
-      "blocks": {
-        "testimonial_1": {
-          "type": "testimonial",
-          "settings": {
-            "quote": "The bakhiya shadow work along the collar is so understated that colleagues notice the craft only up close. It has replaced every standard white linen shirt in my weekly rotation.",
-            "author": "Ananya Mehra",
-            "location": "New Delhi",
-            "garment": "The Hazratganj Pleated Shirt"
-          }
-        },
-        "testimonial_2": {
-          "type": "testimonial",
-          "settings": {
-            "quote": "Rarely does hand embroidery sit so naturally on tailored trousers. The organic linen breathes effortlessly through humid afternoons while holding a crisp architectural drape.",
-            "author": "Rohan Kulkarni",
-            "location": "Mumbai",
-            "garment": "The Gomti Relaxed Trouser"
-          }
-        },
-        "testimonial_3": {
-          "type": "testimonial",
-          "settings": {
-            "quote": "Every phanda knot feels deliberate and unhurried. Knowing the exact stitch lineage and the Lucknow atelier behind the garment makes wearing it deeply rewarding.",
-            "author": "Meera Krishnan",
-            "location": "Bengaluru",
-            "garment": "The Awadh & Qaisar Heritage Set"
-          }
-        },
-        "testimonial_4": {
-          "type": "testimonial",
-          "settings": {
-            "quote": "The mulmul softens with every wash without losing the structure of the placket. Quiet luxury in the truest sense.",
-            "author": "Devika Sen",
-            "location": "Kolkata",
-            "garment": "The Hazratganj & Gomti Linen Ensemble"
-          }
-        }
-      },
-      "block_order": [
-        "testimonial_1",
-        "testimonial_2",
-        "testimonial_3",
-        "testimonial_4"
-      ],
-      "settings": {
-        "pretitle": "PATRON CHRONICLES",
-        "title": "Worn in Daily Rotation",
-        "subtitle": "Notes from patrons living in heirloom Lucknow needlework and contemporary tailoring."
-      }
-    },
     "faq": {
       "type": "faq",
       "blocks": {
@@ -421,7 +369,6 @@
     "shop_your_look",
     "craft_lexicon",
     "artisan_spotlight",
-    "testimonials",
     "faq",
     "contact_banner"
   ]

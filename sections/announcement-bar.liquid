@@ -1,22 +1,61 @@
 {%- assign show_announcement = section.settings.show_announcement -%}
-{%- assign show_dot = section.settings.show_dot -%}
-{%- assign text = section.settings.text -%}
-{%- assign link = section.settings.link -%}
-{%- assign link_text = section.settings.link_text -%}
 {%- assign bg_color = section.settings.bg_color -%}
 {%- assign text_color = section.settings.text_color -%}
+{%- assign scroll_speed = section.settings.scroll_speed | default: 34 -%}
 
 {%- if show_announcement -%}
-  <div class="khisa-announcement" role="region" aria-label="Announcement" id="{{ section.id }}" data-section-id="{{ section.id }}" data-section-type="announcement-bar" style="{% if bg_color != blank %}background-color: {{ bg_color }};{% endif %}{% if text_color != blank %}color: {{ text_color }};{% endif %}">
-    <div class="khisa-container khisa-announcement__inner">
-      <div class="khisa-announcement__content">
-        {%- if show_dot -%}
-          <span class="khisa-announcement__dot"></span>
+  {%- capture marquee_items -%}
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        <span class="khisa-announcement__item" {{ block.shopify_attributes }}>
+          <span class="khisa-announcement__sep" aria-hidden="true">✦</span>
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" class="khisa-announcement__item-link">{{ block.settings.text }}</a>
+          {%- else -%}
+            <span>{{ block.settings.text }}</span>
+          {%- endif -%}
+        </span>
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign line_1 = section.settings.text | default: "HEIRLOOM AWADHI NEEDLEWORK • CONTEMPORARY TAILORED SILHOUETTES • COMPLIMENTARY DOMESTIC DISPATCH" -%}
+      {%- assign line_2 = section.settings.text_line_2 | default: "PURE MULMUL, LINEN & COTTON • HANDCRAFTED IN LUCKNOW • SLOW ARCHITECTURAL LUXURY" -%}
+      {%- assign combined = line_1 | append: " • " | append: line_2 -%}
+      {%- assign points = combined | split: "•" -%}
+      {%- for point in points -%}
+        {%- assign clean_point = point | strip -%}
+        {%- if clean_point != blank -%}
+          <span class="khisa-announcement__item">
+            <span class="khisa-announcement__sep" aria-hidden="true">✦</span>
+            <span>{{ clean_point }}</span>
+          </span>
         {%- endif -%}
-        <span class="khisa-announcement__text">{{ text }}</span>
-        {%- if link != blank and link_text != blank -%}
-          <a href="{{ link }}" class="khisa-announcement__link">{{ link_text }}</a>
-        {%- endif -%}
+      {%- endfor -%}
+      {%- if section.settings.link != blank and section.settings.link_text != blank -%}
+        <span class="khisa-announcement__item">
+          <span class="khisa-announcement__sep" aria-hidden="true">✦</span>
+          <a href="{{ section.settings.link }}" class="khisa-announcement__link">{{ section.settings.link_text }}</a>
+        </span>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  <div
+    class="khisa-announcement khisa-announcement--marquee"
+    role="region"
+    aria-label="Atelier Highlights"
+    id="{{ section.id }}"
+    data-section-id="{{ section.id }}"
+    data-section-type="announcement-bar"
+    style="--marquee-duration: {{ scroll_speed }}s; {% if bg_color != blank %}background-color: {{ bg_color }};{% endif %}{% if text_color != blank %}color: {{ text_color }};{% endif %}"
+  >
+    <div class="khisa-announcement__viewport">
+      <div class="khisa-announcement__track">
+        <div class="khisa-announcement__group">
+          {{ marquee_items }}
+        </div>
+        <div class="khisa-announcement__group" aria-hidden="true">
+          {{ marquee_items }}
+        </div>
       </div>
     </div>
   </div>
@@ -24,36 +63,46 @@
 
 {% schema %}
 {
-  "name": "Announcement Bar",
+  "name": "Horizontal Marquee Strip",
   "settings": [
     {
       "type": "checkbox",
       "id": "show_announcement",
-      "label": "Show announcement bar",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_dot",
-      "label": "Show terracotta accent dot",
+      "label": "Show marquee strip",
       "default": true
     },
     {
       "type": "text",
       "id": "text",
-      "label": "Announcement text",
+      "label": "Line 1 points (separated by •)",
       "default": "HEIRLOOM AWADHI NEEDLEWORK • CONTEMPORARY TAILORED SILHOUETTES • COMPLIMENTARY DOMESTIC DISPATCH"
+    },
+    {
+      "type": "text",
+      "id": "text_line_2",
+      "label": "Line 2 points (separated by •)",
+      "default": "PURE MULMUL, LINEN & COTTON • HANDCRAFTED IN LUCKNOW • SLOW ARCHITECTURAL LUXURY"
     },
     {
       "type": "url",
       "id": "link",
-      "label": "Link URL"
+      "label": "Optional Link URL"
     },
     {
       "type": "text",
       "id": "link_text",
-      "label": "Link label",
+      "label": "Optional Link label",
       "default": "Explore The Collection"
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "min": 15,
+      "max": 60,
+      "step": 1,
+      "unit": "s",
+      "label": "Scroll duration (lower is faster)",
+      "default": 34
     },
     {
       "type": "color",
@@ -66,9 +115,28 @@
       "label": "Custom text color"
     }
   ],
+  "blocks": [
+    {
+      "type": "marquee_item",
+      "name": "Marquee Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Point text",
+          "default": "HEIRLOOM AWADHI NEEDLEWORK"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Optional link"
+        }
+      ]
+    }
+  ],
   "presets": [
     {
-      "name": "Announcement Bar"
+      "name": "Horizontal Marquee Strip"
     }
   ]
 }

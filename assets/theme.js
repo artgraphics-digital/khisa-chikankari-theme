@@ -16,9 +16,33 @@
   const khisaTheme = {
     init: function () {
       this.bindEvents();
+      this.initHeaderScroll();
+    },
+
+    initHeaderScroll: function () {
+      const header = document.querySelector('.khisa-header');
+      if (!header) return;
+
+      const updateHeaderState = () => {
+        const currentHeader = document.querySelector('.khisa-header');
+        if (!currentHeader) return;
+        if (window.scrollY > 40) {
+          currentHeader.classList.add('is-scrolled');
+        } else {
+          currentHeader.classList.remove('is-scrolled');
+        }
+      };
+
+      updateHeaderState();
+      if (!this._scrollBound) {
+        this._scrollBound = true;
+        window.addEventListener('scroll', updateHeaderState, { passive: true });
+      }
     },
 
     bindEvents: function () {
+      if (this._eventsBound) return;
+      this._eventsBound = true;
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           this.closeMobileNav();

@@ -1,0 +1,95 @@
+<section class="khisa-craft-metrics" id="khisa-craft-metrics-{{ section.id }}" data-section-id="{{ section.id }}" data-section-type="craft-metrics">
+  <div class="khisa-container">
+    {%- if section.settings.pretitle != blank -%}
+      <div class="khisa-craft-metrics__header">
+        <span class="khisa-micro-label">{{ section.settings.pretitle }}</span>
+      </div>
+    {%- endif -%}
+
+    <div class="khisa-craft-metrics__grid">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="khisa-craft-metrics__item" {{ block.shopify_attributes }}>
+            <span class="khisa-craft-metrics__value">{{ block.settings.value }}</span>
+            <span class="khisa-craft-metrics__label">{{ block.settings.label }}</span>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="khisa-craft-metrics__item">
+          <span class="khisa-craft-metrics__value">64 hrs</span>
+          <span class="khisa-craft-metrics__label">Average hand embroidery per piece</span>
+        </div>
+        <div class="khisa-craft-metrics__item">
+          <span class="khisa-craft-metrics__value">32+</span>
+          <span class="khisa-craft-metrics__label">Traditional Awadhi stitches mastered</span>
+        </div>
+        <div class="khisa-craft-metrics__item">
+          <span class="khisa-craft-metrics__value">100%</span>
+          <span class="khisa-craft-metrics__label">Natural mulmul, linen &amp; cotton</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Craft Metrics Strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Optional Section Pre-title",
+      "default": "ATELIER BENCHMARKS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "metric",
+      "name": "Craft Metric",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Metric Value",
+          "default": "64 hrs"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Metric Description",
+          "default": "Average hand embroidery per piece"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craft Metrics Strip",
+      "blocks": [
+        {
+          "type": "metric",
+          "settings": {
+            "value": "64 hrs",
+            "label": "Average hand embroidery per piece"
+          }
+        },
+        {
+          "type": "metric",
+          "settings": {
+            "value": "32+",
+            "label": "Traditional Awadhi stitches mastered"
+          }
+        },
+        {
+          "type": "metric",
+          "settings": {
+            "value": "100%",
+            "label": "Natural mulmul, linen & cotton"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

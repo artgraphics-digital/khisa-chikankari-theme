@@ -2,15 +2,44 @@
   "sections": {
     "hero": {
       "type": "hero-banner",
+      "blocks": {
+        "slide_1": {
+          "type": "hero_slide",
+          "settings": {}
+        },
+        "slide_2": {
+          "type": "hero_slide",
+          "settings": {}
+        },
+        "slide_3": {
+          "type": "hero_slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
       "settings": {
-        "pretitle": "LUCKNOW PROVENANCE • SLOW LUXURY",
-        "stitch_note": "AWADHI NEEDLEWORK",
         "heading": "Slow Artisanal Heritage In Your Daily Rotation.",
         "subtext": "Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. By placing intricate, hand-embroidered motifs onto structured shirts, tailored trousers, and everyday staples, we bring slow, artisanal heritage into your daily rotation.",
         "primary_cta_text": "Explore Current Silhouettes",
         "primary_cta_link": "/collections/all",
         "secondary_cta_text": "The Atelier Story",
-        "secondary_cta_link": "/pages/about"
+        "secondary_cta_link": "/pages/about",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "overlay_opacity": 48
+      }
+    },
+    "announcement_strip": {
+      "type": "announcement-bar",
+      "settings": {
+        "show_announcement": true,
+        "text": "HEIRLOOM AWADHI NEEDLEWORK • CONTEMPORARY TAILORED SILHOUETTES • COMPLIMENTARY DOMESTIC DISPATCH",
+        "text_line_2": "PURE MULMUL, LINEN & COTTON • HANDCRAFTED IN LUCKNOW • SLOW ARCHITECTURAL LUXURY",
+        "scroll_speed": 34
       }
     },
     "ethos": {
@@ -176,6 +205,40 @@
         "subtitle": "Chikankari is not a print. It is a family of more than thirty intricate, hand-tacked needlework techniques passed down through generations in Lucknow. Here are the signature stitches defining Khisa silhouettes."
       }
     },
+    "craft_metrics": {
+      "type": "craft-metrics",
+      "blocks": {
+        "metric_1": {
+          "type": "metric",
+          "settings": {
+            "value": "64 hrs",
+            "label": "Average hand embroidery per piece"
+          }
+        },
+        "metric_2": {
+          "type": "metric",
+          "settings": {
+            "value": "32+",
+            "label": "Traditional Awadhi stitches mastered"
+          }
+        },
+        "metric_3": {
+          "type": "metric",
+          "settings": {
+            "value": "100%",
+            "label": "Natural mulmul, linen & cotton"
+          }
+        }
+      },
+      "block_order": [
+        "metric_1",
+        "metric_2",
+        "metric_3"
+      ],
+      "settings": {
+        "pretitle": "ATELIER BENCHMARKS"
+      }
+    },
     "artisan_spotlight": {
       "type": "artisan-spotlight",
       "settings": {
@@ -199,10 +262,12 @@
   },
   "order": [
     "hero",
+    "announcement_strip",
     "ethos",
     "categories",
     "featured_collection",
     "craft_lexicon",
+    "craft_metrics",
     "artisan_spotlight",
     "newsletter"
   ]

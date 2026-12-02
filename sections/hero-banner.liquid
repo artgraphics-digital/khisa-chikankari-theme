@@ -1,93 +1,140 @@
-<section class="khisa-hero {% if section.settings.layout_reverse %}khisa-hero--reverse{% endif %}" id="khisa-hero-{{ section.id }}">
-  <div class="khisa-container khisa-hero__container">
-    <div class="khisa-hero__grid">
-      <!-- Left Editorial Column -->
-      <div class="khisa-hero__editorial">
-        <div class="khisa-hero__pretitle">
-          <span class="khisa-micro-label">{{ section.settings.pretitle | default: "LUCKNOW PROVENANCE • SLOW LUXURY" }}</span>
-          <span class="khisa-hero__craft-bullet"></span>
-          <span class="khisa-micro-label">{{ section.settings.stitch_note | default: "AWADHI NEEDLEWORK" }}</span>
-        </div>
+{%- liquid
+  assign autoplay = section.settings.autoplay
+  assign autoplay_speed = section.settings.autoplay_speed | default: 5
+  assign overlay_opacity = section.settings.overlay_opacity | default: 48 | times: 0.01
+-%}
 
-        <h1 class="khisa-hero__heading" style="margin-bottom: 32px;">
-          {{ section.settings.heading | default: "Slow Artisanal Heritage In Your Daily Rotation." }}
-        </h1>
-
-        <p class="khisa-hero__description">
-          {{ section.settings.subtext | default: "Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. For generations, Awadhi needlework was reserved for traditional silhouettes. We break that boundary—placing intricate, hand-tacked motifs onto structured shirts, tailored trousers, and everyday staples." }}
-        </p>
-
-        <div class="khisa-hero__actions">
-          <a href="{{ section.settings.primary_cta_link | default: '/collections/all' }}" class="khisa-btn khisa-btn--primary">
-            {{ section.settings.primary_cta_text | default: "Explore Current Silhouettes" }}
-          </a>
-          <a href="{{ section.settings.secondary_cta_link | default: '/pages/about' }}" class="khisa-btn khisa-btn--secondary">
-            {{ section.settings.secondary_cta_text | default: "The Atelier Story" }}
-          </a>
-        </div>
-
-        <!-- Craft Metric Hallmarks -->
-        {%- if section.settings.show_metrics -%}
-          <div class="khisa-hero__metrics">
-            <div class="khisa-metric">
-              <span class="khisa-metric__value">{{ section.settings.metric_1_value | default: "64 hrs" }}</span>
-              <span class="khisa-metric__label">{{ section.settings.metric_1_label | default: "Average hand embroidery per piece" }}</span>
-            </div>
-            <div class="khisa-metric__divider"></div>
-            <div class="khisa-metric">
-              <span class="khisa-metric__value">{{ section.settings.metric_2_value | default: "32+" }}</span>
-              <span class="khisa-metric__label">{{ section.settings.metric_2_label | default: "Traditional Awadhi stitches mastered" }}</span>
-            </div>
-            <div class="khisa-metric__divider"></div>
-            <div class="khisa-metric">
-              <span class="khisa-metric__value">{{ section.settings.metric_3_value | default: "100%" }}</span>
-              <span class="khisa-metric__label">{{ section.settings.metric_3_label | default: "Natural mulmul, linen & cotton" }}</span>
-            </div>
-          </div>
-        {%- endif -%}
-      </div>
-
-      <!-- Right Editorial Visual Showcase -->
-      <div class="khisa-hero__visual">
-        <div class="khisa-hero__image-frame">
-          {%- if section.settings.hero_image != blank -%}
-            <img 
-              src="{{ section.settings.hero_image | image_url: width: 1200 }}" 
-              alt="{{ section.settings.hero_image.alt | default: 'Khisa Chikankari Tailored Collection' }}"
-              class="khisa-hero__image"
-              loading="eager"
-              width="{{ section.settings.hero_image.width }}"
-              height="{{ section.settings.hero_image.height }}"
-            >
+<section
+  class="khisa-hero khisa-hero--banner"
+  id="khisa-hero-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="hero-banner"
+  data-autoplay="{{ autoplay }}"
+  data-autoplay-speed="{{ autoplay_speed | times: 1000 }}"
+>
+  <!-- Auto-Scrolling Background Banner Slides -->
+  <div class="khisa-hero__slides" aria-hidden="true">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        <div
+          class="khisa-hero__slide {% if forloop.first %}is-active{% endif %} khisa-hero__slide--art-{{ forloop.index | modulo: 3 | plus: 1 }}"
+          data-slide-index="{{ forloop.index0 }}"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.image != blank -%}
+            <picture>
+              {%- if block.settings.mobile_image != blank -%}
+                <source media="(max-width: 767px)" srcset="{{ block.settings.mobile_image | image_url: width: 1000 }}">
+              {%- endif -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 2000 }}"
+                alt="{{ block.settings.image.alt | default: section.settings.heading | escape }}"
+                class="khisa-hero__slide-img"
+                {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+              >
+            </picture>
           {%- else -%}
-            <!-- Editorial Art Direction Mock Canvas -->
-            <div class="khisa-hero__art-canvas">
-              <div class="khisa-hero__art-emblem">
-                {% render 'khisa-logo-full' %}
-              </div>
-              <div class="khisa-hero__art-caption">
-                <span class="khisa-caption khisa-caption--italic">Plate 01: The Structured Hazratganj Shirt</span>
-                <span class="khisa-caption">Hand-embroidered Bakhiya & Phanda motifs on breathable linen canvas</span>
-              </div>
-              <div class="khisa-hero__art-stitch-callout">
-                <span class="khisa-dot khisa-dot--terracotta"></span>
-                <span class="khisa-micro-label">HERITAGE NEEDLEWORK IN DAILY SILHOUETTES</span>
-              </div>
-            </div>
-          {%- endif -%}
-
-          <!-- Floating Architectural Tag -->
-          {%- if section.settings.show_floating_seal -%}
-            <div class="khisa-hero__floating-seal">
-              <div class="khisa-floating-seal__inner">
-                <span class="khisa-micro-label">{{ section.settings.seal_label | default: "CRAFT RECORD" }}</span>
-                <p class="khisa-floating-seal__text">{{ section.settings.seal_text | default: "Awadh Atelier, No. 04" }}</p>
-              </div>
+            <!-- Designed Editorial Background Banner (used when no photo is uploaded) -->
+            <div class="khisa-hero__designed-bg">
+              <div class="khisa-hero__woven-grid"></div>
+              <svg class="khisa-hero__motif-svg" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="340" cy="300" r="220" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 6" opacity="0.28"/>
+                <circle cx="340" cy="300" r="168" stroke="currentColor" stroke-width="0.75" opacity="0.22"/>
+                <circle cx="340" cy="300" r="112" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 5" opacity="0.32"/>
+                <path d="M340 80 C375 160, 460 220, 560 300 C460 380, 375 440, 340 520 C305 440, 220 380, 120 300 C220 220, 305 160, 340 80 Z" stroke="currentColor" stroke-width="0.85" opacity="0.24"/>
+                <path d="M340 132 C368 195, 425 245, 508 300 C425 355, 368 405, 340 468 C312 405, 255 355, 172 300 C255 245, 312 195, 340 132 Z" stroke="#DC5F2D" stroke-width="0.9" opacity="0.45"/>
+                <circle cx="340" cy="300" r="6" fill="#DC5F2D" opacity="0.75"/>
+                <circle cx="340" cy="190" r="3" fill="currentColor" opacity="0.5"/>
+                <circle cx="340" cy="410" r="3" fill="currentColor" opacity="0.5"/>
+                <circle cx="230" cy="300" r="3" fill="currentColor" opacity="0.5"/>
+                <circle cx="450" cy="300" r="3" fill="currentColor" opacity="0.5"/>
+              </svg>
             </div>
           {%- endif -%}
         </div>
+      {%- endfor -%}
+    {%- else -%}
+      <!-- Default 3-Slide Auto-Scroll Editorial Backdrop -->
+      <div class="khisa-hero__slide is-active khisa-hero__slide--art-1" data-slide-index="0">
+        <div class="khisa-hero__designed-bg">
+          <div class="khisa-hero__woven-grid"></div>
+          <svg class="khisa-hero__motif-svg" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="340" cy="300" r="220" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 6" opacity="0.28"/>
+            <circle cx="340" cy="300" r="168" stroke="currentColor" stroke-width="0.75" opacity="0.22"/>
+            <path d="M340 80 C375 160, 460 220, 560 300 C460 380, 375 440, 340 520 C305 440, 220 380, 120 300 C220 220, 305 160, 340 80 Z" stroke="currentColor" stroke-width="0.85" opacity="0.24"/>
+            <path d="M340 132 C368 195, 425 245, 508 300 C425 355, 368 405, 340 468 C312 405, 255 355, 172 300 C255 245, 312 195, 340 132 Z" stroke="#DC5F2D" stroke-width="0.9" opacity="0.45"/>
+            <circle cx="340" cy="300" r="6" fill="#DC5F2D" opacity="0.75"/>
+          </svg>
+        </div>
+      </div>
+      <div class="khisa-hero__slide khisa-hero__slide--art-2" data-slide-index="1">
+        <div class="khisa-hero__designed-bg">
+          <div class="khisa-hero__woven-grid"></div>
+          <svg class="khisa-hero__motif-svg" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="160" y="120" width="360" height="360" stroke="currentColor" stroke-width="0.75" opacity="0.2" transform="rotate(45 340 300)"/>
+            <circle cx="340" cy="300" r="185" stroke="#DC5F2D" stroke-width="0.85" stroke-dasharray="3 6" opacity="0.4"/>
+            <circle cx="340" cy="300" r="95" stroke="currentColor" stroke-width="0.75" opacity="0.28"/>
+            <circle cx="340" cy="300" r="5" fill="#DC5F2D" opacity="0.8"/>
+          </svg>
+        </div>
+      </div>
+      <div class="khisa-hero__slide khisa-hero__slide--art-3" data-slide-index="2">
+        <div class="khisa-hero__designed-bg">
+          <div class="khisa-hero__woven-grid"></div>
+          <svg class="khisa-hero__motif-svg" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="340" cy="300" r="230" stroke="currentColor" stroke-width="0.75" opacity="0.22"/>
+            <circle cx="340" cy="300" r="150" stroke="currentColor" stroke-width="0.75" stroke-dasharray="6 4" opacity="0.3"/>
+            <path d="M180 300 Q340 160 500 300 Q340 440 180 300 Z" stroke="#DC5F2D" stroke-width="0.9" opacity="0.45"/>
+            <circle cx="340" cy="300" r="6" fill="#DC5F2D" opacity="0.75"/>
+          </svg>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="khisa-hero__scrim" style="--hero-scrim-opacity: {{ overlay_opacity }};"></div>
+  </div>
+
+  <!-- Foreground Editorial Content -->
+  <div class="khisa-container khisa-hero__container">
+    <div class="khisa-hero__content">
+      <h1 class="khisa-hero__heading">
+        {{ section.settings.heading | default: "Slow Artisanal Heritage In Your Daily Rotation." }}
+      </h1>
+
+      <p class="khisa-hero__description">
+        {{ section.settings.subtext | default: "Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. By placing intricate, hand-embroidered motifs onto structured shirts, tailored trousers, and everyday staples, we bring slow, artisanal heritage into your daily rotation." }}
+      </p>
+
+      <div class="khisa-hero__actions">
+        <a href="{{ section.settings.primary_cta_link | default: '/collections/all' }}" class="khisa-btn khisa-btn--hero-primary">
+          {{ section.settings.primary_cta_text | default: "Explore Current Silhouettes" }}
+        </a>
+        <a href="{{ section.settings.secondary_cta_link | default: '/pages/about' }}" class="khisa-btn khisa-btn--hero-secondary">
+          {{ section.settings.secondary_cta_text | default: "The Atelier Story" }}
+        </a>
       </div>
     </div>
+
+    <!-- Subtle Slide Indicators -->
+    {%- assign slide_count = section.blocks.size -%}
+    {%- if slide_count == 0 -%}
+      {%- assign slide_count = 3 -%}
+    {%- endif -%}
+    {%- if slide_count > 1 -%}
+      <div class="khisa-hero__indicators" role="tablist" aria-label="Hero banner slides">
+        {%- for i in (1..slide_count) -%}
+          <button
+            type="button"
+            class="khisa-hero__indicator {% if forloop.first %}is-active{% endif %}"
+            data-slide-to="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ forloop.index }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          ></button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -95,34 +142,57 @@
   (function () {
     var root = document.getElementById('khisa-hero-{{ section.id }}');
     if (!root) return;
-    var heading = root.querySelector('.khisa-hero__heading');
-    var description = root.querySelector('.khisa-hero__description');
-    if (!heading || !description) return;
 
-    function syncDescriptionWidth() {
-      var range = document.createRange();
-      range.selectNodeContents(heading);
-      var rects = range.getClientRects();
-      var maxWidth = 0;
-      for (var i = 0; i < rects.length; i++) {
-        if (rects[i].width > maxWidth) {
-          maxWidth = rects[i].width;
-        }
+    var slides = root.querySelectorAll('.khisa-hero__slide');
+    var indicators = root.querySelectorAll('.khisa-hero__indicator');
+    if (slides.length <= 1) return;
+
+    var current = 0;
+    var autoplay = root.getAttribute('data-autoplay') !== 'false';
+    var speed = parseInt(root.getAttribute('data-autoplay-speed'), 10) || 5000;
+    var timer = null;
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function goToSlide(index) {
+      slides[current].classList.remove('is-active');
+      if (indicators[current]) {
+        indicators[current].classList.remove('is-active');
+        indicators[current].setAttribute('aria-selected', 'false');
       }
-      if (maxWidth > 0) {
-        description.style.maxWidth = Math.ceil(maxWidth) + 'px';
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('is-active');
+      if (indicators[current]) {
+        indicators[current].classList.add('is-active');
+        indicators[current].setAttribute('aria-selected', 'true');
       }
     }
 
-    syncDescriptionWidth();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncDescriptionWidth);
+    function startAutoplay() {
+      if (!autoplay || reducedMotion) return;
+      stopAutoplay();
+      timer = setInterval(function () {
+        goToSlide(current + 1);
+      }, speed);
     }
-    if (typeof ResizeObserver !== 'undefined') {
-      new ResizeObserver(syncDescriptionWidth).observe(heading);
-    } else {
-      window.addEventListener('resize', syncDescriptionWidth);
+
+    function stopAutoplay() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
     }
+
+    indicators.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = parseInt(this.getAttribute('data-slide-to'), 10);
+        goToSlide(idx);
+        startAutoplay();
+      });
+    });
+
+    root.addEventListener('mouseenter', stopAutoplay);
+    root.addEventListener('mouseleave', startAutoplay);
+    startAutoplay();
   })();
 </script>
 
@@ -130,18 +200,6 @@
 {
   "name": "Hero Banner",
   "settings": [
-    {
-      "type": "text",
-      "id": "pretitle",
-      "label": "Pre-title",
-      "default": "LUCKNOW PROVENANCE • SLOW LUXURY"
-    },
-    {
-      "type": "text",
-      "id": "stitch_note",
-      "label": "Craft subtitle",
-      "default": "AWADHI NEEDLEWORK"
-    },
     {
       "type": "text",
       "id": "heading",
@@ -152,7 +210,7 @@
       "type": "textarea",
       "id": "subtext",
       "label": "Editorial description",
-      "default": "Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. For generations, Awadhi needlework was reserved for traditional silhouettes. We break that boundary—placing intricate, hand-tacked motifs onto structured shirts, tailored trousers, and everyday staples."
+      "default": "Khisa bridges the gap between heirloom Indian craftsmanship and contemporary Western wear. By placing intricate, hand-embroidered motifs onto structured shirts, tailored trousers, and everyday staples, we bring slow, artisanal heritage into your daily rotation."
     },
     {
       "type": "text",
@@ -177,88 +235,62 @@
       "label": "Secondary button link"
     },
     {
-      "type": "image_picker",
-      "id": "hero_image",
-      "label": "Hero editorial image"
-    },
-    {
-      "type": "checkbox",
-      "id": "layout_reverse",
-      "label": "Swap image and text columns on desktop",
-      "default": false
-    },
-    {
       "type": "header",
-      "content": "Craft Metrics Bar"
+      "content": "Auto-Scroll Banner Settings"
     },
     {
       "type": "checkbox",
-      "id": "show_metrics",
-      "label": "Show craft metrics bar",
+      "id": "autoplay",
+      "label": "Auto-scroll background slides",
       "default": true
     },
     {
-      "type": "text",
-      "id": "metric_1_value",
-      "label": "Metric 1 Value",
-      "default": "64 hrs"
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Slide interval",
+      "default": 5
     },
     {
-      "type": "text",
-      "id": "metric_1_label",
-      "label": "Metric 1 Label",
-      "default": "Average hand embroidery per piece"
-    },
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "unit": "%",
+      "label": "Background scrim opacity",
+      "default": 48
+    }
+  ],
+  "blocks": [
     {
-      "type": "text",
-      "id": "metric_2_value",
-      "label": "Metric 2 Value",
-      "default": "32+"
-    },
-    {
-      "type": "text",
-      "id": "metric_2_label",
-      "label": "Metric 2 Label",
-      "default": "Traditional Awadhi stitches mastered"
-    },
-    {
-      "type": "text",
-      "id": "metric_3_value",
-      "label": "Metric 3 Value",
-      "default": "100%"
-    },
-    {
-      "type": "text",
-      "id": "metric_3_label",
-      "label": "Metric 3 Label",
-      "default": "Natural mulmul, linen & cotton"
-    },
-    {
-      "type": "header",
-      "content": "Floating Craft Seal"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_floating_seal",
-      "label": "Show floating craft seal",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "seal_label",
-      "label": "Seal micro-label",
-      "default": "CRAFT RECORD"
-    },
-    {
-      "type": "text",
-      "id": "seal_text",
-      "label": "Seal title",
-      "default": "Awadh Atelier, No. 04"
+      "type": "hero_slide",
+      "name": "Hero Banner Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop Banner Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile Banner Image (optional)"
+        }
+      ]
     }
   ],
   "presets": [
     {
-      "name": "Hero Banner"
+      "name": "Hero Banner",
+      "blocks": [
+        { "type": "hero_slide" },
+        { "type": "hero_slide" },
+        { "type": "hero_slide" }
+      ]
     }
   ]
 }

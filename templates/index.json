@@ -134,7 +134,11 @@
       "settings": {
         "pretitle": "CONTEMPORARY EDITIONS",
         "title": "The Four Daily Silhouettes",
-        "subtitle": "Engineered for ease, tailored for presence. Discover how we infuse timeless Lucknow craft into your daily essentials."
+        "subtitle": "Engineered for ease, tailored for presence. Discover how we infuse timeless Lucknow craft into your daily essentials.",
+        "cta_label": "Explore Full Catalog",
+        "cta_link": "/collections/all",
+        "enable_autoplay": true,
+        "autoplay_speed": 5
       }
     },
     "featured_collection": {
@@ -262,9 +266,9 @@
   },
   "order": [
     "hero",
+    "categories",
     "announcement_strip",
     "ethos",
-    "categories",
     "featured_collection",
     "craft_lexicon",
     "craft_metrics",

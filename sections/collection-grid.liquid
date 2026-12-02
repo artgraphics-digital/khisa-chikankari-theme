@@ -1,116 +1,181 @@
-<section class="khisa-categories" id="khisa-categories-{{ section.id }}">
+<section
+  class="khisa-categories"
+  id="khisa-categories-{{ section.id }}"
+  data-khisa-carousel
+  data-autoplay="{{ section.settings.enable_autoplay }}"
+  data-autoplay-speed="{{ section.settings.autoplay_speed | default: 5 }}"
+>
   <div class="khisa-container">
-    <div class="khisa-section-header">
+    <div class="khisa-section-header khisa-categories__header">
       <div class="khisa-section-header__left">
         <span class="khisa-micro-label">{{ section.settings.pretitle | default: "CONTEMPORARY EDITIONS" }}</span>
         <h2 class="khisa-section-title">{{ section.settings.title | default: "The Four Daily Silhouettes" }}</h2>
       </div>
-      <div class="khisa-section-header__right">
+      <div class="khisa-section-header__right khisa-categories__header-right">
         {%- if section.settings.subtitle != blank -%}
           <p class="khisa-section-subtitle">
             {{ section.settings.subtitle }}
           </p>
         {%- endif -%}
+        <div class="khisa-categories__actions">
+          {%- if section.settings.cta_label != blank -%}
+            <a
+              href="{{ section.settings.cta_link | default: '/collections/all' }}"
+              class="khisa-btn khisa-btn--secondary khisa-btn--sm"
+            >
+              {{ section.settings.cta_label }}
+              {% render 'icon-arrow' %}
+            </a>
+          {%- endif -%}
+          <div class="khisa-carousel-controls" aria-label="Silhouettes carousel controls">
+            <button
+              type="button"
+              class="khisa-carousel-btn"
+              data-carousel-prev
+              aria-label="Scroll to previous silhouette"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"/>
+                <polyline points="12 19 5 12 12 5"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="khisa-carousel-btn"
+              data-carousel-next
+              aria-label="Scroll to next silhouette"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="khisa-categories__grid khisa-grid--cols-{{ section.settings.columns_desktop | default: 4 }}">
-      {%- if section.blocks.size > 0 -%}
-        {%- for block in section.blocks -%}
-          {%- liquid
-            assign col_obj = block.settings.collection
-            assign card_url = block.settings.link | default: col_obj.url | default: "/collections/all"
-            assign card_title = block.settings.title | default: col_obj.title | default: "Silhouettes"
-            assign card_desc = block.settings.description | default: col_obj.description | default: "Hand-embroidered Awadhi tailoring."
-          -%}
-          <a href="{{ card_url }}" class="khisa-category-card" {{ block.shopify_attributes }}>
+    <div class="khisa-categories__viewport">
+      <div class="khisa-categories__track" data-carousel-track tabindex="0" role="region" aria-label="{{ section.settings.title | default: 'The Four Daily Silhouettes' | escape }}">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign col_obj = block.settings.collection
+              assign card_url = block.settings.link | default: col_obj.url | default: "/collections/all"
+              assign card_title = block.settings.title | default: col_obj.title | default: "Silhouettes"
+              assign card_desc = block.settings.description | default: col_obj.description | default: "Hand-embroidered Awadhi tailoring."
+              assign card_img = block.settings.image | default: col_obj.featured_image
+            -%}
+            <a href="{{ card_url }}" class="khisa-category-card" data-carousel-card {{ block.shopify_attributes }}>
+              <div class="khisa-category-card__visual">
+                {%- if card_img != blank -%}
+                  <img
+                    src="{{ card_img | image_url: width: 800 }}"
+                    alt="{{ card_title | escape }}"
+                    class="khisa-category-card__bg-img"
+                    loading="lazy"
+                    width="600"
+                    height="750"
+                  >
+                {%- else -%}
+                  <div class="khisa-category-card__placeholder" aria-hidden="true">
+                    <span class="khisa-category-card__placeholder-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                    <span class="khisa-category-card__placeholder-label">{{ card_title }}</span>
+                  </div>
+                {%- endif -%}
+              </div>
+              <div class="khisa-category-card__meta">
+                <span class="khisa-category-card__badge">{{ block.settings.badge | default: "01 • TOPS" }}</span>
+                <span class="khisa-category-card__stitch">{{ block.settings.stitch_tag | default: "BAKHIYA COLLARS" }}</span>
+              </div>
+              <div class="khisa-category-card__content">
+                <h3 class="khisa-category-card__title">{{ card_title }}</h3>
+                <p class="khisa-category-card__desc">{{ card_desc }}</p>
+                <span class="khisa-link-arrow">{{ block.settings.link_label | default: "Explore Collection" }} {% render 'icon-arrow' %}</span>
+              </div>
+            </a>
+          {%- endfor -%}
+        {%- else -%}
+          <a href="/collections/shirts" class="khisa-category-card" data-carousel-card>
             <div class="khisa-category-card__visual">
-              {%- if block.settings.image != blank -%}
-                <img 
-                  src="{{ block.settings.image | image_url: width: 600 }}" 
-                  alt="{{ card_title | escape }}"
-                  class="khisa-category-card__bg-img"
-                  loading="lazy"
-                  width="400"
-                  height="300"
-                >
-              {%- elsif col_obj.featured_image != blank -%}
-                <img 
-                  src="{{ col_obj.featured_image | image_url: width: 600 }}" 
-                  alt="{{ card_title | escape }}"
-                  class="khisa-category-card__bg-img"
-                  loading="lazy"
-                  width="400"
-                  height="300"
-                >
-              {%- endif -%}
-              <div class="khisa-category-card__badge">{{ block.settings.badge | default: "01 • TOPS" }}</div>
-              <div class="khisa-category-card__stitch">{{ block.settings.stitch_tag | default: "BAKHIYA COLLARS" }}</div>
+              <div class="khisa-category-card__placeholder" aria-hidden="true">
+                <span class="khisa-category-card__placeholder-num">01</span>
+                <span class="khisa-category-card__placeholder-label">Structured Shirts</span>
+              </div>
+            </div>
+            <div class="khisa-category-card__meta">
+              <span class="khisa-category-card__badge">01 • TOPS</span>
+              <span class="khisa-category-card__stitch">BAKHIYA COLLARS</span>
             </div>
             <div class="khisa-category-card__content">
-              <h3 class="khisa-category-card__title">{{ card_title }}</h3>
-              <p class="khisa-category-card__desc">{{ card_desc }}</p>
-              <span class="khisa-link-arrow">{{ block.settings.link_label | default: "Explore Collection" }} {% render 'icon-arrow' %}</span>
+              <h3 class="khisa-category-card__title">Structured Shirts</h3>
+              <p class="khisa-category-card__desc">Crisp button-down collars and plackets featuring subtle shadow needlework.</p>
+              <span class="khisa-link-arrow">Explore Shirts {% render 'icon-arrow' %}</span>
             </div>
           </a>
-        {%- endfor -%}
-      {%- else -%}
-        <!-- Fallback Four Silhouettes Cards if blocks not configured -->
-        <a href="/collections/shirts" class="khisa-category-card">
-          <div class="khisa-category-card__visual">
-            <div class="khisa-category-card__badge">01 • TOPS</div>
-            <div class="khisa-category-card__stitch">BAKHIYA COLLARS</div>
-          </div>
-          <div class="khisa-category-card__content">
-            <h3 class="khisa-category-card__title">Structured Shirts</h3>
-            <p class="khisa-category-card__desc">Crisp button-down collars and plackets featuring subtle shadow needlework.</p>
-            <span class="khisa-link-arrow">Explore Shirts {% render 'icon-arrow' %}</span>
-          </div>
-        </a>
 
-        <a href="/collections/trousers" class="khisa-category-card">
-          <div class="khisa-category-card__visual">
-            <div class="khisa-category-card__badge">02 • BOTTOMS</div>
-            <div class="khisa-category-card__stitch">TEPCHI & PHANDA</div>
-          </div>
-          <div class="khisa-category-card__content">
-            <h3 class="khisa-category-card__title">Tailored Trousers</h3>
-            <p class="khisa-category-card__desc">Relaxed pleated cuts with discreet Awadhi embroidery along pockets and hems.</p>
-            <span class="khisa-link-arrow">Explore Trousers {% render 'icon-arrow' %}</span>
-          </div>
-        </a>
+          <a href="/collections/trousers" class="khisa-category-card" data-carousel-card>
+            <div class="khisa-category-card__visual">
+              <div class="khisa-category-card__placeholder" aria-hidden="true">
+                <span class="khisa-category-card__placeholder-num">02</span>
+                <span class="khisa-category-card__placeholder-label">Tailored Trousers</span>
+              </div>
+            </div>
+            <div class="khisa-category-card__meta">
+              <span class="khisa-category-card__badge">02 • BOTTOMS</span>
+              <span class="khisa-category-card__stitch">TEPCHI &amp; PHANDA</span>
+            </div>
+            <div class="khisa-category-card__content">
+              <h3 class="khisa-category-card__title">Tailored Trousers</h3>
+              <p class="khisa-category-card__desc">Relaxed pleated cuts with discreet Awadhi embroidery along pockets and hems.</p>
+              <span class="khisa-link-arrow">Explore Trousers {% render 'icon-arrow' %}</span>
+            </div>
+          </a>
 
-        <a href="/collections/dresses" class="khisa-category-card">
-          <div class="khisa-category-card__visual">
-            <div class="khisa-category-card__badge">03 • ONE-PIECE</div>
-            <div class="khisa-category-card__stitch">MURRI MEDALLIONS</div>
-          </div>
-          <div class="khisa-category-card__content">
-            <h3 class="khisa-category-card__title">Contemporary Dresses</h3>
-            <p class="khisa-category-card__desc">Effortless day-to-evening midis cut in breathable linen and sheer mulmul.</p>
-            <span class="khisa-link-arrow">Explore Dresses {% render 'icon-arrow' %}</span>
-          </div>
-        </a>
+          <a href="/collections/dresses" class="khisa-category-card" data-carousel-card>
+            <div class="khisa-category-card__visual">
+              <div class="khisa-category-card__placeholder" aria-hidden="true">
+                <span class="khisa-category-card__placeholder-num">03</span>
+                <span class="khisa-category-card__placeholder-label">Contemporary Dresses</span>
+              </div>
+            </div>
+            <div class="khisa-category-card__meta">
+              <span class="khisa-category-card__badge">03 • ONE-PIECE</span>
+              <span class="khisa-category-card__stitch">MURRI MEDALLIONS</span>
+            </div>
+            <div class="khisa-category-card__content">
+              <h3 class="khisa-category-card__title">Contemporary Dresses</h3>
+              <p class="khisa-category-card__desc">Effortless day-to-evening midis cut in breathable linen and sheer mulmul.</p>
+              <span class="khisa-link-arrow">Explore Dresses {% render 'icon-arrow' %}</span>
+            </div>
+          </a>
 
-        <a href="/collections/everyday-staples" class="khisa-category-card">
-          <div class="khisa-category-card__visual">
-            <div class="khisa-category-card__badge">04 • ESSENTIALS</div>
-            <div class="khisa-category-card__stitch">MINIMAL NEEDLEWORK</div>
-          </div>
-          <div class="khisa-category-card__content">
-            <h3 class="khisa-category-card__title">Everyday Staples</h3>
-            <p class="khisa-category-card__desc">Unstructured tunics, light overshirts, and breathable layering foundations.</p>
-            <span class="khisa-link-arrow">Explore Staples {% render 'icon-arrow' %}</span>
-          </div>
-        </a>
-      {%- endif -%}
+          <a href="/collections/everyday-staples" class="khisa-category-card" data-carousel-card>
+            <div class="khisa-category-card__visual">
+              <div class="khisa-category-card__placeholder" aria-hidden="true">
+                <span class="khisa-category-card__placeholder-num">04</span>
+                <span class="khisa-category-card__placeholder-label">Everyday Staples</span>
+              </div>
+            </div>
+            <div class="khisa-category-card__meta">
+              <span class="khisa-category-card__badge">04 • ESSENTIALS</span>
+              <span class="khisa-category-card__stitch">MINIMAL NEEDLEWORK</span>
+            </div>
+            <div class="khisa-category-card__content">
+              <h3 class="khisa-category-card__title">Everyday Staples</h3>
+              <p class="khisa-category-card__desc">Unstructured tunics, light overshirts, and breathable layering foundations.</p>
+              <span class="khisa-link-arrow">Explore Staples {% render 'icon-arrow' %}</span>
+            </div>
+          </a>
+        {%- endif -%}
+      </div>
     </div>
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Four Silhouettes Grid",
+  "name": "Four Silhouettes Carousel",
   "settings": [
     {
       "type": "text",
@@ -131,15 +196,30 @@
       "default": "Engineered for ease, tailored for presence. Discover how we infuse timeless Lucknow craft into your daily essentials."
     },
     {
-      "type": "select",
-      "id": "columns_desktop",
-      "label": "Desktop columns",
-      "options": [
-        { "value": "2", "label": "2 columns" },
-        { "value": "3", "label": "3 columns" },
-        { "value": "4", "label": "4 columns" }
-      ],
-      "default": "4"
+      "type": "text",
+      "id": "cta_label",
+      "label": "Catalog Button Label",
+      "default": "Explore Full Catalog"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Catalog Button URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable auto-scroll",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Auto-scroll interval (seconds)",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5
     }
   ],
   "blocks": [
@@ -197,7 +277,7 @@
   ],
   "presets": [
     {
-      "name": "Four Silhouettes Grid",
+      "name": "Four Silhouettes Carousel",
       "blocks": [
         {
           "type": "silhouette_card",

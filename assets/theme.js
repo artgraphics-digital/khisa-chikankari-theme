@@ -481,6 +481,102 @@
   }
 
   // --------------------------------------------------------------------------
+  // 3B. Editorial Carousel Controller (Four Silhouettes & Auto-Scroll)
+  // --------------------------------------------------------------------------
+  function initCarousels() {
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('[data-khisa-carousel]').forEach((carousel) => {
+      if (carousel._khisaCarouselCleanup) {
+        carousel._khisaCarouselCleanup();
+      }
+
+      const track = carousel.querySelector('[data-carousel-track]');
+      const prevBtn = carousel.querySelector('[data-carousel-prev]');
+      const nextBtn = carousel.querySelector('[data-carousel-next]');
+      if (!track) return;
+
+      const getStepSize = () => {
+        const card = track.querySelector('[data-carousel-card]');
+        if (!card) return track.clientWidth * 0.8;
+        const styles = window.getComputedStyle(track);
+        const gap = parseFloat(styles.columnGap || styles.gap || '24') || 24;
+        return card.getBoundingClientRect().width + gap;
+      };
+
+      const scrollStep = (direction) => {
+        const step = getStepSize();
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll <= 2) return;
+
+        if (direction > 0) {
+          if (track.scrollLeft >= maxScroll - 4) {
+            track.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            track.scrollBy({ left: step, behavior: 'smooth' });
+          }
+        } else {
+          if (track.scrollLeft <= 4) {
+            track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+          } else {
+            track.scrollBy({ left: -step, behavior: 'smooth' });
+          }
+        }
+      };
+
+      const onPrev = () => scrollStep(-1);
+      const onNext = () => scrollStep(1);
+
+      if (prevBtn) prevBtn.addEventListener('click', onPrev);
+      if (nextBtn) nextBtn.addEventListener('click', onNext);
+
+      let timerId = null;
+      const autoplayEnabled = carousel.getAttribute('data-autoplay') === 'true' && !prefersReducedMotion;
+      const intervalMs = (parseInt(carousel.getAttribute('data-autoplay-speed') || '5', 10) || 5) * 1000;
+
+      const stopAutoplay = () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      };
+
+      const startAutoplay = () => {
+        stopAutoplay();
+        if (!autoplayEnabled) return;
+        timerId = setInterval(() => scrollStep(1), intervalMs);
+      };
+
+      const onMouseEnter = () => stopAutoplay();
+      const onMouseLeave = () => startAutoplay();
+      const onFocusIn = () => stopAutoplay();
+      const onFocusOut = (e) => {
+        if (!carousel.contains(e.relatedTarget)) startAutoplay();
+      };
+      const onTouchStart = () => stopAutoplay();
+
+      carousel.addEventListener('mouseenter', onMouseEnter);
+      carousel.addEventListener('mouseleave', onMouseLeave);
+      carousel.addEventListener('focusin', onFocusIn);
+      carousel.addEventListener('focusout', onFocusOut);
+      track.addEventListener('touchstart', onTouchStart, { passive: true });
+
+      startAutoplay();
+
+      carousel._khisaCarouselCleanup = () => {
+        stopAutoplay();
+        if (prevBtn) prevBtn.removeEventListener('click', onPrev);
+        if (nextBtn) nextBtn.removeEventListener('click', onNext);
+        carousel.removeEventListener('mouseenter', onMouseEnter);
+        carousel.removeEventListener('mouseleave', onMouseLeave);
+        carousel.removeEventListener('focusin', onFocusIn);
+        carousel.removeEventListener('focusout', onFocusOut);
+        track.removeEventListener('touchstart', onTouchStart);
+      };
+    });
+  }
+
+  // --------------------------------------------------------------------------
   // 4. Global Exposure & Initialization
   // --------------------------------------------------------------------------
   window.khisaTheme = khisaTheme;
@@ -491,6 +587,7 @@
     khisaTheme.init();
     khisaProduct.init();
     bindQuickAddButtons();
+    initCarousels();
   });
 
   // Shopify Theme Editor support: re-initialize when sections reload
@@ -512,8 +609,9 @@
         .then(cart => khisaDrawer.updateDrawerUI(cart));
     }
 
-    // Always re-init product and quick-add for any section change
+    // Always re-init product, quick-add, and carousels for any section change
     khisaProduct.init();
     bindQuickAddButtons();
+    initCarousels();
   });
 })();

@@ -8,11 +8,11 @@
         </h2>
       </div>
       {%- if section.settings.cta_label != blank or section.settings.cta_url != blank -%}
-        <a href="{{ section.settings.cta_url | default: '/pages/about-us' }}" class="khisa-btn khisa-btn--outline khisa-ethos__cta">
+        <a href="{{ section.settings.cta_url | default: '/pages/about-us' }}" class="khisa-btn khisa-btn--secondary khisa-ethos__cta">
           {{ section.settings.cta_label | default: "About Us" }}
         </a>
       {%- else -%}
-        <a href="/pages/about-us" class="khisa-btn khisa-btn--outline khisa-ethos__cta">
+        <a href="/pages/about-us" class="khisa-btn khisa-btn--secondary khisa-ethos__cta">
           About Us
         </a>
       {%- endif -%}

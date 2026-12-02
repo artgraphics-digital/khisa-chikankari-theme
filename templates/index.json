@@ -266,8 +266,8 @@
   },
   "order": [
     "hero",
-    "categories",
     "announcement_strip",
+    "categories",
     "ethos",
     "featured_collection",
     "craft_lexicon",

@@ -270,19 +270,29 @@ h4,
    5. Announcement Bar / Horizontal Marquee Strip
    -------------------------------------------------------------------------- */
 .khisa-announcement {
+  width: 100%;
+  max-width: 100%;
   background-color: var(--khisa-ink);
   color: var(--khisa-ivory);
-  min-height: 44px;
+  min-height: 40px;
+  padding: 10px 0;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  font-size: var(--text-micro);
+  font-size: clamp(0.6875rem, 1.1vw, var(--text-micro));
   letter-spacing: var(--tracking-micro);
   text-transform: uppercase;
   font-weight: var(--weight-medium);
   border-top: 1px solid rgba(241, 238, 230, 0.12);
   border-bottom: 1px solid rgba(241, 238, 230, 0.12);
+}
+
+@media (min-width: 768px) {
+  .khisa-announcement {
+    min-height: 44px;
+    padding: 0;
+  }
 }
 
 .khisa-announcement__viewport {
@@ -307,6 +317,8 @@ h4,
   display: flex;
   align-items: center;
   flex-shrink: 0;
+  min-width: 100vw;
+  justify-content: space-around;
   gap: var(--space-7);
   padding-right: var(--space-7);
 }

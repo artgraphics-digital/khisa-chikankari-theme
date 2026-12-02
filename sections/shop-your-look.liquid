@@ -1,0 +1,355 @@
+<section class="khisa-shop-look" id="khisa-shop-look-{{ section.id }}">
+  <div class="khisa-container">
+    <div class="khisa-section-header">
+      <div class="khisa-section-header__left">
+        <span class="khisa-micro-label">{{ section.settings.pretitle | default: "CURATED ENSEMBLES" }}</span>
+        <h2 class="khisa-section-title">{{ section.settings.title | default: "Shop Your Look" }}</h2>
+      </div>
+      <div class="khisa-section-header__right">
+        {%- if section.settings.show_view_all -%}
+          {%- assign view_all_url = section.settings.view_all_url | default: routes.all_products_collection_url -%}
+          <a href="{{ view_all_url }}" class="khisa-btn khisa-btn--secondary khisa-btn--sm">
+            {{ section.settings.view_all_label | default: "View All Sets" }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="khisa-look-list">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign set_product = block.settings.set_product
+            assign detail_url = set_product.url | default: block.settings.detail_url | default: routes.all_products_collection_url
+            assign look_image = block.settings.image | default: set_product.featured_media.preview_image | default: set_product.featured_image
+            assign look_title = block.settings.title | default: set_product.title | default: "The Hazratganj & Gomti Linen Set"
+            assign craft_tag = block.settings.craft_tag | default: set_product.metafields.khisa.craft_tag.value | default: "HAND-TACKED BAKHIYA • ORGANIC LINEN"
+            assign origin_label = block.settings.origin_label | default: set_product.vendor | default: "LUCKNOW ATELIER"
+            assign look_desc = block.settings.description | default: "A tailored two-piece silhouette pairing crisp hand-tacked bakhiya shirting with relaxed pleated linen trousers."
+
+            assign garment_1 = block.settings.garment_1
+            assign garment_2 = block.settings.garment_2
+            assign g1_title = block.settings.garment_1_title | default: garment_1.title
+            assign g2_title = block.settings.garment_2_title | default: garment_2.title
+            assign g1_price = garment_1.price | default: block.settings.garment_1_price
+            assign g2_price = garment_2.price | default: block.settings.garment_2_price
+            assign set_price = set_product.price | default: block.settings.set_price
+            assign set_compare = set_product.compare_at_price | default: block.settings.individual_total_price
+          -%}
+
+          <article class="khisa-look-card" {{ block.shopify_attributes }}>
+            <div class="khisa-look-card__media">
+              <a href="{{ detail_url }}" class="khisa-look-card__media-link" aria-label="{{ look_title | escape }}">
+                {%- if look_image != blank -%}
+                  <img
+                    src="{{ look_image | image_url: width: 1000 }}"
+                    srcset="{{ look_image | image_url: width: 600 }} 600w, {{ look_image | image_url: width: 1000 }} 1000w"
+                    sizes="(min-width: 992px) 44vw, 100vw"
+                    alt="{{ look_image.alt | default: look_title | escape }}"
+                    loading="lazy"
+                    class="khisa-look-card__img"
+                    width="{{ look_image.width }}"
+                    height="{{ look_image.height }}"
+                  >
+                {%- else -%}
+                  <div class="khisa-look-card__placeholder">
+                    <div class="khisa-product-card__artisan-pattern">
+                      <div class="khisa-product-card__stitch-graphic">
+                        {% render 'icon-needle' %}
+                      </div>
+                      <span class="khisa-product-card__placeholder-label">Complete Lucknow Ensemble</span>
+                    </div>
+                  </div>
+                {%- endif -%}
+              </a>
+
+              {%- if craft_tag != blank -%}
+                <div class="khisa-product-card__tag-badge">
+                  <span>{{ craft_tag }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <div class="khisa-look-card__body">
+              <div class="khisa-look-card__meta">
+                <span class="khisa-micro-label">{{ origin_label }}</span>
+                {%- if block.settings.set_badge != blank -%}
+                  <span class="khisa-look-card__set-pill">{{ block.settings.set_badge }}</span>
+                {%- endif -%}
+              </div>
+
+              <h3 class="khisa-look-card__title">
+                <a href="{{ detail_url }}">{{ look_title }}</a>
+              </h3>
+
+              <p class="khisa-look-card__desc">
+                {{ look_desc }}
+                <a href="{{ detail_url }}" class="khisa-look-card__more">More...</a>
+              </p>
+
+              {%- if g1_title != blank or g2_title != blank -%}
+                <div class="khisa-look-card__pieces">
+                  <span class="khisa-look-card__pieces-label">Included in this set</span>
+                  <ul class="khisa-look-card__pieces-list">
+                    {%- if g1_title != blank -%}
+                      <li class="khisa-look-card__piece-item">
+                        <span class="khisa-look-card__piece-name">{{ g1_title }}</span>
+                        {%- if g1_price != blank -%}
+                          <span class="khisa-look-card__piece-price">
+                            {%- if garment_1 != blank -%}
+                              {{ garment_1.price | money }}
+                            {%- else -%}
+                              {{ g1_price }}
+                            {%- endif -%}
+                          </span>
+                        {%- endif -%}
+                      </li>
+                    {%- endif -%}
+                    {%- if g2_title != blank -%}
+                      <li class="khisa-look-card__piece-item">
+                        <span class="khisa-look-card__piece-name">{{ g2_title }}</span>
+                        {%- if g2_price != blank -%}
+                          <span class="khisa-look-card__piece-price">
+                            {%- if garment_2 != blank -%}
+                              {{ garment_2.price | money }}
+                            {%- else -%}
+                              {{ g2_price }}
+                            {%- endif -%}
+                          </span>
+                        {%- endif -%}
+                      </li>
+                    {%- endif -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+
+              <div class="khisa-look-card__footer">
+                <div class="khisa-look-card__pricing">
+                  <span class="khisa-look-card__price-label">Complete Set</span>
+                  <div class="khisa-look-card__price-values">
+                    <span class="khisa-look-card__set-price">
+                      {%- if set_product != blank -%}
+                        {{ set_product.price | money }}
+                      {%- else -%}
+                        {{ set_price | default: "₹14,200" }}
+                      {%- endif -%}
+                    </span>
+                    {%- if set_compare != blank -%}
+                      <span class="khisa-look-card__compare-price">
+                        {%- if set_product.compare_at_price != blank -%}
+                          {{ set_product.compare_at_price | money }}
+                        {%- else -%}
+                          {{ set_compare }}
+                        {%- endif -%}
+                      </span>
+                    {%- endif -%}
+                  </div>
+                </div>
+
+                <a href="{{ detail_url }}" class="khisa-btn khisa-btn--primary khisa-look-card__cta">
+                  {{ block.settings.cta_label | default: "Shop This Look" }}
+                  {% render 'icon-arrow' %}
+                </a>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop Your Look",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-title",
+      "default": "CURATED ENSEMBLES"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop Your Look"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View All' button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "'View All' button label",
+      "default": "View All Sets"
+    },
+    {
+      "type": "url",
+      "id": "view_all_url",
+      "label": "'View All' link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look_set",
+      "name": "Garment Set Card",
+      "settings": [
+        {
+          "type": "product",
+          "id": "set_product",
+          "label": "Complete Set Product (Detail Page)"
+        },
+        {
+          "type": "url",
+          "id": "detail_url",
+          "label": "Fallback Detail Page URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Lookbook Set Image"
+        },
+        {
+          "type": "text",
+          "id": "craft_tag",
+          "label": "Stitch & Fabric Tag",
+          "default": "HAND-TACKED BAKHIYA • ORGANIC LINEN"
+        },
+        {
+          "type": "text",
+          "id": "origin_label",
+          "label": "Atelier Origin Label",
+          "default": "LUCKNOW ATELIER"
+        },
+        {
+          "type": "text",
+          "id": "set_badge",
+          "label": "Set Badge",
+          "default": "2-PIECE SET"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Set Heading",
+          "default": "The Hazratganj & Gomti Linen Ensemble"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Set Description",
+          "default": "A crisp hand-tacked bakhiya pleated shirt paired with relaxed phanda-detailed linen trousers for effortless daily rotation."
+        },
+        {
+          "type": "header",
+          "content": "Garment 01 in Set"
+        },
+        {
+          "type": "product",
+          "id": "garment_1",
+          "label": "First Garment Product"
+        },
+        {
+          "type": "text",
+          "id": "garment_1_title",
+          "label": "First Garment Name (Fallback)",
+          "default": "The Hazratganj Pleated Shirt"
+        },
+        {
+          "type": "text",
+          "id": "garment_1_price",
+          "label": "First Garment Individual Price (Fallback)",
+          "default": "₹7,200"
+        },
+        {
+          "type": "header",
+          "content": "Garment 02 in Set"
+        },
+        {
+          "type": "product",
+          "id": "garment_2",
+          "label": "Second Garment Product"
+        },
+        {
+          "type": "text",
+          "id": "garment_2_title",
+          "label": "Second Garment Name (Fallback)",
+          "default": "The Gomti Relaxed Trouser"
+        },
+        {
+          "type": "text",
+          "id": "garment_2_price",
+          "label": "Second Garment Individual Price (Fallback)",
+          "default": "₹8,400"
+        },
+        {
+          "type": "header",
+          "content": "Set Pricing & Action"
+        },
+        {
+          "type": "text",
+          "id": "set_price",
+          "label": "Complete Set Price (Fallback)",
+          "default": "₹14,200"
+        },
+        {
+          "type": "text",
+          "id": "individual_total_price",
+          "label": "Individual Total Price (Compare-at)",
+          "default": "₹15,600"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Button Label",
+          "default": "Shop This Look"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop Your Look",
+      "blocks": [
+        {
+          "type": "look_set",
+          "settings": {
+            "craft_tag": "HAND-TACKED BAKHIYA • ORGANIC LINEN",
+            "origin_label": "LUCKNOW ATELIER",
+            "set_badge": "2-PIECE SET",
+            "title": "The Hazratganj & Gomti Linen Ensemble",
+            "description": "A crisp hand-tacked bakhiya pleated shirt paired with relaxed phanda-detailed linen trousers for effortless daily rotation.",
+            "garment_1_title": "The Hazratganj Pleated Shirt",
+            "garment_1_price": "₹7,200",
+            "garment_2_title": "The Gomti Relaxed Trouser",
+            "garment_2_price": "₹8,400",
+            "set_price": "₹14,200",
+            "individual_total_price": "₹15,600",
+            "cta_label": "Shop This Look"
+          }
+        },
+        {
+          "type": "look_set",
+          "settings": {
+            "craft_tag": "SHADOW WORK & KEEL KANGAN • HERITAGE COTTON",
+            "origin_label": "LUCKNOW ATELIER",
+            "set_badge": "2-PIECE SET",
+            "title": "The Awadh & Qaisar Heritage Set",
+            "description": "A breathable shadow-work structured tunic layered beneath a keel kangan embroidered cotton trench overcoat.",
+            "garment_1_title": "The Awadh Structured Tunic",
+            "garment_1_price": "₹6,800",
+            "garment_2_title": "The Qaisar Trench Overcoat",
+            "garment_2_price": "₹11,500",
+            "set_price": "₹16,800",
+            "individual_total_price": "₹18,300",
+            "cta_label": "Shop This Look"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

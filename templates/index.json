@@ -141,12 +141,53 @@
         "autoplay_speed": 5
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "shop_your_look": {
+      "type": "shop-your-look",
+      "blocks": {
+        "look_1": {
+          "type": "look_set",
+          "settings": {
+            "craft_tag": "HAND-TACKED BAKHIYA • ORGANIC LINEN",
+            "origin_label": "LUCKNOW ATELIER",
+            "set_badge": "2-PIECE SET",
+            "title": "The Hazratganj & Gomti Linen Ensemble",
+            "description": "A crisp hand-tacked bakhiya pleated shirt paired with relaxed phanda-detailed linen trousers for effortless daily rotation.",
+            "garment_1_title": "The Hazratganj Pleated Shirt",
+            "garment_1_price": "₹7,200",
+            "garment_2_title": "The Gomti Relaxed Trouser",
+            "garment_2_price": "₹8,400",
+            "set_price": "₹14,200",
+            "individual_total_price": "₹15,600",
+            "cta_label": "Shop This Look"
+          }
+        },
+        "look_2": {
+          "type": "look_set",
+          "settings": {
+            "craft_tag": "SHADOW WORK & KEEL KANGAN • HERITAGE COTTON",
+            "origin_label": "LUCKNOW ATELIER",
+            "set_badge": "2-PIECE SET",
+            "title": "The Awadh & Qaisar Heritage Set",
+            "description": "A breathable shadow-work structured tunic layered beneath a keel kangan embroidered cotton trench overcoat.",
+            "garment_1_title": "The Awadh Structured Tunic",
+            "garment_1_price": "₹6,800",
+            "garment_2_title": "The Qaisar Trench Overcoat",
+            "garment_2_price": "₹11,500",
+            "set_price": "₹16,800",
+            "individual_total_price": "₹18,300",
+            "cta_label": "Shop This Look"
+          }
+        }
+      },
+      "block_order": [
+        "look_1",
+        "look_2"
+      ],
       "settings": {
-        "pretitle": "CURRENT SILHOUETTES",
-        "title": "The Daily Rotation Archive",
-        "products_to_show": 4
+        "pretitle": "CURATED ENSEMBLES",
+        "title": "Shop Your Look",
+        "show_view_all": true,
+        "view_all_label": "View All Sets"
       }
     },
     "craft_lexicon": {
@@ -195,18 +236,54 @@
             "description": "Intricate circular boundary work framing delicate floral blossoms and geometric inserts, lending structured contrast to soft drape fabrics.",
             "placement": "Found on: Trouser Hems, Dress Borders"
           }
+        },
+        "stitch_5": {
+          "type": "stitch_item",
+          "settings": {
+            "badge": "STITCH 05",
+            "hindi_name": "टेपची",
+            "title": "Tepchi",
+            "subtitle": "Running Outline Stitch",
+            "description": "A long, rhythmic running stitch laid on the right side of the cloth with six strands of cotton thread, tracing clean architectural lines and motif stems.",
+            "placement": "Found on: Side Seams, Cuff Lines"
+          }
+        },
+        "stitch_6": {
+          "type": "stitch_item",
+          "settings": {
+            "badge": "STITCH 06",
+            "hindi_name": "जाली",
+            "title": "Jaali",
+            "subtitle": "Drawn-Thread Lattice Work",
+            "description": "Openwork lattice created by gently parting warp and weft threads without cutting them, binding delicate apertures into breathable geometric mesh.",
+            "placement": "Found on: Back Yokes, Sleeve Panels"
+          }
+        },
+        "stitch_7": {
+          "type": "stitch_item",
+          "settings": {
+            "badge": "STITCH 07",
+            "hindi_name": "ज़ंजीरा",
+            "title": "Zanzeera",
+            "subtitle": "Fine Chain Stitch",
+            "description": "Delicate interlocking loops worked with a single fine thread to outline floral petals and accentuate tailored pocket edges with crisp definition.",
+            "placement": "Found on: Collar Tips, Pocket Flaps"
+          }
         }
       },
       "block_order": [
         "stitch_1",
         "stitch_2",
         "stitch_3",
-        "stitch_4"
+        "stitch_4",
+        "stitch_5",
+        "stitch_6",
+        "stitch_7"
       ],
       "settings": {
         "pretitle": "THE AWADHI STITCH LEXICON",
         "title": "Anatomy of Heirloom Needlework",
-        "subtitle": "Chikankari is not a print. It is a family of more than thirty intricate, hand-tacked needlework techniques passed down through generations in Lucknow. Here are the signature stitches defining Khisa silhouettes."
+        "subtitle": "Hand-tacked Awadhi needlework passed down through generations in Lucknow—defining every Khisa silhouette."
       }
     },
     "craft_metrics": {
@@ -269,7 +346,7 @@
     "announcement_strip",
     "categories",
     "ethos",
-    "featured_collection",
+    "shop_your_look",
     "craft_lexicon",
     "craft_metrics",
     "artisan_spotlight",

@@ -1,0 +1,109 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "fallback_craft_tag": "COMPLETE ENSEMBLE • HEIRLOOM AWADHI NEEDLEWORK"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "tax_note": "Complete set pricing. Inclusive of all duties & taxes."
+          }
+        },
+        "divider": {
+          "type": "divider",
+          "settings": {}
+        },
+        "garment_set": {
+          "type": "garment_set",
+          "settings": {
+            "heading": "GARMENTS IN THIS SET",
+            "subheading": "Available individually or as a complete ensemble"
+          }
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {
+            "show_size_guide": true,
+            "size_guide_label": "Size Guide"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "add_to_cart_label": "Add Complete Set to Wardrobe",
+            "sold_out_label": "Artisanal Run Reserved",
+            "show_dynamic_checkout": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "tab_1": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Awadhi Needlework & Provenance",
+            "content": "<p>Hand-embroidered by female artisans in Lucknow, Uttar Pradesh. Incorporates authentic Bakhiya (shadow stitch) and Phanda (millet knots).</p>",
+            "open_by_default": true
+          }
+        },
+        "tab_2": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Preservation & Garment Care",
+            "content": "<p>Dry clean recommended for the first two cleans to preserve needlework tension. Gentle hand wash in cold water thereafter; line dry in shade.</p>",
+            "open_by_default": false
+          }
+        },
+        "seal": {
+          "type": "craft_seal",
+          "settings": {
+            "seal_icon": "✦",
+            "seal_title": "Slow Fashion Transparency",
+            "seal_description": "Every piece is individually hand-tacked. Subtle nuances in thread tension and knot alignment are hallmarks of human artistry, not defects."
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "divider",
+        "garment_set",
+        "variants",
+        "buy_buttons",
+        "description",
+        "tab_1",
+        "tab_2",
+        "seal"
+      ],
+      "settings": {
+        "size_guide_heading": "Atelier Tailoring Guide",
+        "size_guide_subtext": "All measurements are in inches. Silhouettes are tailored with a contemporary relaxed drape."
+      }
+    },
+    "craft_lexicon": {
+      "type": "craft-heritage",
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "featured-collection",
+      "settings": {
+        "pretitle": "COMPLEMENTARY SILHOUETTES",
+        "title": "More From The Atelier",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "craft_lexicon",
+    "recommendations"
+  ]
+}

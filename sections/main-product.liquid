@@ -211,6 +211,135 @@
                 </div>
               </div>
 
+            {%- when 'garment_set' -%}
+              {%- liquid
+                assign metafield_items = product.metafields.khisa.set_items.value
+                assign has_metafield_items = false
+                if metafield_items != blank and metafield_items.size > 0
+                  assign has_metafield_items = true
+                endif
+              -%}
+              <div class="khisa-pdp__set-breakdown" {{ block.shopify_attributes }}>
+                <div class="khisa-pdp__set-header">
+                  <span class="khisa-micro-label">{{ block.settings.heading | default: "GARMENTS IN THIS SET" }}</span>
+                  <span class="khisa-pdp__set-note">{{ block.settings.subheading | default: "Available individually or as a complete ensemble" }}</span>
+                </div>
+
+                <div class="khisa-pdp__set-items">
+                  {%- if has_metafield_items -%}
+                    {%- assign individual_sum = 0 -%}
+                    {%- for item in metafield_items -%}
+                      {%- assign individual_sum = individual_sum | plus: item.price -%}
+                      <div class="khisa-pdp__set-item">
+                        <div class="khisa-pdp__set-item-thumb">
+                          {%- if item.featured_image != blank -%}
+                            <img src="{{ item.featured_image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="64" height="80" loading="lazy">
+                          {%- else -%}
+                            <div class="khisa-pdp__set-item-placeholder">{% render 'icon-needle' %}</div>
+                          {%- endif -%}
+                        </div>
+                        <div class="khisa-pdp__set-item-info">
+                          <span class="khisa-pdp__set-item-tag">{{ item.metafields.khisa.craft_tag.value | default: item.type | default: "Lucknow Atelier" }}</span>
+                          <h4 class="khisa-pdp__set-item-title">
+                            <a href="{{ item.url }}">{{ item.title }}</a>
+                          </h4>
+                          {%- if item.description != blank -%}
+                            <p class="khisa-pdp__set-item-desc">{{ item.description | strip_html | truncatewords: 18 }}</p>
+                          {%- endif -%}
+                        </div>
+                        <div class="khisa-pdp__set-item-actions">
+                          <span class="khisa-pdp__set-item-price">{{ item.price | money }}</span>
+                          {%- if item.selected_or_first_available_variant.available -%}
+                            <button
+                              type="button"
+                              class="khisa-btn khisa-btn--secondary khisa-btn--sm"
+                              data-quick-add="{{ item.selected_or_first_available_variant.id }}"
+                            >
+                              Add Piece
+                            </button>
+                          {%- endif -%}
+                        </div>
+                      </div>
+                    {%- endfor -%}
+                  {%- else -%}
+                    {%- assign g1 = block.settings.garment_1 -%}
+                    {%- assign g2 = block.settings.garment_2 -%}
+                    <div class="khisa-pdp__set-item">
+                      <div class="khisa-pdp__set-item-thumb">
+                        {%- if g1 != blank and g1.featured_image != blank -%}
+                          <img src="{{ g1.featured_image | image_url: width: 160 }}" alt="{{ g1.title | escape }}" width="64" height="80" loading="lazy">
+                        {%- else -%}
+                          <div class="khisa-pdp__set-item-placeholder">{% render 'icon-needle' %}</div>
+                        {%- endif -%}
+                      </div>
+                      <div class="khisa-pdp__set-item-info">
+                        <span class="khisa-pdp__set-item-tag">{{ block.settings.garment_1_tag | default: "HAND-TACKED BAKHIYA • ORGANIC LINEN" }}</span>
+                        <h4 class="khisa-pdp__set-item-title">
+                          <a href="{{ g1.url | default: '#' }}">{{ g1.title | default: block.settings.garment_1_title | default: "The Hazratganj Pleated Shirt" }}</a>
+                        </h4>
+                        <p class="khisa-pdp__set-item-desc">{{ block.settings.garment_1_desc | default: "Crisp architectural collar and placket with reverse-side shadow work on breathable organic linen." }}</p>
+                      </div>
+                      <div class="khisa-pdp__set-item-actions">
+                        <span class="khisa-pdp__set-item-price">
+                          {%- if g1 != blank -%}{{ g1.price | money }}{%- else -%}{{ block.settings.garment_1_price | default: "₹7,200" }}{%- endif -%}
+                        </span>
+                        {%- if g1 != blank and g1.selected_or_first_available_variant.available -%}
+                          <button type="button" class="khisa-btn khisa-btn--secondary khisa-btn--sm" data-quick-add="{{ g1.selected_or_first_available_variant.id }}">Add Piece</button>
+                        {%- endif -%}
+                      </div>
+                    </div>
+
+                    <div class="khisa-pdp__set-item">
+                      <div class="khisa-pdp__set-item-thumb">
+                        {%- if g2 != blank and g2.featured_image != blank -%}
+                          <img src="{{ g2.featured_image | image_url: width: 160 }}" alt="{{ g2.title | escape }}" width="64" height="80" loading="lazy">
+                        {%- else -%}
+                          <div class="khisa-pdp__set-item-placeholder">{% render 'icon-needle' %}</div>
+                        {%- endif -%}
+                      </div>
+                      <div class="khisa-pdp__set-item-info">
+                        <span class="khisa-pdp__set-item-tag">{{ block.settings.garment_2_tag | default: "PHANDA & MURRI • CRIMPED LINEN" }}</span>
+                        <h4 class="khisa-pdp__set-item-title">
+                          <a href="{{ g2.url | default: '#' }}">{{ g2.title | default: block.settings.garment_2_title | default: "The Gomti Relaxed Trouser" }}</a>
+                        </h4>
+                        <p class="khisa-pdp__set-item-desc">{{ block.settings.garment_2_desc | default: "Wide-leg tailored drape with delicate millet-grain knots along the pocket borders and hem." }}</p>
+                      </div>
+                      <div class="khisa-pdp__set-item-actions">
+                        <span class="khisa-pdp__set-item-price">
+                          {%- if g2 != blank -%}{{ g2.price | money }}{%- else -%}{{ block.settings.garment_2_price | default: "₹8,400" }}{%- endif -%}
+                        </span>
+                        {%- if g2 != blank and g2.selected_or_first_available_variant.available -%}
+                          <button type="button" class="khisa-btn khisa-btn--secondary khisa-btn--sm" data-quick-add="{{ g2.selected_or_first_available_variant.id }}">Add Piece</button>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                <div class="khisa-pdp__set-summary">
+                  <div class="khisa-pdp__set-summary-row">
+                    <span>Individual Garments Total</span>
+                    <span class="khisa-pdp__set-individual-total">
+                      {%- if has_metafield_items -%}
+                        {{ individual_sum | money }}
+                      {%- else -%}
+                        {{ block.settings.individual_total_fallback | default: "₹15,600" }}
+                      {%- endif -%}
+                    </span>
+                  </div>
+                  <div class="khisa-pdp__set-summary-row khisa-pdp__set-summary-row--highlight">
+                    <span>Complete Set Price</span>
+                    <span class="khisa-pdp__set-bundle-price">
+                      {%- if product != blank and product.price != blank -%}
+                        {{ product.price | money }}
+                      {%- else -%}
+                        {{ block.settings.set_price_fallback | default: "₹14,200" }}
+                      {%- endif -%}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
           {%- endcase -%}
         {%- endfor -%}
       </div>
@@ -438,6 +567,95 @@
           "id": "seal_description",
           "label": "Seal Description",
           "default": "Every piece is individually hand-tacked. Subtle nuances in thread tension and knot alignment are hallmarks of human artistry, not defects."
+        }
+      ]
+    },
+    {
+      "type": "garment_set",
+      "name": "Garment Set Breakdown",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Section Label",
+          "default": "GARMENTS IN THIS SET"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "Available individually or as a complete ensemble"
+        },
+        {
+          "type": "product",
+          "id": "garment_1",
+          "label": "Garment 01 (Optional override)"
+        },
+        {
+          "type": "text",
+          "id": "garment_1_tag",
+          "label": "Garment 01 Craft Tag",
+          "default": "HAND-TACKED BAKHIYA • ORGANIC LINEN"
+        },
+        {
+          "type": "text",
+          "id": "garment_1_title",
+          "label": "Garment 01 Title (Fallback)",
+          "default": "The Hazratganj Pleated Shirt"
+        },
+        {
+          "type": "textarea",
+          "id": "garment_1_desc",
+          "label": "Garment 01 Description (Fallback)",
+          "default": "Crisp architectural collar and placket with reverse-side shadow work on breathable organic linen."
+        },
+        {
+          "type": "text",
+          "id": "garment_1_price",
+          "label": "Garment 01 Price (Fallback)",
+          "default": "₹7,200"
+        },
+        {
+          "type": "product",
+          "id": "garment_2",
+          "label": "Garment 02 (Optional override)"
+        },
+        {
+          "type": "text",
+          "id": "garment_2_tag",
+          "label": "Garment 02 Craft Tag",
+          "default": "PHANDA & MURRI • CRIMPED LINEN"
+        },
+        {
+          "type": "text",
+          "id": "garment_2_title",
+          "label": "Garment 02 Title (Fallback)",
+          "default": "The Gomti Relaxed Trouser"
+        },
+        {
+          "type": "textarea",
+          "id": "garment_2_desc",
+          "label": "Garment 02 Description (Fallback)",
+          "default": "Wide-leg tailored drape with delicate millet-grain knots along the pocket borders and hem."
+        },
+        {
+          "type": "text",
+          "id": "garment_2_price",
+          "label": "Garment 02 Price (Fallback)",
+          "default": "₹8,400"
+        },
+        {
+          "type": "text",
+          "id": "individual_total_fallback",
+          "label": "Individual Total (Fallback)",
+          "default": "₹15,600"
+        },
+        {
+          "type": "text",
+          "id": "set_price_fallback",
+          "label": "Complete Set Price (Fallback)",
+          "default": "₹14,200"
         }
       ]
     }

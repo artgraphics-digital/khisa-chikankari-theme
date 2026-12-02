@@ -1423,7 +1423,7 @@ h4,
 }
 
 /* --------------------------------------------------------------------------
-   11. Craft Heritage Section (Awadhi Stitch Lexicon)
+   11. Craft Heritage Section (Awadhi Stitch Lexicon — Scroller & Photo Cards)
    -------------------------------------------------------------------------- */
 .khisa-craft {
   padding-top: var(--section-py-mobile);
@@ -1438,37 +1438,109 @@ h4,
   }
 }
 
-.khisa-craft__grid {
-  display: grid;
-  grid-template-columns: 1fr;
+.khisa-craft__header-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .khisa-craft__header-right {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+.khisa-craft__subtitle {
+  max-width: 380px;
+}
+
+.khisa-craft__viewport {
+  position: relative;
+}
+
+.khisa-craft__track {
+  display: flex;
   gap: var(--space-4);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: var(--space-2);
+}
+
+.khisa-craft__track::-webkit-scrollbar {
+  display: none;
+}
+
+.khisa-craft-card {
+  position: relative;
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  transition: transform var(--duration-fast) var(--ease-enter), border-color var(--duration-fast) var(--ease-enter);
 }
 
 @media (min-width: 600px) {
-  .khisa-craft__grid {
-    grid-template-columns: repeat(2, 1fr);
+  .khisa-craft-card {
+    flex: 0 0 calc((100% - var(--space-4)) / 2.15);
   }
 }
 
 @media (min-width: 992px) {
-  .khisa-craft__grid {
-    grid-template-columns: repeat(5, 1fr);
+  .khisa-craft-card {
+    flex: 0 0 calc((100% - (3 * var(--space-4))) / 4);
   }
-}
-
-.khisa-craft-card {
-  background-color: var(--khisa-white);
-  border: 1px solid var(--khisa-border);
-  border-radius: var(--radius-xs);
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  transition: transform var(--duration-fast) var(--ease-enter), border-color var(--duration-fast) var(--ease-enter);
 }
 
 .khisa-craft-card:hover {
   border-color: var(--khisa-ink);
   transform: translateY(-3px);
+}
+
+.khisa-craft-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.khisa-craft-card__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--duration-slow) var(--ease-enter);
+}
+
+.khisa-craft-card:hover .khisa-craft-card__bg-img {
+  transform: scale(1.04);
+}
+
+.khisa-craft-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(33, 29, 25, 0.56) 0%,
+    rgba(33, 29, 25, 0.78) 55%,
+    rgba(33, 29, 25, 0.90) 100%
+  );
+}
+
+.khisa-craft-card__content {
+  position: relative;
+  z-index: 1;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .khisa-craft-card__header {
@@ -1516,6 +1588,40 @@ h4,
 .khisa-craft-card__footer {
   border-top: 1px solid var(--khisa-border);
   padding-top: var(--space-3);
+}
+
+/* Typography & border adjustments when real stitch photo is behind the card */
+.khisa-craft-card--has-bg {
+  border-color: rgba(241, 238, 230, 0.25);
+  color: var(--khisa-ivory);
+}
+
+.khisa-craft-card--has-bg .khisa-craft-card__badge {
+  color: #F39B76;
+}
+
+.khisa-craft-card--has-bg .khisa-craft-card__hindi {
+  color: rgba(241, 238, 230, 0.82);
+}
+
+.khisa-craft-card--has-bg .khisa-craft-card__title {
+  color: var(--khisa-white);
+}
+
+.khisa-craft-card--has-bg .khisa-craft-card__subtitle {
+  color: #F39B76;
+}
+
+.khisa-craft-card--has-bg .khisa-craft-card__desc {
+  color: rgba(241, 238, 230, 0.90);
+}
+
+.khisa-craft-card--has-bg .khisa-craft-card__footer {
+  border-top-color: rgba(241, 238, 230, 0.22);
+}
+
+.khisa-craft-card--has-bg .khisa-caption {
+  color: rgba(241, 238, 230, 0.82);
 }
 
 /* --------------------------------------------------------------------------
@@ -2938,4 +3044,380 @@ body.khisa-body {
 
 .khisa-cart-page__subtotal-box {
   margin-left: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Shop Your Look (Full-Section Horizontal Rectangle Cards)
+   -------------------------------------------------------------------------- */
+.khisa-shop-look {
+  padding-top: var(--section-py-mobile);
+  padding-bottom: var(--section-py-mobile);
+  border-bottom: 1px solid var(--khisa-border);
+}
+
+@media (min-width: 992px) {
+  .khisa-shop-look {
+    padding-top: var(--section-py-desktop);
+    padding-bottom: var(--section-py-desktop);
+  }
+}
+
+.khisa-look-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.khisa-look-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--ease-enter);
+}
+
+.khisa-look-card:hover {
+  border-color: var(--khisa-ink);
+}
+
+@media (min-width: 900px) {
+  .khisa-look-card {
+    grid-template-columns: minmax(320px, 44%) 1fr;
+  }
+}
+
+.khisa-look-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: var(--khisa-soft-tint);
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .khisa-look-card__media {
+    aspect-ratio: auto;
+    min-height: 400px;
+  }
+}
+
+.khisa-look-card__media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.khisa-look-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--duration-slow) var(--ease-enter);
+}
+
+.khisa-look-card:hover .khisa-look-card__img {
+  transform: scale(1.03);
+}
+
+.khisa-look-card__placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background-color: var(--khisa-soft-tint);
+}
+
+.khisa-look-card__body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .khisa-look-card__body {
+    padding: var(--space-7) var(--space-8);
+  }
+}
+
+.khisa-look-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.khisa-look-card__set-pill {
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  color: var(--khisa-terracotta-ink);
+  background-color: var(--khisa-soft-tint);
+}
+
+.khisa-look-card__title {
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  line-height: 1.24;
+  font-weight: var(--weight-medium);
+}
+
+.khisa-look-card__title a {
+  color: var(--khisa-ink);
+}
+
+.khisa-look-card__desc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--khisa-ink-muted);
+  max-width: 56ch;
+}
+
+.khisa-look-card__more {
+  color: var(--khisa-terracotta-ink);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.khisa-look-card__more:hover {
+  color: var(--khisa-ink);
+}
+
+.khisa-look-card__pieces {
+  border-top: 1px solid var(--khisa-border);
+  border-bottom: 1px solid var(--khisa-border);
+  padding: var(--space-3) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.khisa-look-card__pieces-label {
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--khisa-ink-subtle);
+}
+
+.khisa-look-card__pieces-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.khisa-look-card__piece-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.khisa-look-card__piece-name {
+  color: var(--khisa-ink);
+  font-weight: var(--weight-medium);
+}
+
+.khisa-look-card__piece-price {
+  color: var(--khisa-ink-muted);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.khisa-look-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-top: var(--space-1);
+}
+
+.khisa-look-card__pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.khisa-look-card__price-label {
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--khisa-ink-subtle);
+}
+
+.khisa-look-card__price-values {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.khisa-look-card__set-price {
+  font-size: 1.125rem;
+  font-weight: var(--weight-semibold);
+  color: var(--khisa-ink);
+}
+
+.khisa-look-card__compare-price {
+  font-size: var(--text-sm);
+  color: var(--khisa-ink-subtle);
+  text-decoration: line-through;
+}
+
+/* --------------------------------------------------------------------------
+   Product Detail Page — Garment Set Breakdown
+   -------------------------------------------------------------------------- */
+.khisa-pdp__set-breakdown {
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  background-color: var(--khisa-soft-tint);
+  padding: var(--space-4);
+  margin: var(--space-4) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.khisa-pdp__set-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.khisa-pdp__set-note {
+  font-size: var(--text-micro);
+  color: var(--khisa-ink-muted);
+}
+
+.khisa-pdp__set-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.khisa-pdp__set-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  background-color: var(--khisa-white);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  padding: var(--space-3);
+}
+
+.khisa-pdp__set-item-thumb {
+  width: 56px;
+  height: 70px;
+  background-color: var(--khisa-soft-tint);
+  border: 1px solid var(--khisa-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.khisa-pdp__set-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.khisa-pdp__set-item-placeholder {
+  color: var(--khisa-terracotta);
+}
+
+.khisa-pdp__set-item-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.khisa-pdp__set-item-tag {
+  font-size: 10px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--khisa-terracotta-ink);
+}
+
+.khisa-pdp__set-item-title {
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+}
+
+.khisa-pdp__set-item-title a {
+  color: var(--khisa-ink);
+}
+
+.khisa-pdp__set-item-desc {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--khisa-ink-muted);
+  margin: 0;
+}
+
+.khisa-pdp__set-item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.khisa-pdp__set-item-price {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--khisa-ink);
+  white-space: nowrap;
+}
+
+.khisa-pdp__set-summary {
+  border-top: 1px solid var(--khisa-border);
+  padding-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.khisa-pdp__set-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  color: var(--khisa-ink-muted);
+}
+
+.khisa-pdp__set-individual-total {
+  text-decoration: line-through;
+}
+
+.khisa-pdp__set-summary-row--highlight {
+  font-weight: var(--weight-semibold);
+  color: var(--khisa-ink);
+  font-size: 1rem;
+}
+
+.khisa-pdp__set-bundle-price {
+  color: var(--khisa-terracotta-ink);
 }
